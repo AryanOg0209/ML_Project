@@ -1,3 +1,5 @@
+> **Note (V2):** this guide was written for the first version of the project, built on the **Ames Housing** dataset. The project has since been rebuilt on **NYC Rolling Sales** (485k sales, 95 features) because the topic brief requires 100k+ records and rejects Ames. The ML concepts here (log target, leakage, bagging vs boosting, PCA, SHAP) still apply. For the current dataset, numbers, files and web app, see [README.md](README.md) and [PLAN.md](PLAN.md).
+
 # CasaCast: Comprehensive Project Onboarding & Technical Reference Guide
 
 Welcome to **CasaCast**! This document is designed as an all-in-one onboarding masterclass for anyone joining this project. Whether you are reviewing the machine learning engineering, understanding the statistical choices, or preparing to present and defend the project in a viva/technical interview, this document covers **every file, mathematical equation, design decision, and empirical result** without unnecessary fluff.

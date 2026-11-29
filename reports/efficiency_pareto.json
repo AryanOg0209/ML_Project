@@ -1,5 +1,8 @@
 [
-  "Ridge (baseline)",
-  "Gradient Boosting",
-  "CatBoost"
+  "PCA + Ridge",
+  "Ridge",
+  "Decision Tree",
+  "XGBoost",
+  "LightGBM",
+  "Ensemble (val-weighted)"
 ]

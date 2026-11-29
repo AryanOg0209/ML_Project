@@ -1,13 +1,15 @@
-# EDA summary — Ames Housing
+# Exploratory data analysis
 
-- Raw shape: **2930 rows × 82 columns**
-- Numeric predictors: 36, categorical predictors: 43
-- Target `SalePrice`: mean $180,796, median $160,000, min $12,789, max $755,000, skew 1.74 (log skew -0.01)
-- **27 columns have missing values.** Most (Pool QC 100%, Misc Feature, Alley, Fence, Fireplace Qu, Garage*, Bsmt*) mean *the house has no such feature*, so they become 'None' or 0. `Lot Frontage` (17%) is truly unknown, so it's imputed with the training median.
-- Strongest numeric correlates of log price: `QualxArea` (0.84), `OverallQual` (0.83), `TotalSF` (0.82), `GrLivArea` (0.71), `ExterQual` (0.69), `GarageCars` (0.67)
-- **Outliers:** 5 houses have more than 4,000 sq ft of living area. Several are partial sales at very low prices, so they're removed (recommended by De Cock, 2011).
-- Most skewed numeric features: `MiscVal` (22.2), `PoolArea` (18.7), `PoolQC` (18.0), `HasPool` (16.2), `LotArea` (13.2). Tree models don't care about skew. Linear models get standardized inputs.
-- Categorical cardinality ranges from 2 to 28 (`Neighborhood`). We one-hot encode them and group levels with fewer than 10 rows into an 'infrequent' bucket.
-- 19 ordinal quality/condition scales (Ex > Gd > TA > Fa > Po) are mapped to integers to keep their order.
-
-**After cleaning:** 2925 rows × 89 features (65 numeric, 24 categorical). Stratified 80/20 split by price quintile.
+## The data
+- **485,151 residential sales**, Jan 2016 to Dec 2025, all 5 boroughs. 46% houses (1-3 family), 27% condos, 27% co-ops.
+- **Target:** sale price. Skew 18.2 on the raw scale, 0.50 after a log. We model log price so errors are relative, and report metrics in dollars too.
+- Median price rose from $585,000 (2016) to $835,000 (2025), with a COVID volume collapse in Q2 2020 and a 2021 boom.
+## Key patterns
+- **Location dominates:** the strongest single correlate is the past-sales neighbourhood level (r = 0.78). Price falls with distance to Midtown and rises with tract income and degree share.
+- **Property type matters:** co-ops trade far below condos in the same area. Co-ops are shares in a corporation, often with income caps and sublet rules.
+- **Seasonality is mild:** volume peaks in summer, and prices vary by only a few percent across the year.
+- **Multicollinearity:** 26 features have VIF > 10. Building areas and unit counts move together, as do the three price levels (borough, neighbourhood, zip). Ridge handles this with its L2 penalty, PCA removes it by construction, and trees are unaffected for prediction but split importance between correlated features. That's why we read importance by feature group.
+## Missingness is informative, not random
+- Unit floor area is **never** recorded for co-ops and condos (100% missing), but is for 99% of houses. We don't impute it for apartments. A missing indicator marks it, and the building's average unit size from PLUTO stands in.
+- Unit counts stop being recorded for co-ops from 2019, a registry change, so their missingness depends on the year.
+- 82% of sales have no earlier sale in the data. That's expected, because most units sell less than once a decade.

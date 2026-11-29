@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 catboost_info/
+data/raw/nyc/
+data/processed/
+reports/*_log.txt

@@ -1,124 +1,122 @@
-"""Exploratory Data Analysis: figures in reports/figures/eda_*.png, summary in reports/eda_summary.md.
+"""Exploratory data analysis: distributions, geography, seasonality, correlations, VIF.
 
-Run: python -m src.eda
+Run: python -m src.eda      -> reports/figures/eda_*.png + reports/eda_summary.md
 """
 import numpy as np
 import pandas as pd
 
 from src.config import REPORTS_DIR
-from src.data import ORDINAL_MAPS, TARGET, featurize, load_raw, remove_outliers
-from src.plotting import plt, save, sns
+from src.features import FEATURES, NUMERIC, load_dataset
+from src.plotting import PALETTE, plt, save, sns
+
+TYPE_COL = {"House": PALETTE[2], "Condo": PALETTE[0], "Co-op": PALETTE[1]}
 
 
 def main():
-    raw = load_raw()
-    lines = ["# EDA summary — Ames Housing\n"]
-    lines.append(f"- Raw shape: **{raw.shape[0]} rows × {raw.shape[1]} columns**")
-    num_raw = raw.select_dtypes("number").columns.drop(["Order", "PID", TARGET])
-    cat_raw = raw.select_dtypes(exclude="number").columns
-    lines.append(f"- Numeric predictors: {len(num_raw)}, categorical predictors: {len(cat_raw)}")
-    y = raw[TARGET]
-    lines.append(f"- Target `SalePrice`: mean ${y.mean():,.0f}, median ${y.median():,.0f}, "
-                 f"min ${y.min():,.0f}, max ${y.max():,.0f}, skew {y.skew():.2f} "
-                 f"(log skew {np.log1p(y).skew():.2f})")
+    d = load_dataset()
+    d["price"] = d["sale_price"]
+    out = ["# Exploratory data analysis\n"]
 
-    # 1. Target distribution, raw vs log
-    fig, ax = plt.subplots(1, 2, figsize=(11, 3.8))
-    sns.histplot(y, bins=50, kde=True, ax=ax[0])
-    ax[0].set(title=f"SalePrice (skew {y.skew():.2f})", xlabel="USD")
-    sns.histplot(np.log1p(y), bins=50, kde=True, ax=ax[1], color="#3aa57a")
-    ax[1].set(title=f"log(1+SalePrice) (skew {np.log1p(y).skew():.2f})", xlabel="log USD")
-    save(fig, "eda_target_distribution")
+    # 1. target distribution
+    fig, ax = plt.subplots(1, 3, figsize=(17, 4.5))
+    ax[0].hist(d["price"].clip(upper=5e6), bins=100, color=PALETTE[0])
+    ax[0].set(title=f"Sale price (clipped at $5M), skew = {d['price'].skew():.1f}", xlabel="USD")
+    for t, g in d.groupby("ptype"):
+        sns.kdeplot(np.log10(g["price"]), ax=ax[1], label=t, color=TYPE_COL[t], fill=True, alpha=0.2)
+    ax[1].set(title=f"log10 price by type, skew = {np.log(d['price']).skew():.2f}", xlabel="log10(USD)")
+    ax[1].legend()
+    sns.boxplot(data=d, x="borough_name", y=np.log10(d["price"]), hue="ptype", ax=ax[2], palette=TYPE_COL,
+                fliersize=0.5)
+    ax[2].set(title="log10 price by borough and type", xlabel="", ylabel="log10(USD)")
+    fig.tight_layout(); save(fig, "eda_target_distribution")
 
-    # 2. Missing values
-    na = raw.isna().mean().sort_values(ascending=False)
-    na = na[na > 0] * 100
-    fig, ax = plt.subplots(figsize=(9, 5.5))
-    sns.barplot(x=na.values, y=na.index, ax=ax, color="#c4455a")
-    ax.set(title="Missing values by column (% of rows)", xlabel="% missing", ylabel="")
-    for i, v in enumerate(na.values):
-        ax.text(v + 0.5, i, f"{v:.1f}%", va="center", fontsize=8)
-    save(fig, "eda_missing_values")
-    lines.append(f"- **{len(na)} columns have missing values.** Most (Pool QC {na['PoolQC']:.0f}%, "
-                 f"Misc Feature, Alley, Fence, Fireplace Qu, Garage*, Bsmt*) mean *the house has no such "
-                 f"feature*, so they become 'None' or 0. `Lot Frontage` "
-                 f"({na['LotFrontage']:.0f}%) is truly unknown, so it's imputed with the training median.")
+    # 2. geography
+    s = d.sample(60_000, random_state=0)
+    fig, ax = plt.subplots(1, 2, figsize=(15, 7))
+    sc = ax[0].scatter(s["longitude"], s["latitude"], c=np.log10(s["price"]), s=1.5, cmap="viridis", vmin=5.2, vmax=6.6)
+    ax[0].set(title="Sale price across NYC (60k sales)", xticks=[], yticks=[]); ax[0].set_aspect(1.3)
+    plt.colorbar(sc, ax=ax[0], label="log10 price", shrink=0.7)
+    hs = s[s["ptype"] == "House"].dropna(subset=["gross_square_feet"])
+    sc = ax[1].scatter(hs["longitude"], hs["latitude"], c=np.log10(hs["price"] / hs["gross_square_feet"]), s=1.5,
+                       cmap="magma", vmin=1.9, vmax=3.2)
+    ax[1].set(title="Houses: price per sq ft", xticks=[], yticks=[]); ax[1].set_aspect(1.3)
+    plt.colorbar(sc, ax=ax[1], label="log10 $/sq ft", shrink=0.7)
+    fig.tight_layout(); save(fig, "eda_geographic")
 
-    # 3. Correlation with target (numeric, after featurization)
-    clean = remove_outliers(raw)
-    X = featurize(clean)
-    num = X.select_dtypes("number")
-    corr = num.corrwith(np.log1p(clean[TARGET])).sort_values()
-    top = pd.concat([corr.head(6), corr.tail(14)])
-    fig, ax = plt.subplots(figsize=(8, 6.5))
-    ax.barh(top.index, top.values, color=["#c4455a" if v < 0 else "#2a6fdb" for v in top.values])
-    ax.set(title="Pearson correlation with log(SalePrice) (engineered features included)",
-           xlabel="r")
+    # 3. seasonality + time
+    m = d.groupby("sale_month").agg(n=("price", "size"), med=("price", "median"))
+    fig, ax = plt.subplots(1, 2, figsize=(14, 4.2))
+    ax[0].bar(m.index, m["n"] / d["sale_year"].nunique(), color=PALETTE[0]); ax[0].set(title="Average sales per calendar month", xlabel="month")
+    for t, g in d.groupby("ptype"):
+        mm = g.groupby("sale_month")["price"].median()
+        ax[1].plot(mm.index, mm / mm.mean(), marker="o", label=t, color=TYPE_COL[t])
+    ax[1].set(title="Seasonal price index (median / annual mean)", xlabel="month"); ax[1].legend()
+    fig.tight_layout(); save(fig, "eda_seasonality")
+
+    # 4. key relationships
+    fig, ax = plt.subplots(1, 4, figsize=(19, 4.3))
+    h = d[d["ptype"] == "House"].sample(30_000, random_state=1)
+    ax[0].hexbin(np.log10(h["gross_square_feet"]), np.log10(h["price"]), gridsize=50, cmap="Blues", mincnt=1)
+    ax[0].set(title="Houses: floor area vs price", xlabel="log10 sq ft", ylabel="log10 price")
+    for a, col, t in [(ax[1], "dist_midtown_km", "Distance to Midtown (km)"), (ax[2], "acs_median_income", "Tract median income"),
+                      (ax[3], "building_age", "Building age (years)")]:
+        b = pd.qcut(d[col], 20, duplicates="drop")
+        for tp, g in d.groupby("ptype"):
+            gm = g.groupby(b.loc[g.index], observed=True)["logp"].median()
+            a.plot([iv.mid for iv in gm.index], gm.values, marker=".", label=tp, color=TYPE_COL[tp])
+        a.set(title=t, ylabel="median log price"); a.legend(fontsize=8)
+    fig.tight_layout(); save(fig, "eda_key_relationships")
+
+    # 5. correlation + multicollinearity
+    num = [c for c in NUMERIC if d[c].notna().mean() > 0.9 and d[c].nunique() > 2]
+    tr = d[d["sale_date"] < "2023-01-01"]
+    corr_t = tr[num].corrwith(tr["logp"]).dropna().sort_values()
+    fig, ax = plt.subplots(figsize=(8, 13))
+    corr_t.plot.barh(ax=ax, color=[PALETTE[3] if v < 0 else PALETTE[0] for v in corr_t])
+    ax.set(title="Correlation with log price (training period)")
     save(fig, "eda_target_correlation")
-    lines.append("- Strongest numeric correlates of log price: " +
-                 ", ".join(f"`{k}` ({v:.2f})" for k, v in corr.tail(6)[::-1].items()))
-
-    # 4. Heatmap among top correlated features
-    cols = corr.abs().sort_values(ascending=False).head(14).index
-    fig, ax = plt.subplots(figsize=(10, 8))
-    sns.heatmap(num[cols].corr(), annot=True, fmt=".2f", cmap="RdBu_r", center=0,
-                ax=ax, annot_kws={"size": 7}, cbar_kws={"shrink": 0.7})
-    ax.set_title("Correlation among the 14 most price-related features (multicollinearity check)")
+    top = corr_t.abs().sort_values(ascending=False).head(22).index
+    fig, ax = plt.subplots(figsize=(13, 11))
+    sns.heatmap(tr[top].corr(), cmap="RdBu_r", center=0, vmin=-1, vmax=1, ax=ax, annot=True, fmt=".1f", annot_kws={"size": 7})
+    ax.set(title="Correlation among the 22 most target-correlated features")
     save(fig, "eda_correlation_heatmap")
 
-    # 5. Key relationships
-    fig, ax = plt.subplots(2, 2, figsize=(12, 9))
-    out = raw["GrLivArea"] > 4000
-    ax[0, 0].scatter(raw.loc[~out, "GrLivArea"], y[~out], s=6, alpha=0.4)
-    ax[0, 0].scatter(raw.loc[out, "GrLivArea"], y[out], s=40, c="#c4455a", label="removed outliers")
-    ax[0, 0].set(title="Living area vs price", xlabel="Gr Liv Area (sq ft)", ylabel="SalePrice")
-    ax[0, 0].legend()
-    sns.boxplot(x=raw["OverallQual"], y=y, ax=ax[0, 1], color="#2a6fdb", fliersize=2)
-    ax[0, 1].set(title="Overall quality vs price", ylabel="SalePrice")
-    ax[1, 0].scatter(raw["YearBuilt"], y, s=6, alpha=0.4, c="#3aa57a")
-    ax[1, 0].set(title="Year built vs price", xlabel="YearBuilt", ylabel="SalePrice")
-    order = raw.groupby("Neighborhood")[TARGET].median().sort_values().index
-    sns.boxplot(x=raw["Neighborhood"], y=y, order=order, ax=ax[1, 1], color="#e8833a", fliersize=1)
-    ax[1, 1].tick_params(axis="x", rotation=90, labelsize=7)
-    ax[1, 1].set(title="Neighbourhood vs price (sorted by median)", ylabel="SalePrice")
-    fig.tight_layout()
-    save(fig, "eda_key_relationships")
-    lines.append(f"- **Outliers:** {out.sum()} houses have more than 4,000 sq ft of living area. Several are "
-                 "partial sales at very low prices, so they're removed (recommended by De Cock, 2011).")
+    vs = tr[num].sample(30_000, random_state=0)
+    vs = vs.fillna(vs.median())
+    # VIF_i = i-th diagonal element of the inverse correlation matrix
+    vif = pd.Series(np.diag(np.linalg.pinv(vs.corr().values)), index=num).sort_values(ascending=False)
+    vif.to_csv(REPORTS_DIR / "vif.csv", header=["VIF"])
+    fig, ax = plt.subplots(figsize=(8, 7))
+    vif.head(20).clip(upper=200).iloc[::-1].plot.barh(ax=ax, color=PALETTE[4])
+    ax.axvline(10, color="k", ls="--", lw=1); ax.set(title="Variance inflation factor, top 20 (clipped at 200)", xlabel="VIF")
+    save(fig, "eda_vif")
 
-    # 6. Numeric distributions (skew)
-    skew = num.skew().abs().sort_values(ascending=False)
-    lines.append("- Most skewed numeric features: " +
-                 ", ".join(f"`{k}` ({v:.1f})" for k, v in skew.head(5).items()) +
-                 ". Tree models don't care about skew. Linear models get standardized inputs.")
-    fig, axes = plt.subplots(2, 4, figsize=(14, 6))
-    for a, c in zip(axes.ravel(), ["GrLivArea", "TotalSF", "LotArea", "GarageArea",
-                                    "HouseAge", "TotalBath", "OverallQual", "MasVnrArea"]):
-        sns.histplot(num[c], bins=40, ax=a)
-        a.set(title=f"{c} (skew {num[c].skew():.1f})", xlabel="")
-    fig.tight_layout()
-    save(fig, "eda_feature_distributions")
-
-    # 7. Categorical cardinality
-    card = raw[cat_raw].nunique().sort_values(ascending=False)
-    lines.append(f"- Categorical cardinality ranges from {card.min()} to {card.max()} "
-                 f"(`{card.idxmax()}`). We one-hot encode them and group levels with fewer than 10 rows "
-                 "into an 'infrequent' bucket.")
-    lines.append(f"- {len(ORDINAL_MAPS)} ordinal quality/condition scales (Ex > Gd > TA > Fa > Po) are mapped to integers "
-                 "to keep their order.")
-
-    # 8. Sale condition
-    fig, ax = plt.subplots(figsize=(8, 3.8))
-    sns.boxplot(x=raw["SaleCondition"], y=y, ax=ax, color="#8a63c9", fliersize=2)
-    ax.set(title="Sale condition vs price", ylabel="SalePrice")
-    save(fig, "eda_sale_condition")
-
-    lines.append(f"\n**After cleaning:** {X.shape[0]} rows × {X.shape[1]} features "
-                 f"({X.select_dtypes('number').shape[1]} numeric, "
-                 f"{X.select_dtypes(exclude='number').shape[1]} categorical). "
-                 "Stratified 80/20 split by price quintile.")
-    (REPORTS_DIR / "eda_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines))
+    # summary
+    yr = d.groupby("sale_year")["price"].median()
+    out += [
+        "## The data",
+        f"- **{len(d):,} residential sales**, {d['sale_date'].min():%b %Y} to {d['sale_date'].max():%b %Y}, all 5 boroughs. "
+        f"{(d['ptype']=='House').mean():.0%} houses (1-3 family), {(d['ptype']=='Condo').mean():.0%} condos, {(d['ptype']=='Co-op').mean():.0%} co-ops.",
+        f"- **Target:** sale price. Skew {d['price'].skew():.1f} on the raw scale, {np.log(d['price']).skew():.2f} after a log. "
+        "We model log price so errors are relative, and report metrics in dollars too.",
+        f"- Median price rose from ${yr.iloc[0]:,.0f} ({yr.index[0]}) to ${yr.iloc[-1]:,.0f} ({yr.index[-1]}), "
+        "with a COVID volume collapse in Q2 2020 and a 2021 boom.",
+        "## Key patterns",
+        f"- **Location dominates:** the strongest single correlate is the past-sales neighbourhood level (r = {corr_t.abs().max():.2f}). "
+        "Price falls with distance to Midtown and rises with tract income and degree share.",
+        "- **Property type matters:** co-ops trade far below condos in the same area. Co-ops are shares in a corporation, often with income caps and sublet rules.",
+        "- **Seasonality is mild:** volume peaks in summer, and prices vary by only a few percent across the year.",
+        f"- **Multicollinearity:** {int((vif > 10).sum())} features have VIF > 10. Building areas and unit counts move together, as do the three price levels "
+        "(borough, neighbourhood, zip). Ridge handles this with its L2 penalty, PCA removes it by construction, and trees are unaffected "
+        "for prediction but split importance between correlated features. That's why we read importance by feature group.",
+        "## Missingness is informative, not random",
+        "- Unit floor area is **never** recorded for co-ops and condos (100% missing), but is for 99% of houses. We don't impute it "
+        "for apartments. A missing indicator marks it, and the building's average unit size from PLUTO stands in.",
+        "- Unit counts stop being recorded for co-ops from 2019, a registry change, so their missingness depends on the year.",
+        "- 82% of sales have no earlier sale in the data. That's expected, because most units sell less than once a decade.",
+    ]
+    (REPORTS_DIR / "eda_summary.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("wrote eda_summary.md")
 
 
 if __name__ == "__main__":

@@ -1,31 +1,29 @@
-# Analysis A — Feature ablation summary
+# Analysis A: feature ablation & PCA
 
-**A1 Leave-one-group-out** (mean % RMSLE increase across models):
-- − Size: +23.4%
-- − Quality: +5.7%
-- − Location: +3.1%
-- − Age: +2.1%
-- − Engineered: +2.1%
-- − Sale: +2.0%
-- − Building: +0.2%
-- − Amenities: -0.4%
+Setup: every model is refit with its tuned hyperparameters on the same stratified 60,000-row training sample and scored on the 2024-25 test period.
+## Which feature groups matter (drop one group at a time)
+| Group removed | mean % change in RMSLE |
+|---|---|
+| Market level (past sales) | +5.6% |
+| Property | +4.4% |
+| Repeat sale | +1.0% |
+| Building & lot (PLUTO) | +0.5% |
+| Location | +0.3% |
+| Neighbourhood (ACS + crime) | -0.2% |
+| Macro & calendar | -0.5% |
 
-**A2 Single group only** (mean test R² across models):
-- only Size: 0.889
-- only Quality: 0.819
-- only Location: 0.619
-- only Building: 0.609
-- only Amenities: 0.601
-- only Age: 0.410
-- only Sale: 0.169
-
-**A4 Top-k MI features** (mean test RMSE across models): k=3: $29,358, k=5: $26,377, k=10: $23,801, k=20: $22,211, k=35: $21,497, k=50: $20,812, k=89: $20,259
-
-**A5 PCA:** 61 of 224 components keep 95% of variance.
-- Ridge (baseline): best with PCA $18,502 at 150 PCs vs $18,256 on original features
-- Decision Tree: best with PCA $25,906 at 30 PCs vs $29,965 on original features
-- Random Forest: best with PCA $24,399 at 2 PCs vs $20,158 on original features
-- Gradient Boosting: best with PCA $23,135 at 2 PCs vs $18,245 on original features
-- XGBoost: best with PCA $23,399 at 30 PCs vs $18,738 on original features
-- LightGBM: best with PCA $25,131 at 75 PCs vs $18,689 on original features
-- CatBoost: best with PCA $20,765 at 75 PCs vs $17,986 on original features
+- Removing **Market level (past sales)** hurts most (+5.6% RMSLE on average), followed by **Property**.
+- Groups with near-zero or negative change are **redundant given the others**, not useless. Location information is carried three ways (coordinates, past-sales levels, Census tract), so removing any one of them is partly compensated by the rest.
+## PCA
+- 95% of the variance of the 197 preprocessed columns is captured by **67 components**.
+- Decision Tree: best with PCA 0.4761 (20 PCs) vs 0.4211 without.
+- LightGBM: best with PCA 0.4061 (50 PCs) vs 0.3738 without.
+- Random Forest: best with PCA 0.4214 (50 PCs) vs 0.3860 without.
+- Ridge: best with PCA 0.4108 (100 PCs) vs 0.4108 without.
+- PCA helps or is neutral for the linear model, because it removes multicollinearity. It **hurts tree models**: rotating the features destroys the meaningful, axis-aligned splits trees rely on ("floor area > 2,000"), and the components mix units.
+## Feature selection
+- The top 3 features by gain: bldg_logprice, lvl_zip_logprice, lvl_nbhd_logprice.
+- Boosting reaches most of its accuracy with the top 20 features. Ridge needs more features because each one adds only a linear effect.
+- The single-tree and bagging models do slightly better with the top 40 than with all features: fewer noisy features means less variance for high-variance learners.
+## Redundancy between groups
+- On its own, the Location group gives LightGBM an RMSLE of 0.476, far better than the neighbourhood-median baseline. Yet removing it from the full model changes RMSLE by only +0.3%. Location is genuinely important, but the past-sales price levels already encode it. That's why drop-one-group and single-group results must be read together.

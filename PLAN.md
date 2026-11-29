@@ -1,90 +1,81 @@
-# Real Estate Price Prediction — Implementation Plan
+# CasaCast NYC: Plan, rubric coverage and team split
 
-## 1. Dataset decision
+## 1. Problem statement
+A property valuation firm needs reliable, defensible estimates of residential sale prices, plus a way to flag sales whose price diverges sharply from the model value. **Task:** regression on `log(sale price)`. **Setting:** a hedonic valuation model at the moment of sale. Every feature must be known on the sale date.
 
-| Candidate | Rows | Features | Missing values | Verdict |
-|---|---|---|---|---|
-| **Ames Housing (De Cock, 2011)** | 2,930 individual sales | 80 (23 nominal, 23 ordinal, 14 discrete, 20 continuous) | Yes, many, and they mean different things | ✅ **Chosen** |
-| King County (Seattle) House Sales | 21,613 | 19 | None | Good backup. Too clean for the EDA marks, mostly driven by location |
-| California Housing (sklearn) | 20,640 census blocks | 8 | None | Too few features, block averages rather than real houses |
-| Kaggle "House Prices" | 1,460 | 79 | Yes | A subset of Ames, so we use the full version instead |
+## 2. Dataset decision
 
-**Why Ames:** it is a peer-reviewed, widely benchmarked dataset (Journal of Statistics Education, 2011). It has real-world messiness: missing values where `NA` means "no garage" and others where it means "unknown", ordinal quality scales, and outliers the author documented. That gives every rubric item something to work with. File: `data/raw/AmesHousing.csv` (full 2,930-row release).
+| Candidate | Rows | Features | Verdict |
+|---|---|---|---|
+| **NYC DOF Rolling Sales + PLUTO + ACS + MTA + NYPD + FRED** | 485k cleaned | 95 | ✅ **Chosen.** Government registry, named in the brief, rich joins |
+| HM Land Registry Price Paid (UK) + EPC | millions | ~15 + EPC | EPC bulk data needs registration. Good alternative |
+| Ames Housing | 2,930 | 80 | ❌ The brief rejects it as a toy dataset |
+| King County | 21,613 | 19 | ❌ Rejected by the brief, and too small |
 
-**Problem:** supervised **regression**. Predict `SalePrice` (USD) from the property's attributes. We model `log(SalePrice)` because prices are right-skewed, then report metrics back in dollars.
-
-## 2. Pipeline flowchart
+## 3. Pipeline
 
 ```mermaid
 flowchart TD
-    A[Raw Ames CSV<br/>2,930 × 82] --> B[EDA<br/>distributions, correlations,<br/>missingness, outliers]
-    B --> C[Cleaning<br/>drop IDs, remove 5 documented outliers,<br/>NA→'None' where it means absent,<br/>0 for absent areas]
-    C --> D[Feature engineering<br/>ordinal quality maps, TotalSF, HouseAge,<br/>TotalBath, PorchSF, flags]
-    D --> E[Stratified 80/20 split<br/>by price quintile, seed 42]
-    E --> F[sklearn ColumnTransformer<br/>fit on TRAIN only:<br/>median impute + scale, one-hot]
-    F --> G{Model zoo}
-    G --> G1[Linear / Ridge baseline]
-    G --> G2[PCA → Ridge]
-    G --> G3[Decision Tree]
-    G --> G4[Random Forest]
-    G --> G5[Boosting: AdaBoost, GBM,<br/>XGBoost, LightGBM, CatBoost]
-    G1 & G2 & G3 & G4 & G5 --> H[Tuning: RandomizedSearchCV<br/>5-fold CV on train]
-    H --> I[Benchmark on held-out test<br/>RMSE, MAE, R², MAPE, RMSLE]
-    I --> J1[A · Feature ablation<br/>& PCA/selection curves]
-    I --> J2[B · Data & prediction<br/>visualisation]
-    I --> J3[C · Efficiency<br/>train/infer time, size]
-    I --> J4[F · Interpretability<br/>SHAP, permutation, PDP]
-    I --> K[Saved models + metadata<br/>models/*.joblib]
-    J1 & J2 & J3 & J4 --> L[reports/ figures + CSVs]
-    K & L --> M[CasaCast web app<br/>FastAPI + HTML/JS: predict, explain,<br/>what-if, market, batch CSV]
+    S1[DOF Rolling Sales 2016-25<br/>846k rows] --> C[Cleaning<br/>residential classes, &lt;$10k, bulk/portfolio deeds,<br/>duplicates, relative-price outliers, building deeds]
+    S2[PLUTO lots] --> J
+    S3[ACS 2017-21 tracts] --> J
+    S4[MTA subway] --> J
+    S5[NYPD precinct crime] --> J
+    S6[FRED macro, lagged] --> J
+    C --> J[Joins<br/>BBL, same-block fallback, 2020 tract,<br/>BallTree distances, precinct-year, month]
+    J --> F[Feature engineering<br/>age, ratios, calendar, apartment floor,<br/>time-aware price levels: nbhd / zip / building,<br/>previous sale: training period, strictly earlier]
+    F --> V[Validation: 20 checks + leakage audit]
+    V --> SP[Chronological split<br/>train 2016-22, val 2023, test 2024-25]
+    SP --> P[sklearn Pipeline, fit on train only<br/>median impute + missing flags, scale, one-hot]
+    P --> M{13 models}
+    M --> M1[Baselines: median, nbhd median, OLS-5]
+    M --> M2[Ridge, PCA + Ridge]
+    M --> M3[Decision Tree, Random Forest]
+    M --> M4[AdaBoost, GBM, XGBoost, LightGBM, CatBoost]
+    M1 & M2 & M3 & M4 --> T[Tune on 2023 validation]
+    T --> E[Ensemble: NNLS weights on 2023]
+    E --> B[Test once on 2024-25<br/>log + dollar metrics, per segment]
+    B --> A1[A ablation & PCA] & A2[B visualisation] & A3[C efficiency] & A4[E error analysis] & A5[F interpretability]
+    B --> UI[CasaCast web app: estimate, mispricing screener,<br/>what-if, market, models, insights, data, batch]
 ```
 
-## 3. Rubric coverage matrix
+## 4. Rubric coverage
 
-| Rubric item | Marks | Where it's done | Deliverable |
+| Rubric item | Marks | Where | Evidence |
 |---|---|---|---|
-| EDA & preprocessing | 2 | `src/eda.py`, `src/data.py` | `reports/figures/eda_*.png`, `reports/eda_summary.md` |
-| PCA | 1 | `src/models.py` (PCA→Ridge), `src/analysis_ablation.py` (scree + component sweep) | benchmark row + `pca_*.png` |
-| Random Forest | 1 | `src/models.py` | benchmark row |
-| Boosting (all types) | 2 | AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost | 5 benchmark rows |
-| Decision Tree | 1 | `src/models.py` | benchmark row + tree plot |
-| Comparison | – | `src/train.py` | `reports/benchmark.csv`, comparison charts |
-| **A. Feature ablation** | 2 | `src/analysis_ablation.py` | feature-group drop, top-k selection, PCA sweep, applied to every model |
-| **B. Visualisation** | 2 | `src/eda.py`, `src/analysis_viz.py` | distributions, PCA 2-D class separation, predicted vs actual, residuals |
-| **C. Efficiency** | 2 | `src/train.py` timings | train time, per-row latency, model size, performance-vs-cost plot |
-| **F. Interpretability** | 2 | `src/analysis_interpret.py` | SHAP summary per model, permutation importance across models, PDP/ICE |
-| UI | 2 | **CasaCast**: `webapp/` (FastAPI + custom frontend), plus `app/streamlit_app.py` | live prediction, per-house SHAP explanation, comparables, what-if curves, market explorer, benchmark dashboard, batch CSV |
-| Viva | 5 | `README.md` + this plan | each member owns one area (below) but knows all of it |
+| **EDA & preprocessing** | 2 | `eda.py`, `build_dataset.py`, `validate_dataset.py`, `analysis_imputation.py` | regions, types, time span, volume per period, price distribution, seasonality, geography (`eda_*`, `data_*`); skew, VIF, multicollinearity; missingness by type and year; **2+ imputation strategies compared**; faulty-record log; **leakage audit table**; chronological split |
+| **PCA** | 1 | `models.py` (PCA + Ridge), `analysis_ablation.py` | explained-variance curve (fit on the training period), **with vs without PCA** for Ridge, DT, RF and LightGBM |
+| **Decision Tree** | 1 | `models.py` | benchmark row + tree structure figure |
+| **Random Forest** | 1 | `models.py` | benchmark row |
+| **Boosting (all types)** | 2 | AdaBoost, Gradient Boosting, XGBoost, LightGBM, CatBoost | 5 benchmark rows |
+| Baselines (brief §2) | – | median, neighbourhood × type median, OLS on 5 core features | 3 benchmark rows |
+| Comparison | – | `train.py`, `metrics.py` | RMSLE, R², MAE, RMSE, MdAPE, within ±10/20%, top/bottom-decile errors, per period |
+| **A. Ablation** | 2 | `analysis_ablation.py` | drop-group (7 models), single-group, PCA sweep, top-k |
+| **B. Visualisation** | 2 | `analysis_viz.py`, `eda.py` | price maps, temporal trends, predicted vs actual incl. high-value, drift, residual map |
+| **C. Efficiency** | 2 | `train.py` | train time, latency, size, complexity, Pareto front |
+| **E. Error analysis** | 2 | `analysis_errors.py` | by region, type, price segment, year, age, luxury and distressed; model agreement |
+| **F. Interpretability** | 2 | `analysis_interpret.py` | SHAP, permutation, PDP/ICE on floor area, age, distance to centre, economic sanity check |
+| **UI** | 2 | `webapp/` | map-based valuation with error range, model comparison, SHAP, comparables map, **mispricing screener**, what-if, batch (DOF format), data audit |
+| Viva | 5 | this file + README | each member owns one area but knows all of it |
 
-We do **four** of the six analyses (A, B, C, F), one more than required, so there's a margin if a grader is strict on any of them.
+We complete **five** of the six analyses (A, B, C, E, F) where three are required. That leaves margin if a grader is strict on any of them.
 
-## 4. Key design decisions (viva talking points)
+## 5. Key design decisions (viva talking points)
+1. **Log target:** price skew 18 → 0.5. Errors become relative, so a $100k miss on a $300k home counts more than on a $5M one.
+2. **Chronological split, not random:** markets move. Training to 2022 and testing on 2024-25 is the honest forward test, and performance drift is reported per year.
+3. **Time-aware target features:** neighbourhood, zip and building price levels and the previous sale use only training-period sales from strictly earlier dates. They are frozen at the cutoff, so test labels never leak into features (verified by a check).
+4. **Two kinds of missingness:** structural gaps (no apartment floor area in the registry, no earlier sale) get a missing flag. Incidental gaps get the median. Compared against group median, KNN and MICE: KNN fills most accurately, but median + flag predicts as well at a fraction of the cost.
+5. **PLUTO is a 2025 snapshot:** alteration years after the sale are zeroed, and building fields are blanked if the lot was rebuilt after the sale.
+6. **Macro data is lagged** by its publication delay: mortgage 1 month, CPI and unemployment 2, Case-Shiller 3.
+7. **Ensemble weights are learned on 2023 validation only**, so they're never tuned on test.
+8. **Cleaning never trims the luxury tail.** Only non-market transfers, bulk deeds and building deeds filed as units are removed.
 
-1. **Log target.** `SalePrice` has skew ≈ 1.7. Taking the log makes errors relative (a $20k miss on a $100k house counts more than on a $500k house) and helps the linear models.
-2. **No leakage.** All fitted preprocessing (imputers, scalers, encoders, PCA) lives inside an sklearn `Pipeline`, so it's fit on training folds only. Row-wise mappings (quality scales, engineered sums) need no fitting.
-3. **Two kinds of NA.** For `Pool QC`, `Alley`, `Garage *` and `Bsmt *`, NA means "the house doesn't have one", so it becomes `'None'` or 0. For `Lot Frontage`, NA means genuinely unknown, so it's imputed with the training median.
-4. **Outliers.** De Cock recommends removing houses with more than 4,000 sq ft of living area (5 rows, mostly unusual partial sales).
-5. **Stratified split** on price quintiles, so test prices are distributed like train prices.
-6. **Same features for every model**, so the comparison is fair.
-
-## 5. Team split (4 members)
+## 6. Team split (4–5 members)
 
 | Member | Owns | Must also be able to explain |
 |---|---|---|
-| 1 | EDA, cleaning, feature engineering (`data.py`, `eda.py`) | why log target, NA handling |
-| 2 | Models + tuning + benchmark (`models.py`, `train.py`) | how each algorithm works, bagging vs boosting |
-| 3 | Analyses A + C (ablation, efficiency) | PCA maths, cost/accuracy trade-off |
-| 4 | Analyses B + F + UI (viz, SHAP, Streamlit) | SHAP values, how the UI calls the pipeline |
-
-## 6. Run order
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt          # macOS: brew install libomp (for XGBoost/LightGBM)
-python -m src.eda                        # EDA figures + summary
-python -m src.train                      # tune, benchmark, efficiency, save models
-python -m src.analysis_ablation          # Analysis A
-python -m src.analysis_viz               # Analysis B
-python -m src.analysis_interpret         # Analysis F
-uvicorn webapp.server:app --port 8000    # CasaCast UI → http://localhost:8000
-```
+| 1 | Data sources, cleaning, joins, validation (`sources.py`, `build_dataset.py`, `validate_dataset.py`) | leakage audit, why a chronological split, time-aware features |
+| 2 | EDA + imputation (`eda.py`, `analysis_imputation.py`) | log target, VIF, missingness patterns, why median + flag |
+| 3 | Models, tuning, benchmark, ensemble, efficiency (`models.py`, `train.py`) | how each algorithm works, bagging vs boosting, NNLS ensemble, metrics |
+| 4 | Analyses A, B, E (`analysis_ablation.py`, `analysis_viz.py`, `analysis_errors.py`) | PCA maths, why PCA hurts trees, shrinkage at the extremes |
+| 5 | Analysis F + UI (`analysis_interpret.py`, `inference.py`, `webapp/`) | SHAP values, how the UI rebuilds the 95-feature row from a tax lot |

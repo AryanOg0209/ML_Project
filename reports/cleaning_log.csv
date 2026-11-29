@@ -1,0 +1,9 @@
+step,rows_before,rows_after,removed,note
+keep single-property residential classes,845607,729047,116560,"01, 02, 03, 04, 09, 10, 12, 13, 15, 17"
+exact duplicate rows,729047,727053,1994,
+non-market transfers (price < $10k),727053,503100,223953,"$0 deeds, family transfers"
+bulk / portfolio sales (shared deed price),503100,491690,11410,"same block, date and price on >1 unit"
+portfolio sales across blocks,491690,491145,545,non-round or >= $5M price shared by >1 unit
+same unit sold twice on the same day,491145,489308,1837,
+non-market: price < 15% of prior nbhd level,489308,485247,4061,luxury tail is NOT trimmed
+whole-building deeds under apartment class,485247,485151,96,no unit label and > 10x nbhd level

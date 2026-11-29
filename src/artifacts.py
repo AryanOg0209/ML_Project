@@ -1,31 +1,20 @@
-"""Helpers to load trained models / metadata and to run raw-space what-if predictions."""
-import json
+"""Portable model saving (adapted from Hemant Jagnani's fix on the Ames version).
+
+XGBoost's default pickle is a platform-specific memory snapshot, so a model saved on macOS
+can fail to load on Windows. `save_model` stores XGBoost boosters in XGBoost's own portable
+UBJSON format inside the joblib file. A plain `joblib.load` still returns an ordinary fitted
+sklearn Pipeline, so nothing that loads models needs to change.
+"""
 from copy import copy
 from dataclasses import dataclass
-from functools import lru_cache
 
 import joblib
-import numpy as np
-import pandas as pd
 from xgboost import XGBRegressor
-
-from src.config import MODELS_DIR
-from src.data import featurize
-
-
-@lru_cache(maxsize=1)
-def load_meta() -> dict:
-    return json.loads((MODELS_DIR / "metadata.json").read_text(encoding="utf-8"))
-
-
-@lru_cache(maxsize=None)
-def load_model(name: str):
-    return joblib.load(MODELS_DIR / load_meta()["models"][name])
 
 
 def _load_xgboost(params, buffer):
     model = XGBRegressor(**params)
-    model.load_model(buffer)
+    model.load_model(bytearray(buffer))
     return model
 
 
@@ -34,31 +23,12 @@ class _PortableXGBoost:
     model: XGBRegressor
 
     def __reduce__(self):
-        # A plain joblib.load still returns an ordinary fitted sklearn pipeline.
-        return _load_xgboost, (self.model.get_params(), self.model.get_booster().save_raw(raw_format="ubj"))
+        return _load_xgboost, (self.model.get_params(), bytes(self.model.get_booster().save_raw(raw_format="ubj")))
 
 
 def save_model(pipe, path):
-    """Use XGBoost's portable model format instead of its platform-specific snapshot."""
     model = pipe.named_steps["model"]
     if isinstance(model, XGBRegressor):
         pipe = copy(pipe)
         pipe.steps = [*pipe.steps[:-1], ("model", _PortableXGBoost(model))]
     joblib.dump(pipe, path, compress=3)
-
-
-def predict_price(pipe, raw_rows: pd.DataFrame) -> np.ndarray:
-    """Raw (un-featurized) rows -> predicted price in USD."""
-    return np.expm1(pipe.predict(featurize(raw_rows)))
-
-
-def raw_partial_dependence(pipe, raw_rows: pd.DataFrame, col: str, grid) -> np.ndarray:
-    """Average predicted price as `col` is swept across `grid` for every house.
-    Edits the RAW column and re-featurizes, so engineered features (TotalSF,
-    QualxArea, HouseAge, ...) stay consistent with the edit."""
-    out = []
-    for v in grid:
-        r = raw_rows.copy()
-        r[col] = v
-        out.append(predict_price(pipe, r))
-    return np.array(out)  # shape (len(grid), n_rows), gives both ICE and PDP
