@@ -1,5 +1,24 @@
+# Environments and Python runtime
 .venv/
 __pycache__/
 *.pyc
-.DS_Store
+*.pyo
+*.pyd
+.pytest_cache/
 catboost_info/
+.DS_Store
+
+# Secrets and environment configs
+.env
+.env.*
+*.secret
+
+# Logs and runtime caches
+*.log
+logs/
+
+# Large raw datasets (track manifests, not raw data dumps)
+data/raw/nyc/
+data/raw/uk/
+data/processed/
+data/splits/

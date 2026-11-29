@@ -1,0 +1,90 @@
+Feature_Name,Source,Dtype,Group,Is_Engineered,Is_Ordinal,Missing_Semantics,Fit_Scope,Leakage_Verdict,Inclusion_Flag
+LotFrontage,AmesHousing.csv,float64,Size,False,False,Missing at random -> imputed median,Row-wise / Pipeline,SAFE (available at prediction time),1
+LotArea,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+LotShape,AmesHousing.csv,float64,Location,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+LandSlope,AmesHousing.csv,float64,Location,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+OverallQual,AmesHousing.csv,float64,Quality,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+OverallCond,AmesHousing.csv,float64,Quality,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+YearBuilt,AmesHousing.csv,float64,Age,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+YearRemodAdd,AmesHousing.csv,float64,Age,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+MasVnrArea,AmesHousing.csv,float64,Size,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+ExterQual,AmesHousing.csv,float64,Quality,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+ExterCond,AmesHousing.csv,float64,Quality,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtQual,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtCond,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtExposure,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtFinType1,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtFinSF1,AmesHousing.csv,float64,Size,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtFinType2,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtFinSF2,AmesHousing.csv,float64,Size,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtUnfSF,AmesHousing.csv,float64,Size,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+TotalBsmtSF,AmesHousing.csv,float64,Size,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+HeatingQC,AmesHousing.csv,float64,Quality,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+CentralAir,AmesHousing.csv,float64,Amenities,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+1stFlrSF,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+2ndFlrSF,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+LowQualFinSF,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+GrLivArea,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtFullBath,AmesHousing.csv,float64,Amenities,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+BsmtHalfBath,AmesHousing.csv,float64,Amenities,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+FullBath,AmesHousing.csv,float64,Amenities,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+HalfBath,AmesHousing.csv,float64,Amenities,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+BedroomAbvGr,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+KitchenAbvGr,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+KitchenQual,AmesHousing.csv,float64,Quality,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+TotRmsAbvGrd,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Functional,AmesHousing.csv,float64,Quality,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Fireplaces,AmesHousing.csv,float64,Amenities,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+FireplaceQu,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+GarageFinish,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+GarageCars,AmesHousing.csv,float64,Size,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+GarageArea,AmesHousing.csv,float64,Size,False,False,Structural absence -> filled 0,Row-wise / Pipeline,SAFE (available at prediction time),1
+GarageQual,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+GarageCond,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+PavedDrive,AmesHousing.csv,float64,Amenities,False,True,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+WoodDeckSF,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+OpenPorchSF,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+EnclosedPorch,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+3SsnPorch,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+ScreenPorch,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+PoolArea,AmesHousing.csv,float64,Size,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+PoolQC,AmesHousing.csv,float64,Quality,False,True,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+MiscVal,AmesHousing.csv,float64,Amenities,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+MoSold,AmesHousing.csv,float64,Age,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+YrSold,AmesHousing.csv,float64,Age,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+TotalSF,Engineered (src/data.py),float64,Size,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+HouseAge,Engineered (src/data.py),float64,Age,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+RemodAge,Engineered (src/data.py),float64,Age,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+IsRemodeled,Engineered (src/data.py),float64,Age,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+TotalBath,Engineered (src/data.py),float64,Amenities,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+TotalPorchSF,Engineered (src/data.py),float64,Size,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+QualxArea,Engineered (src/data.py),float64,Size,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+HasGarage,Engineered (src/data.py),float64,Amenities,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+HasBsmt,Engineered (src/data.py),float64,Amenities,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+HasFireplace,Engineered (src/data.py),float64,Amenities,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+HasPool,Engineered (src/data.py),float64,Amenities,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+Has2ndFlr,Engineered (src/data.py),float64,Amenities,True,False,Derived from raw inputs,Row-wise / Pipeline,SAFE (available at prediction time),1
+MSSubClass,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+MSZoning,AmesHousing.csv,object,Location,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Street,AmesHousing.csv,object,Location,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Alley,AmesHousing.csv,object,Location,False,False,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+LandContour,AmesHousing.csv,object,Location,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+LotConfig,AmesHousing.csv,object,Location,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Neighborhood,AmesHousing.csv,object,Location,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Condition1,AmesHousing.csv,object,Location,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Condition2,AmesHousing.csv,object,Location,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+BldgType,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+HouseStyle,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+RoofStyle,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+RoofMatl,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Exterior1st,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Exterior2nd,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+MasVnrType,AmesHousing.csv,object,Building,False,False,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+Foundation,AmesHousing.csv,object,Building,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Heating,AmesHousing.csv,object,Amenities,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+Electrical,AmesHousing.csv,object,Amenities,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+GarageType,AmesHousing.csv,object,Amenities,False,False,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+Fence,AmesHousing.csv,object,Amenities,False,False,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+MiscFeature,AmesHousing.csv,object,Amenities,False,False,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
+SaleType,AmesHousing.csv,object,Sale,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
+SaleCondition,AmesHousing.csv,object,Sale,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1

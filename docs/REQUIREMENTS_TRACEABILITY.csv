@@ -1,0 +1,37 @@
+Requirement_ID,Rubric_Component,Marks,Description,Authoritative_Reference,Resolving_Phase,Target_Artifact,Status,Verification_Evidence
+REQ-DATA-01,EDA & Preprocessing,2,Large real dataset with at least 100000 records,Topic7 p1,Phase 01-03,reports/data_quality.md,PENDING,Ames prototype has 2925 rows; NYC/UK route targeted
+REQ-DATA-02,EDA & Preprocessing,2,At least 50 meaningful features available for modeling,Topic7 p1,Phase 01-03,docs/FEATURE_REGISTRY.csv,PENDING,Ames prototype has 89 features; new source registry needed
+REQ-DATA-03,EDA & Preprocessing,2,Data from genuine registry or government agency,Topic7 p1,Phase 01-02,docs/DATA_SOURCES.md,PENDING,NYC DOF/PLUTO or UK HMLR/EPC selected in Phase 01
+REQ-DATA-04,EDA & Preprocessing,2,Exclusion of toy/small benchmark datasets as primary,Topic7 p1,Phase 00-01,docs/DECISIONS.md,PASS,DEC-001 isolates Ames prototype to legacy namespace
+REQ-TASK-01,EDA & Preprocessing,2,Explicit definition of hedonic point-in-time valuation,Topic7 p2,Phase 01,docs/PREDICTION_CONTRACT.md,PENDING,To be frozen in Phase 01
+REQ-TASK-02,EDA & Preprocessing,2,Target transformation (log-price) justified and evaluated,Topic7 p2/p4,Phase 05,reports/target_transform.md,PENDING,Log1p established in legacy; full comparison in Phase 05
+REQ-LEAK-01,EDA & Preprocessing,2,Target leakage audit table of every feature group,Topic7 p3/p6,Phase 03,reports/leakage_audit.csv,PENDING,To be audited on new integrated dataset
+REQ-LEAK-02,EDA & Preprocessing,2,Repeat sales and near-duplicate handling,Topic7 p3,Phase 03-04,reports/cleaning_flow.csv,PENDING,Deduplication & repeat property isolation
+REQ-SPLIT-01,EDA & Preprocessing,2,Chronological or walk-forward validation splits,Topic7 p3,Phase 04,reports/split_manifest.json,PENDING,Ames used random 80/20; temporal split required
+REQ-SPLIT-02,EDA & Preprocessing,2,Spatial / group-aware evaluation design,Topic7 p4,Phase 04,reports/spatial_splits.md,PENDING,Neighborhood/borough group K-fold
+REQ-BASE-01,Model Benchmarking,5,Global mean or median price baseline,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
+REQ-BASE-02,Model Benchmarking,5,Neighborhood-median price baseline,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
+REQ-BASE-03,Model Benchmarking,5,Simple OLS linear model on core features,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
+REQ-BASE-04,Model Benchmarking,5,Regularized linear model (Ridge or Lasso),Topic7 p6,Phase 06-07,reports/cv_benchmark.csv,PENDING,Ridge benchmarked in legacy; to run on new data
+REQ-EDA-01,EDA & Preprocessing,2,Full EDA on distributions regions property types and time,Topic7 p5-6,Phase 03,reports/eda_summary.md,PENDING,Legacy EDA complete for Ames; new EDA required
+REQ-EDA-02,EDA & Preprocessing,2,Pattern of missingness & compare >= 2 imputation methods,Topic7 p4,Phase 03/05,reports/imputation_study.md,PENDING,Median vs KNN/Iterative comparison
+REQ-EDA-03,EDA & Preprocessing,2,Faulty records detection without deleting genuine luxury/distressed,Topic7 p4,Phase 03,reports/cleaning_flow.csv,PENDING,Audit rules and quarantine table
+REQ-EDA-04,EDA & Preprocessing,2,Multicollinearity diagnosis (correlation matrix & VIF),Topic7 p4,Phase 03/05,reports/collinearity_vif.csv,PENDING,VIF analysis on development features
+REQ-EDA-05,EDA & Preprocessing,2,Categorical and spatial structure encoding,Topic7 p4,Phase 05,reports/encoding_study.md,PENDING,Target encoding / one-hot / spatial coordinates
+REQ-MOD-01,Model Benchmarking,1,PCA fit on training only with and without comparison,Topic7 p6,Phase 07,reports/pca_sweep.csv,PENDING,Legacy evaluated PCA+Ridge; full comparison required
+REQ-MOD-02,Model Benchmarking,1,Decision Tree Regressor benchmarking,Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data
+REQ-MOD-03,Model Benchmarking,1,Random Forest Regressor benchmarking,Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data
+REQ-MOD-04,Model Benchmarking,2,All prescribed boosting types (AdaBoost GBM XGBoost LightGBM CatBoost),Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data
+REQ-MET-01,Model Benchmarking,5,Evaluation suite: MAE RMSE R2 and Median Absolute Percentage Error (MdAPE),Topic7 p5-6,Phase 06,src/metrics.py,PENDING,MdAPE to be added to regression_report
+REQ-MET-02,Model Benchmarking,5,Metrics on both original price scale and log transformed scale,Topic7 p4/p6,Phase 06,reports/cv_benchmark.csv,PENDING,To be output across all benchmark tables
+REQ-MET-03,Model Benchmarking,5,Error evaluation on top and bottom price percentiles,Topic7 p5,Phase 06/09/12,reports/segment_errors.csv,PENDING,Extreme price slice analysis
+REQ-ANA-01,Additional Analysis,2,Analysis A: Feature Analysis & Ablation Studies across models,Topic7 p7,Phase 09,reports/ablation_groups.csv,PENDING,Legacy completed on Ames; to run on new data
+REQ-ANA-02,Additional Analysis,2,Analysis B: Data & Prediction Visualization across models,Topic7 p7,Phase 09,reports/viz_summary.md,PENDING,Legacy completed on Ames; to run on new data
+REQ-ANA-03,Additional Analysis,2,Analysis C: Model Efficiency Analysis (time memory size Pareto),Topic7 p7,Phase 10,reports/efficiency.csv,PENDING,Legacy completed on Ames; to run on new data
+REQ-ANA-04,Additional Analysis,2,Analysis D: Robustness & Sensitivity Analysis (noise missing drift),Topic7 p7,Phase 10,reports/robustness.csv,PENDING,To be executed in Phase 10
+REQ-ANA-05,Additional Analysis,2,Analysis E: Error Analysis (where & why models fail hardest houses),Topic7 p7,Phase 09,reports/hardest_houses.csv,PENDING,Legacy completed on Ames; to run on new data
+REQ-ANA-06,Additional Analysis,2,Analysis F: Model Interpretability & Explainability (SHAP PDP ICE),Topic7 p7,Phase 10,reports/interpret_summary.md,PENDING,Legacy completed on Ames; to run on new data
+REQ-ANOM-01,Project Goal,0,Identification of divergent / over- or under-valued properties,Topic7 p1,Phase 11,reports/anomalies.csv,PENDING,Calibrated prediction interval discrepancy flags
+REQ-UI-01,Additional Project Dev & UI,2,Functional User Interface integrated with ML pipeline,Topic7 p7-8,Phase 13,reports/ui_test_report.md,PENDING,FastAPI backend and frontend verified
+REQ-UI-02,Additional Project Dev & UI,2,Interactive prediction error range and model comparisons,Topic7 p7-8,Phase 13,reports/ui_test_report.md,PENDING,Real models wired with confidence bands
+REQ-VIVA-01,Viva (individual),5,Complete project understanding defense and individual mastery,Topic7 p5/p8,Phase 14,docs/VIVA_GUIDE.md,PENDING,Comprehensive theoretical and empirical defense

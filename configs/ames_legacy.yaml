@@ -1,0 +1,52 @@
+# CasaCast — Legacy Ames Housing Configuration
+# Namespace: ames_legacy
+# Preserves configuration for the prototype De Cock (2011) Ames Housing pipeline.
+
+dataset:
+  name: "Ames Housing"
+  author: "Dean De Cock (2011)"
+  source_path: "data/raw/AmesHousing.csv"
+  rows_raw: 2930
+  outlier_rule: "GrLivArea <= 4000"
+  rows_cleaned: 2925
+  target: "SalePrice"
+  target_transform: "log1p"
+  target_inverse: "expm1"
+
+split:
+  strategy: "stratified_qcut"
+  qcut_quantiles: 5
+  test_size: 0.2
+  train_rows: 2340
+  test_rows: 585
+  random_state: 42
+
+cv:
+  folds: 5
+  shuffle: true
+  random_state: 42
+  scoring: "neg_root_mean_squared_error"
+  n_iter_search: 15
+
+paths:
+  models_dir: "models/ames_legacy"
+  reports_dir: "reports/ames_legacy"
+  figures_dir: "reports/ames_legacy/figures"
+
+models:
+  - "Ridge (baseline)"
+  - "PCA + Ridge"
+  - "Decision Tree"
+  - "Random Forest"
+  - "AdaBoost"
+  - "Gradient Boosting"
+  - "XGBoost"
+  - "LightGBM"
+  - "CatBoost"
+
+metrics:
+  - "RMSE"
+  - "MAE"
+  - "MAPE_%"
+  - "R2"
+  - "RMSLE"

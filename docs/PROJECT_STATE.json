@@ -1,0 +1,170 @@
+{
+  "plan_version": "1.0",
+  "active_phase": "01",
+  "phases": {
+    "00": {
+      "name": "Repository audit and reproducibility harness",
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Audit existing git, data, code, model, and report artifacts",
+        "Profile environment, Python dependencies, and hardware capabilities",
+        "Identify discrepancies between onboarding claims and actual implementation",
+        "Establish legacy Ames prototype namespace (configs/ames_legacy.yaml, models/ames_legacy/, reports/ames_legacy/)",
+        "Build unified CLI (src/cli.py)",
+        "Implement and execute automated test harness (tests/test_phase00_harness.py)",
+        "Document repository audit (docs/repo_audit.md) and phase report (reports/phases/phase_00.md)"
+      ],
+      "tests": [
+        {
+          "id": "T00",
+          "command": ".venv\\Scripts\\python.exe -m pytest -q",
+          "status": "PASS",
+          "timestamp": "2026-11-29T16:20:35+05:30",
+          "summary": "12 passed, 15 subtests passed in 4.64s"
+        },
+        {
+          "id": "CLI_SMOKE",
+          "command": ".venv\\Scripts\\python.exe -m src.cli smoke",
+          "status": "PASS",
+          "timestamp": "2026-11-29T16:19:31+05:30",
+          "summary": "Smoke pipeline completed successfully in 2.21s"
+        }
+      ],
+      "artifacts": [
+        "configs/ames_legacy.yaml",
+        "models/ames_legacy/metadata.json",
+        "reports/ames_legacy/benchmark.csv",
+        "docs/IMPLEMENTATION_MASTERPLAN.md",
+        "docs/DECISIONS.md",
+        "docs/REQUIREMENTS_TRACEABILITY.csv",
+        "docs/BLOCKERS.md",
+        "docs/DATA_SOURCES.md",
+        "docs/FEATURE_REGISTRY.csv",
+        "docs/repo_audit.md",
+        "reports/phases/phase_00.md",
+        "src/cli.py",
+        "tests/test_phase00_harness.py"
+      ],
+      "blockers": []
+    },
+    "01": {
+      "name": "Dataset selection and prediction contract",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "02": {
+      "name": "Source acquisition and point-in-time integration",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "03": {
+      "name": "Cleaning, feature registry, EDA and leakage audit",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "04": {
+      "name": "Temporal, spatial and grouped validation",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "05": {
+      "name": "Preprocessing, encoding and target experiments",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "06": {
+      "name": "Baselines, metrics and evaluation harness",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "07": {
+      "name": "Nine models, tuning and PCA",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "08": {
+      "name": "Cross-model ensembles and optimality study",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "09": {
+      "name": "Analyses A/B/E: features, visualization, errors",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "10": {
+      "name": "Analyses C/D/F: efficiency, robustness, explanations",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "11": {
+      "name": "Calibration, anomaly detection and inference contract",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "12": {
+      "name": "Locked final evaluation",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "13": {
+      "name": "UI migration, functional tests and deployment",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    },
+    "14": {
+      "name": "Final reproducibility, rubric audit, report and viva",
+      "status": "NOT_STARTED",
+      "completed_tasks": [],
+      "tests": [],
+      "artifacts": [],
+      "blockers": []
+    }
+  },
+  "dataset_id": "ames_legacy",
+  "dataset_sha256": "FB12807019D0CA6F647F7668440FD03005B649C7C2A132B0A6FC5CF3F6D1A324",
+  "split_manifest_sha256": null,
+  "locked_config_sha256": null,
+  "final_test_status": "SEALED",
+  "last_verified_commit": "ec74cb9",
+  "next_action": "Awaiting user instruction 'Implement the next phase' to start Phase 01 (Dataset Selection & Prediction Contract)"
+}

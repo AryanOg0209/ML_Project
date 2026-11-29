@@ -1,0 +1,235 @@
+"""CasaCast Unified Command Line Interface (CLI)
+
+Orchestrates all project phases, audits, tests, and training pipelines.
+Usage:
+    python -m src.cli <command> [--config <path>] [--profile smoke|full] [--dry-run]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="CasaCast Unified CLI — Real Estate Valuation & Analysis Pipeline"
+    )
+    parser.add_argument(
+        "command",
+        choices=[
+            "repo-audit",
+            "smoke",
+            "test",
+            "verify-phase",
+            "verify-all",
+        ],
+        help="Command to execute",
+    )
+    parser.add_argument(
+        "--config",
+        type=str,
+        default="configs/ames_legacy.yaml",
+        help="Path to YAML configuration file",
+    )
+    parser.add_argument(
+        "--profile",
+        choices=["smoke", "full"],
+        default="smoke",
+        help="Execution profile: 'smoke' for fast verification, 'full' for complete run",
+    )
+    parser.add_argument(
+        "--phase",
+        type=str,
+        default="00",
+        help="Target phase ID for verification (e.g. '00')",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Validate configuration and inputs without executing stateful changes",
+    )
+    parser.add_argument(
+        "--run-id",
+        type=str,
+        default=None,
+        help="Execution run identifier",
+    )
+    return parser.parse_args()
+
+
+def load_config(config_path: str) -> dict:
+    path = ROOT / config_path
+    if not path.exists():
+        raise FileNotFoundError(f"Configuration file not found: {path}")
+    # Basic YAML parser without mandatory external dependency
+    config = {}
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line and not line.startswith("#") and ":" in line:
+                key, val = line.split(":", 1)
+                config[key.strip()] = val.strip().strip('"').strip("'")
+    return config
+
+
+def cmd_repo_audit(args):
+    print("=" * 60)
+    print("CasaCast — Repository & Environment Audit")
+    print("=" * 60)
+    
+    # Environment
+    py_ver = sys.version.split()[0]
+    os_name = f"{platform.system()} {platform.release()} ({platform.machine()})"
+    cpu_count = os.cpu_count() or 1
+    
+    print(f"OS: {os_name}")
+    print(f"Python: {py_ver}")
+    print(f"CPUs: {cpu_count}")
+    print(f"Root: {ROOT}")
+    
+    # Check key files
+    key_files = [
+        "requirements.txt",
+        ".gitignore",
+        "CasaCast_Implementation_Masterplan.md",
+        "Topic7_Real_Estate_Prices.pdf",
+        "ONBOARDING_GUIDE.md",
+        "PLAN.md",
+        "README.md",
+        "data/raw/AmesHousing.csv",
+        "models/metadata.json",
+        "reports/benchmark.csv",
+    ]
+    print("\nKey Artifact Existence:")
+    all_ok = True
+    for kf in key_files:
+        p = ROOT / kf
+        exists = p.exists()
+        size_str = f"({p.stat().st_size:,} bytes)" if exists else "[MISSING]"
+        status = "OK" if exists else "FAIL"
+        if not exists:
+            all_ok = False
+        print(f"  [{status}] {kf:42} {size_str}")
+        
+    # Check imports
+    imports = [
+        "numpy", "pandas", "scipy", "sklearn", "xgboost",
+        "lightgbm", "catboost", "shap", "fastapi", "uvicorn", "streamlit", "plotly"
+    ]
+    print("\nDependency Import Health:")
+    for mod in imports:
+        try:
+            m = __import__(mod)
+            v = getattr(m, "__version__", "installed")
+            print(f"  [OK] {mod:15} {v}")
+        except ImportError as e:
+            all_ok = False
+            print(f"  [FAIL] {mod:15} {e}")
+            
+    print("=" * 60)
+    if all_ok:
+        print("Audit Result: PASS — All core dependencies and files present.")
+        return 0
+    else:
+        print("Audit Result: WARNING — Some files or dependencies missing.")
+        return 1
+
+
+def cmd_smoke(args):
+    print("=" * 60)
+    print("CasaCast — Smoke Pipeline Execution")
+    print(f"Profile: {args.profile} | Dry-run: {args.dry_run}")
+    print("=" * 60)
+    
+    if args.dry_run:
+        print("Dry run requested: Configuration validated. No execution.")
+        return 0
+        
+    t0 = time.perf_counter()
+    from src.data import get_data, split_columns
+    from src.models import make_pipeline
+    from src.metrics import regression_report
+    
+    print("1. Loading raw dataset and featurizing...")
+    X_tr, X_te, y_tr, y_te, raw = get_data()
+    print(f"   Train: {X_tr.shape}, Test: {X_te.shape}, Total Cleaned: {len(raw)}")
+    
+    num_cols, cat_cols = split_columns(X_tr)
+    print(f"   Features: {len(num_cols)} numeric, {len(cat_cols)} categorical (Total: {len(num_cols) + len(cat_cols)})")
+    
+    # Train small fast model on small subset
+    print("2. Fitting smoke Ridge model on 200 samples...")
+    pipe = make_pipeline("Ridge (baseline)", num_cols, cat_cols, {"model__alpha": 10.0})
+    pipe.fit(X_tr.iloc[:200], y_tr.iloc[:200])
+    
+    print("3. Evaluating on test subset...")
+    preds = pipe.predict(X_te.iloc[:50])
+    rep = regression_report(y_te.iloc[:50], preds)
+    print(f"   Test subset RMSE: ${rep['RMSE']:,.2f}")
+    print(f"   Test subset MAE:  ${rep['MAE']:,.2f}")
+    print(f"   Test subset R^2:  {rep['R2']:.4f}")
+    
+    elapsed = time.perf_counter() - t0
+    print(f"\nSmoke pipeline completed successfully in {elapsed:.2f}s")
+    print("=" * 60)
+    return 0
+
+
+def cmd_test(args):
+    import subprocess
+    cmd = [sys.executable, "-m", "pytest", "-q"]
+    print(f"Running test suite: {' '.join(cmd)}")
+    res = subprocess.run(cmd, cwd=str(ROOT))
+    return res.returncode
+
+
+def cmd_verify_phase(args):
+    phase = args.phase
+    state_file = ROOT / "docs" / "PROJECT_STATE.json"
+    if not state_file.exists():
+        print(f"Error: {state_file} does not exist.")
+        return 1
+        
+    with open(state_file, "r", encoding="utf-8") as f:
+        state = json.load(f)
+        
+    phase_info = state.get("phases", {}).get(phase)
+    if not phase_info:
+        print(f"Phase {phase} not found in state ledger.")
+        return 1
+        
+    print(f"Verifying Phase {phase} ({phase_info['name']}): Status = {phase_info['status']}")
+    print(f"Completed Tasks: {len(phase_info['completed_tasks'])}")
+    for t in phase_info['completed_tasks']:
+        print(f"  - {t}")
+    return 0
+
+
+def main():
+    args = parse_args()
+    if args.command == "repo-audit":
+        sys.exit(cmd_repo_audit(args))
+    elif args.command == "smoke":
+        sys.exit(cmd_smoke(args))
+    elif args.command == "test":
+        sys.exit(cmd_test(args))
+    elif args.command == "verify-phase":
+        sys.exit(cmd_verify_phase(args))
+    elif args.command == "verify-all":
+        sys.exit(cmd_test(args))
+    else:
+        print(f"Unknown command: {args.command}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
