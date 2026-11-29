@@ -26,21 +26,23 @@ This registry records every external data source evaluated, piloted, or integrat
 ### 2.1 NYC Department of Finance — Annualized & Rolling Sales
 - **Provider:** New York City Department of Finance (DOF)
 - **Official Discovery Page:** https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page
-- **Rolling Sales Page:** https://www.nyc.gov/site/finance/property/property-rolling-sales-data.page
+- **Direct Annualized Downloads:** `https://www.nyc.gov/assets/finance/downloads/pdf/rolling_sales/annualized-sales/<year>/<year>_<borough>.xlsx`
 - **Coverage:** All 5 boroughs (Manhattan, Bronx, Brooklyn, Queens, Staten Island)
-- **Time Span:** 2003 – 2024 (Annualized calendar-year releases)
-- **Join Key:** Borough-Block-Lot (BBL) identifier
-- **Attributes:** Borough, Neighborhood, Building Class Category, Tax Class, Block, Lot, Easement, Building Class at Sale, Address, Apartment Number, Zip Code, Residential Units, Commercial Units, Total Units, Land Square Feet, Gross Square Feet, Year Built, Tax Class at Sale, Building Class at Sale, Sale Price, Sale Date.
+- **Time Span:** 2003 – 2024 (Annualized calendar-year releases); target window: 2019–2024
+- **Join Key:** Borough-Block-Lot (BBL) identifier (`boro_code + str(block).zfill(5) + str(lot).zfill(4)`)
+- **Attributes:** Borough, Neighborhood, Building Class Category, Tax Class, Block, Lot, Easement, Building Class at Present, Address, Apartment Number, Zip Code, Residential Units, Commercial Units, Total Units, Land Square Feet, Gross Square Feet, Year Built, Tax Class at Time of Sale, Building Class at Time of Sale, Sale Price, Sale Date.
 - **Licensing:** Open NYC City data; public domain.
+- **Pilot Verification (2024 Staten Island):** Downloaded `2024_staten_island.xlsx` (876 KB); 7,664 sales parsed, 6,089 1–3 family dwellings, 3,711 positive market sales $> \$10,000$.
 
 ### 2.2 NYC Department of City Planning — PLUTO & MapPLUTO
 - **Provider:** NYC Department of City Planning (DCP)
 - **Official Discovery Page:** https://data.cityofnewyork.us/City-Government/Primary-Land-Use-Tax-Lot-Output-PLUTO-/64uk-42ks/about_data
-- **Archive Page:** https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change
-- **Coverage:** All tax parcels across New York City
+- **Socrata API:** `https://data.cityofnewyork.us/resource/64uk-42ks.json`
+- **Coverage:** All tax parcels across New York City (~858,000 tax lots)
 - **Join Key:** Borough-Block-Lot (BBL)
-- **Attributes:** 80+ tax-lot physical and zoning attributes: LotArea, BldgArea, ResArea, ComArea, NumBldgs, NumFloors, UnitsRes, UnitsTotal, LotFront, LotDepth, BldgFront, BldgDepth, LandUse, Easements, ProxCode, LotType, SplitZone, BldgClass, LandUse, OwnerType, OwnerName, HistDist, Landmark, BuiltFAR, ResFAR, CommFAR, FacilFAR, XCoord, YCoord, CD, CT2020, CB2020, Council, ZipCode, Sanborn, TaxMap, Sanborn, AssessLand, AssessTot, etc.
+- **Attributes:** 85 tax-lot physical and zoning attributes: LotArea, BldgArea, ResArea, ComArea, NumBldgs, NumFloors, UnitsRes, UnitsTotal, LotFront, LotDepth, BldgFront, BldgDepth, LandUse, Easements, ProxCode, LotType, SplitZone, BldgClass, LandUse, OwnerType, OwnerName, HistDist, Landmark, BuiltFAR, ResFAR, CommFAR, FacilFAR, XCoord, YCoord, CD, CT2020, CB2020, Council, ZipCode, Sanborn, TaxMap, AssessLand, AssessTot, etc.
 - **Licensing:** Open NYC City data; public domain.
+- **Pilot Verification:** Fetched 2,000 parcels via Socrata API; verified 10-digit BBL join to Staten Island sales via DuckDB.
 
 ### 2.3 Macroeconomic Context (Federal Reserve Bank of St. Louis FRED / ALFRED)
 - **Series:** `MORTGAGE30US` (30-Year Fixed Rate Mortgage Average in the United States)

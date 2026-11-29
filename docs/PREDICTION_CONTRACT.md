@@ -1,0 +1,141 @@
+# CasaCast — Formal Prediction Contract & Modeling Specification
+
+**Version:** 1.0  
+**Phase:** Phase 01 (Dataset Selection and Prediction Contract)  
+**Status:** FROZEN & RATIFIED  
+**Authoritative Standards:** `Topic7_Real_Estate_Prices.pdf` and `CasaCast_Implementation_Masterplan.md`
+
+---
+
+## 1. Problem Formulation & Prediction Objective
+
+### 1.1 Objective
+The primary objective of CasaCast is **point-in-time hedonic valuation** of residential real estate: estimating the fair market transaction price of a residential property at a specified valuation date $t$, using physical, zoning, geospatial, and macroeconomic information available to the market prior to or at date $t$.
+
+### 1.2 Mathematical Formulation
+The problem is framed as a supervised regression task:
+$$\hat{y} = f(\mathbf{x}_t)$$
+where $\mathbf{x}_t \in \mathbb{R}^d$ represents the feature vector strictly observable at or before transaction date $t$, and $y = \text{SalePrice} \in \mathbb{R}^+$ is the recorded transaction amount in nominal US Dollars ($ USD).
+
+Because residential real estate prices follow a right-skewed, approximately log-normal distribution, the optimization is performed in natural log space:
+$$z = \ln(1 + \text{SalePrice}) = \text{log1p}(\text{SalePrice})$$
+Models predict $\hat{z}$, and predictions are converted back into currency for human evaluation and reporting via the inverse transformation:
+$$\hat{y} = \exp(\hat{z}) - 1 = \text{expm1}(\hat{z})$$
+
+---
+
+## 2. Scope & Target Population
+
+### 2.1 Geographical Scope
+- **Jurisdiction:** City of New York, United States.
+- **Sub-regions:** All five boroughs / counties:
+  1. Manhattan (New York County, Borough Code 1)
+  2. Bronx (Bronx County, Borough Code 2)
+  3. Brooklyn (Kings County, Borough Code 3)
+  4. Queens (Queens County, Borough Code 4)
+  5. Staten Island (Richmond County, Borough Code 5)
+
+### 2.2 Property Classes
+Eligible property types are restricted to genuine residential housing:
+- **01 ONE FAMILY DWELLINGS:** Detached and semi-detached single-family homes.
+- **02 TWO FAMILY DWELLINGS:** Duplexes and two-family converted structures.
+- **03 THREE FAMILY DWELLINGS:** Triplexes and three-family residential structures.
+- **04 TAX CLASS 1 CONDOS & SINGLE RESIDENTIAL CONDOS:** Individual residential apartment units mapped with valid unit/parcel associations.
+- **Statutory Parcel Identifier:** Borough-Block-Lot (BBL), the official 10-digit tax lot key linking transaction records to cadastral physical attributes.
+
+*Excluded Classes:* Non-residential properties (commercial offices, retail, factories, warehouses, public utilities, vacant commercial parcels, and institutional properties) are excluded from the primary valuation model to avoid domain distortion.
+
+### 2.3 Time Window & Volume Gate
+- **Observation Window:** Multi-year observation period spanning **2019 to 2024** (6 calendar years of complete NYC Department of Finance annualized sales).
+- **Volume Expectation:** Raw sales volume exceeds ~450,000 transactions; post-cleaning, deduplication, and residential filtering retains **150,000 to 200,000+ eligible transactions**, securely surpassing the authoritative course requirement of $\ge 100,000$ records.
+
+### 2.4 Market Eligibility Criteria
+- **Arm's Length Transactions:** Transactions with recorded sale price $\ge \$10,000$ are retained as valid market sales. Transactions with price $<\$10,000$ (nominal \$0 or \$1 transfers between family members, court-ordered deed redistributions, foreclosure transfers to lienholders) are quarantined and excluded from training to prevent distortion of market value planes.
+- **Extreme Luxury Outliers:** Valid luxury market sales are preserved in the training distribution to avoid artificial truncation, but evaluated separately under the tail percentile rubric.
+
+---
+
+## 3. Four-Way Chronological Data Partitioning Architecture
+
+To completely eliminate lookahead leakage, selection bias, and holdout contamination, the dataset is divided into **four logically and temporally disjoint partitions**:
+
+```
+Time Horizon: 2019 ──> 2020 ──> 2021 ──> 2022 ──> 2023 ──> 2024
+┌─────────────────────────────────┬──────────┬──────────┬──────────────┐
+│  Partition 1: Base Dev Train    │ Part. 2: │ Part. 3: │ Partition 4: │
+│     (2019-01 to 2021-12)        │ Valid.   │ Calibr.  │ Sealed Test  │
+│          ~60% of data           │  (2022)  │  (2023)  │    (2024)    │
+│  - 5-Fold Expanding CV          │  ~10%    │  ~10%    │    ~20%      │
+│  - Imputers / Scalers fit here  │  - Tuning│  - Conf. │ - STRICTLY   │
+│  - Pipeline transformations     │  - Select│  - Anom. │   SEALED     │
+└─────────────────────────────────┴──────────┴──────────┴──────────────┘
+```
+
+1. **Partition 1: Base Development Training (~60% of timeline, ~90,000–120,000 records):**
+   - Spans 2019-01-01 to 2021-12-31.
+   - Used for expanding-window chronological cross-validation.
+   - All learned transformations (imputers, scalers, target encoders, PCA) are fit **strictly inside each cross-validation fold**.
+2. **Partition 2: Model Selection & Hyperparameter Validation (~10% of timeline, ~20,000–25,000 records):**
+   - Spans 2022-01-01 to 2022-12-31.
+   - Used to compare out-of-fold candidate model architectures, evaluate feature ablation (Analysis A), select top-$k$ mutual information features, and evaluate cross-model ensembles.
+3. **Partition 3: Independent Uncertainty Calibration (~10% of timeline, ~20,000–25,000 records):**
+   - Spans 2023-01-01 to 2023-12-31.
+   - Models are frozen before this partition.
+   - Used exclusively for conformal prediction interval calibration and establishing practical anomaly thresholds ($\Delta_{over}$, $\Delta_{under}$).
+   - **Never used for model training, tuning, or feature selection.**
+4. **Partition 4: Sealed Final Evaluation (~20% of timeline, ~30,000–40,000 records):**
+   - Spans 2024-01-01 to 2024-12-31.
+   - **STRICTLY SEALED** until Phase 12.
+   - Zero labels or features are inspected during development. Evaluated once and only once in Phase 12 to generate verified, unbiased benchmark metrics.
+
+---
+
+## 4. Feature Space Governance & Leakage Audit
+
+### 4.1 Permissible Feature Groups (Safe at Prediction Time $t$)
+1. **Physical Parcel Dimensions (from NYC DCP PLUTO):** Lot area, gross building area, residential area, building frontage, building depth, lot frontage, lot depth, number of stories, number of residential units, total units.
+2. **Age & Structural Timeline:** Effective age ($\max(0, \text{YrSold} - \text{YearBuilt})$), renovation indicator ($\mathbb{I}(\text{YearAlter1} > 0)$), years since alteration ($\max(0, \text{YrSold} - \text{YearAlter1})$).
+3. **Zoning & Land Use:** Primary zoning district, commercial overlay, special district, built FAR (Floor Area Ratio), maximum permitted residential FAR, landmark flag, historic district flag.
+4. **Geographic & Spatial Coordinates:** Borough, neighborhood code, community district, census tract 2020, council district, postal code, spatial coordinates ($X, Y$ State Plane New York Long Island CRS / EPSG:2263 or WGS84 latitude/longitude).
+5. **Macroeconomic Market Context:** 30-year fixed mortgage interest rate lagged by release date, consumer price index (CPI) lagged by monthly publication schedule, regional housing price index (HPI).
+6. **Fold-Safe Historical Market Context:** Trailing neighborhood median sale price computed **strictly from sales occurring prior to date $t$ within the training partition**.
+
+### 4.2 Forbidden & Leaking Attributes (Strictly Excluded)
+- `SALE PRICE`: The dependent variable. Never passed to feature transformations.
+- `PRICE PER SQ FT`: Derived directly from the target sale price.
+- `POST-SALE ASSESSED VALUES`: Tax assessments published after the sale date reflecting the transaction price.
+- `FUTURE COMPARABLE SALES`: Any transaction occurring on or after date $t$.
+- `UNAUDITED LISTING / REDUCTION DATA`: Asking prices and days on market unless proven to be unrevised pre-sale public listing records.
+
+---
+
+## 5. Anomaly Detection & Value Divergence Contract
+
+### 5.1 Formulation
+A core deliverable under `Topic7_Real_Estate_Prices.pdf` (p. 1) is identifying properties whose predicted fair-market value diverges sharply from observed transaction prices (potentially overvalued or undervalued properties).
+
+### 5.2 Operating Protocol
+- During standard inference, the user supplies property characteristics and valuation date $t$. The model produces:
+  - Point valuation estimate: $\hat{y} = \text{expm1}(\hat{z})$
+  - 80% Conformal prediction interval: $[L, U]$ derived from Partition 3 calibration scores.
+- The user may optionally provide an observed sale or listing price $p$ **after** prediction.
+- The inference engine computes the percentage divergence gap:
+  $$\text{Gap}_{\%} = \frac{p - \hat{y}}{\hat{y}} \times 100\%$$
+- Status classification:
+  - **Potentially Overvalued (Above Model Estimate):** $p > U$ and $\text{Gap}_{\%} \ge +10\%$.
+  - **Potentially Undervalued (Below Model Estimate):** $p < L$ and $\text{Gap}_{\%} \le -10\%$.
+  - **Within Fair Market Range:** $L \le p \le U$ or $|\text{Gap}_{\%}| < 10\%$.
+- Discrepancy flags are accompanied by an economic disclaimer: market divergence indicates statistical discrepancy relative to physical and geographic comparables, not a guarantee of speculative arbitrage or professional appraisal certification.
+
+---
+
+## 6. Intended Audience & Operational Limitations
+
+### 6.1 Intended Users
+The system is engineered for property valuation teams, residential real estate analysts, mortgage risk researchers, and urban policy planners seeking defensible, explainable valuation models.
+
+### 6.2 Key Operational Limitations
+1. **Geographical Domain:** Valid only within the five boroughs of New York City. Cannot be extrapolated to other municipalities without retraining.
+2. **Temporal Support:** Valid for historical valuations within the observed economic cycle (2019–2024). Future market regimes require model recalibration.
+3. **Interior Cosmetic Details:** Public tax-lot records (PLUTO) capture exterior physical dimensions, zoning, and structural age, but omit unrecorded luxury interior renovations (e.g. Italian marble countertops, custom smart-home automation).
+4. **Piecewise Constant Extrapolation:** Tree-based ensemble estimators (Random Forest, CatBoost, XGBoost) cannot extrapolate linear trends beyond the maximum square footage or age observed in training data.

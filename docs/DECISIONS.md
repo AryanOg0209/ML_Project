@@ -71,3 +71,21 @@ This log records every architectural, statistical, and operational decision made
   Provides a single programmatic control plane for all phases, ensuring auditability and reproducible execution logs.
 - **Consequences:**
   All phase tasks can be invoked uniformly from scripts, tests, or interactive shells.
+
+---
+
+### DEC-006: Selection of NYC DOF Sales and DCP PLUTO over UK Land Registry
+- **Date:** 2026-11-29
+- **Status:** APPROVED & RATIFIED (Phase 01)
+- **Context:**
+  Topic 7 rubric mandates a dataset with $\ge 100,000$ records and $50+$ features, excluding Ames Housing. Two primary routes were evaluated: NYC Department of Finance (DOF) Annualized Sales joined with NYC Department of City Planning (DCP) PLUTO tax-lot characteristics, versus UK HM Land Registry (HMLR) Price Paid Data joined with Domestic Energy Performance Certificates (EPC).
+- **Decision:**
+  Select **New York City (DOF Sales + DCP PLUTO)** as the primary dataset. Retain UK HMLR as a documented secondary fallback.
+- **Rationale:**
+  1. *Join Key Reliability:* NYC provides an exact, statutory 10-digit parcel identifier (Borough-Block-Lot / BBL) with $>90\%$ join success on parcel sales. In contrast, the UK route requires fuzzy text address matching between PPD and EPC, resulting in 40%–50% attrition and ambiguous matches.
+  2. *Feature Richness:* NYC PLUTO provides 80+ parcel attributes (lot dimensions, building areas, zoning capacities, structural age, coordinates), directly yielding 65+ safe features. UK Price Paid has only 3 physical attributes, and EPC provides ~20, requiring extensive external scraping to reach 50 features.
+  3. *Open Licensing:* NYC DOF and PLUTO are public domain open data with direct HTTP downloads and no login barriers. In contrast, UK Domestic EPC bulk data explicitly requires `GOV.UK One Login` authentication.
+  4. *Memory Constraints:* NYC 6-year sales + PLUTO fits within ~300 MB Parquet and executes in DuckDB with an enforced `max_memory='2GB'` cap, fitting safely within the machine's 3 GB available RAM. National UK EPC CSV exceeds 15 GB uncompressed, creating severe OOM risks.
+- **Consequences:**
+  Phase 02 will acquire NYC DOF annualized sales (2019–2024) across all five boroughs, NYC DCP PLUTO parcel records, and FRED 30-year mortgage rates.
+

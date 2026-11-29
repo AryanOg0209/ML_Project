@@ -13,8 +13,8 @@ This document tracks all active and resolved blockers across all project phases.
 - **Attempted Actions:**
   Audited full repository. Created legacy namespace (`configs/ames_legacy.yaml`, `models/ames_legacy/`, `reports/ames_legacy/`) to preserve the working Ames prototype for comparative analysis, baseline benchmarking, and test suite verification.
 - **Resolution Strategy:**
-  Execute Phase 01 (Dataset Selection & Feasibility) to pilot public transaction registries (NYC Department of Finance Annualized Sales 2010–2024 joined with NYC DCP PLUTO tax-lot characteristics, or UK HM Land Registry Price Paid Data joined with EPC). Ingest real data to satisfy the >=100,000 rows and >=50 features requirement.
-- **Owner:** Implementation Agent / User
-- **Status:** OPEN (Scheduled for Phase 01 resolution)
+  Phase 01 completed live feasibility and pilot joins on NYC DOF Sales (2024 Staten Island pilot: 7,664 sales, 6,089 1–3 family dwellings, $>\$10\text{k}$ arm's length) and NYC DCP PLUTO parcels (85 raw columns). Confirmed BBL 10-digit join execution with DuckDB 2.0.1. NYC route selected under DEC-006 to acquire ~180,000 cleaned 1–3 family sales across 2019–2024.
+- **Owner:** Implementation Agent
+- **Status:** IN_PROGRESS (Route approved, data acquisition scheduled for Phase 02)
 - **Required User Action:**
-  None for Phase 00. When Phase 01 begins, the agent will test automated downloads of NYC DOF/PLUTO public data. If network access or provider gating requires manual download, the agent will provide exact URLs and target paths.
+  None. Automated HTTP downloads of NYC DOF annualized spreadsheets and PLUTO CSV will execute in Phase 02. If any network timeout occurs, exact files and directories will be provided.

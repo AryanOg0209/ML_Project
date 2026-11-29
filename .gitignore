@@ -16,6 +16,7 @@ catboost_info/
 # Logs and runtime caches
 *.log
 logs/
+scratch/
 
 # Large raw datasets (track manifests, not raw data dumps)
 data/raw/nyc/

@@ -1,14 +1,14 @@
 Requirement_ID,Rubric_Component,Marks,Description,Authoritative_Reference,Resolving_Phase,Target_Artifact,Status,Verification_Evidence
-REQ-DATA-01,EDA & Preprocessing,2,Large real dataset with at least 100000 records,Topic7 p1,Phase 01-03,reports/data_quality.md,PENDING,Ames prototype has 2925 rows; NYC/UK route targeted
-REQ-DATA-02,EDA & Preprocessing,2,At least 50 meaningful features available for modeling,Topic7 p1,Phase 01-03,docs/FEATURE_REGISTRY.csv,PENDING,Ames prototype has 89 features; new source registry needed
-REQ-DATA-03,EDA & Preprocessing,2,Data from genuine registry or government agency,Topic7 p1,Phase 01-02,docs/DATA_SOURCES.md,PENDING,NYC DOF/PLUTO or UK HMLR/EPC selected in Phase 01
-REQ-DATA-04,EDA & Preprocessing,2,Exclusion of toy/small benchmark datasets as primary,Topic7 p1,Phase 00-01,docs/DECISIONS.md,PASS,DEC-001 isolates Ames prototype to legacy namespace
-REQ-TASK-01,EDA & Preprocessing,2,Explicit definition of hedonic point-in-time valuation,Topic7 p2,Phase 01,docs/PREDICTION_CONTRACT.md,PENDING,To be frozen in Phase 01
-REQ-TASK-02,EDA & Preprocessing,2,Target transformation (log-price) justified and evaluated,Topic7 p2/p4,Phase 05,reports/target_transform.md,PENDING,Log1p established in legacy; full comparison in Phase 05
+REQ-DATA-01,EDA & Preprocessing,2,Large real dataset with at least 100000 records,Topic7 p1,Phase 01-03,reports/dataset_feasibility.md,PENDING,Feasibility established for NYC DOF 2019-2024 (~180k clean 1-3 family sales); acquisition Phase 02
+REQ-DATA-02,EDA & Preprocessing,2,At least 50 meaningful features available for modeling,Topic7 p1,Phase 01-03,docs/FEATURE_REGISTRY.csv,PENDING,Feasibility confirmed with 85 PLUTO parcel columns; registry build Phase 03
+REQ-DATA-03,EDA & Preprocessing,2,Data from genuine registry or government agency,Topic7 p1,Phase 01-02,docs/DATA_SOURCES.md,PENDING,NYC DOF deed registry & DCP PLUTO confirmed official public sources; acquisition Phase 02
+REQ-DATA-04,EDA & Preprocessing,2,Exclusion of toy/small benchmark datasets as primary,Topic7 p1,Phase 00-01,docs/DECISIONS.md,PASS,DEC-001 isolates Ames prototype; DEC-006 ratifies NYC primary dataset
+REQ-TASK-01,EDA & Preprocessing,2,Explicit definition of hedonic point-in-time valuation,Topic7 p2,Phase 01,docs/PREDICTION_CONTRACT.md,PASS,Frozen and ratified in docs/PREDICTION_CONTRACT.md
+REQ-TASK-02,EDA & Preprocessing,2,Target transformation (log-price) justified and evaluated,Topic7 p2/p4,Phase 05,reports/target_transform.md,PENDING,Log1p established in legacy & prediction contract; comparison Phase 05
 REQ-LEAK-01,EDA & Preprocessing,2,Target leakage audit table of every feature group,Topic7 p3/p6,Phase 03,reports/leakage_audit.csv,PENDING,To be audited on new integrated dataset
 REQ-LEAK-02,EDA & Preprocessing,2,Repeat sales and near-duplicate handling,Topic7 p3,Phase 03-04,reports/cleaning_flow.csv,PENDING,Deduplication & repeat property isolation
-REQ-SPLIT-01,EDA & Preprocessing,2,Chronological or walk-forward validation splits,Topic7 p3,Phase 04,reports/split_manifest.json,PENDING,Ames used random 80/20; temporal split required
-REQ-SPLIT-02,EDA & Preprocessing,2,Spatial / group-aware evaluation design,Topic7 p4,Phase 04,reports/spatial_splits.md,PENDING,Neighborhood/borough group K-fold
+REQ-SPLIT-01,EDA & Preprocessing,2,Chronological or walk-forward validation splits,Topic7 p3,Phase 01/04,docs/PREDICTION_CONTRACT.md,IN_PROGRESS,4-way chronological partition design frozen in prediction contract; split execution Phase 04
+REQ-SPLIT-02,EDA & Preprocessing,2,Spatial / group-aware evaluation design,Topic7 p4,Phase 01/04,docs/PREDICTION_CONTRACT.md,IN_PROGRESS,5-borough cross-county holdout design frozen in prediction contract; split execution Phase 04
 REQ-BASE-01,Model Benchmarking,5,Global mean or median price baseline,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
 REQ-BASE-02,Model Benchmarking,5,Neighborhood-median price baseline,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
 REQ-BASE-03,Model Benchmarking,5,Simple OLS linear model on core features,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06

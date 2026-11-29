@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "01",
+  "active_phase": "02",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -49,10 +49,37 @@
     },
     "01": {
       "name": "Dataset selection and prediction contract",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Create Git checkpoint (5f160bf) for Phase 00",
+        "Investigate candidate dataset 1 (NYC DOF Annualized Sales + NYC DCP PLUTO)",
+        "Investigate candidate dataset 2 (UK HM Land Registry PPD + Domestic EPC)",
+        "Download and parse real 2024 Staten Island sales sample (7,664 rows, 21 columns)",
+        "Query NYC Open Data Socrata API for PLUTO parcels (85 columns) and verify 10-digit BBL key",
+        "Execute pilot BBL join between sales and PLUTO using DuckDB",
+        "Investigate UK Price Paid sample (155 MB/year, only 3 physical features) and EPC login gating (GOV.UK One Login)",
+        "Investigate multi-city US mixture vs single unified metropolitan basin (NYC 5 boroughs)",
+        "Install and verify DuckDB 2.0.1 memory-bounded streaming architecture (SET max_memory='2GB')",
+        "Prepare comprehensive feasibility report and comparison matrix (reports/dataset_feasibility.md)",
+        "Freeze formal prediction contract with 4-way chronological partitions (docs/PREDICTION_CONTRACT.md)",
+        "Ratify DEC-006 selecting NYC DOF + PLUTO as primary dataset",
+        "Implement and pass Phase 01 feasibility tests (tests/test_phase01_feasibility.py)"
+      ],
+      "tests": [
+        {
+          "id": "T01",
+          "command": ".venv\\Scripts\\python.exe -m pytest -q",
+          "status": "PASS",
+          "timestamp": "2026-11-29T16:47:44+05:30",
+          "summary": "17 passed, 15 subtests passed in 13.37s"
+        }
+      ],
+      "artifacts": [
+        "docs/PREDICTION_CONTRACT.md",
+        "reports/dataset_feasibility.md",
+        "reports/phases/phase_01.md",
+        "tests/test_phase01_feasibility.py"
+      ],
       "blockers": []
     },
     "02": {
@@ -160,11 +187,12 @@
       "blockers": []
     }
   },
-  "dataset_id": "ames_legacy",
+  "dataset_id": "ames_legacy (prototype only; non-compliant under Topic 7)",
   "dataset_sha256": "FB12807019D0CA6F647F7668440FD03005B649C7C2A132B0A6FC5CF3F6D1A324",
+  "dataset_compliance": "PENDING (Ames isolated as legacy; primary dataset >=100k rows, 50+ features being investigated in Phase 01)",
   "split_manifest_sha256": null,
   "locked_config_sha256": null,
   "final_test_status": "SEALED",
-  "last_verified_commit": "ec74cb9",
-  "next_action": "Awaiting user instruction 'Implement the next phase' to start Phase 01 (Dataset Selection & Prediction Contract)"
+  "last_verified_commit": "5f160bf",
+  "next_action": "Awaiting user instruction 'Implement the next phase' to start Phase 02 (Source Acquisition and Point-in-Time Integration)"
 }
