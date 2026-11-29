@@ -1,0 +1,21 @@
+feature,model,effect_%
+"Floor area (sq ft), houses",LightGBM,34.10501637396437
+"Floor area (sq ft), houses",CatBoost,37.427161680150675
+"Floor area (sq ft), houses",Random Forest,25.868695959638764
+"Floor area (sq ft), houses",Ridge,74.92112211325122
+"Floor area (sq ft), houses",Decision Tree,27.74054951783793
+Building age (years),LightGBM,-14.471783868178111
+Building age (years),CatBoost,-13.744374575316066
+Building age (years),Random Forest,-3.4980720757291306
+Building age (years),Ridge,-9.94700496802966
+Building age (years),Decision Tree,-0.734656489422536
+Distance to Midtown (km),LightGBM,-9.229704665828164
+Distance to Midtown (km),CatBoost,-12.38162971411192
+Distance to Midtown (km),Random Forest,-3.4527318993361478
+Distance to Midtown (km),Ridge,-4.229832518079924
+Distance to Midtown (km),Decision Tree,-8.521477837180946
+30-yr mortgage rate (%),LightGBM,0.7944499392816384
+30-yr mortgage rate (%),CatBoost,0.48581113999459635
+30-yr mortgage rate (%),Random Forest,0.8233664792977713
+30-yr mortgage rate (%),Ridge,2.166091064948872
+30-yr mortgage rate (%),Decision Tree,0.929973100035486

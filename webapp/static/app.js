@@ -1,11 +1,12 @@
-/* CasaCast frontend: talks to the FastAPI backend in webapp/server.py */
+/* CasaCast NYC frontend: talks to the FastAPI backend in webapp/server.py */
 "use strict";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const money = v => (v == null || isNaN(v)) ? "—" : "$" + Math.round(v).toLocaleString("en-US");
-const kmoney = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : "$" + Math.round(v / 1000) + "k";
+const kmoney = v => v == null || isNaN(v) ? "—" : v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : "$" + Math.round(v / 1000) + "k";
 const fmt = (v, d = 0) => (v == null || isNaN(v)) ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d, minimumFractionDigits: d });
+const pct = (v, d = 1) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : "") + v.toFixed(d) + "%";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const PLOT_CFG = { displayModeBar: false, responsive: true };
@@ -20,15 +21,23 @@ const PLOT_LAYOUT = {
 };
 const layout = (extra = {}) => {
   const out = structuredClone(PLOT_LAYOUT);
-  for (const [k, v] of Object.entries(extra)) out[k] = (typeof v === "object" && !Array.isArray(v) && out[k]) ? { ...out[k], ...v } : v;
+  for (const [k, v] of Object.entries(extra)) out[k] = (typeof v === "object" && v && !Array.isArray(v) && out[k]) ? { ...out[k], ...v } : v;
   return out;
 };
+const NYC = { lat: 40.705, lon: -73.94 };
+const mapLayout = (extra = {}) => ({
+  map: { style: "carto-positron", center: NYC, zoom: 9.3, ...(extra.map || {}) },
+  margin: { l: 0, r: 0, t: 0, b: 0 }, paper_bgcolor: "rgba(0,0,0,0)", showlegend: false,
+  hoverlabel: PLOT_LAYOUT.hoverlabel, ...Object.fromEntries(Object.entries(extra).filter(([k]) => k !== "map")),
+});
 const MODEL_COLORS = {
-  "CatBoost": "#1e4fd8", "Gradient Boosting": "#0ea5e9", "XGBoost": "#6366f1", "LightGBM": "#14b8a6",
-  "AdaBoost": "#a855f7", "Random Forest": "#e11d48", "Ridge (baseline)": "#f59e0b", "PCA + Ridge": "#84cc16",
-  "Decision Tree": "#78716c",
+  "Ensemble (val-weighted)": "#0f172a", "CatBoost": "#1e4fd8", "Gradient Boosting": "#0ea5e9", "XGBoost": "#6366f1",
+  "LightGBM": "#14b8a6", "AdaBoost": "#a855f7", "Random Forest": "#e11d48", "Ridge": "#f59e0b", "PCA + Ridge": "#84cc16",
+  "Decision Tree": "#78716c", "OLS core-5 (baseline)": "#cbd5e1", "Neighbourhood median (baseline)": "#94a3b8",
+  "Median (baseline)": "#e2e8f0",
 };
-const QUAL_TEXT = ["", "Very poor", "Poor", "Fair", "Below average", "Average", "Above average", "Good", "Very good", "Excellent", "Very excellent"];
+const TYPE_COLORS = { House: "#16a34a", Condo: "#1e4fd8", "Co-op": "#e8833a" };
+const QBOUNDS = ["2023Q1", "2024Q1"];
 
 async function api(path, opts = {}) {
   const res = await fetch(path, opts);
@@ -43,125 +52,119 @@ const post = (path, body) => api(path, { method: "POST", headers: { "Content-Typ
 
 /* ------------------------------------------------------------------ state */
 const S = {
-  meta: null, house: {}, model: null, last: null, reqId: 0,
-  wiFeature: "OverallQual", wiModels: [], btModels: [], btFile: null,
-  bench: null, benchSort: { key: "RMSE", asc: true }, mdMetric: "RMSE",
-  market: null, insights: null, inKey: "eda", loaded: {},
+  meta: null, lot: null, model: null, last: null, reqId: 0,
+  wiFeature: "valuation_month", wiModels: [], btModels: [], btFile: null,
+  bench: null, benchSort: { key: "RMSLE", asc: true }, mdMetric: "RMSLE", mdSeg: "price band",
+  market: null, insights: null, inKey: null, loaded: {},
 };
-
-const PRESETS = {
-  starter: { Neighborhood: "Edwards", BldgType: "1Fam", HouseStyle: "1Story", MSZoning: "RL", Foundation: "CBlock",
-    "1stFlrSF": 950, "2ndFlrSF": 0, TotalBsmtSF: 850, LotArea: 7800, GarageCars: 1, OverallQual: 5, OverallCond: 6,
-    ExterQual: "TA", KitchenQual: "TA", BsmtQual: "TA", HeatingQC: "TA", YearBuilt: 1958, YearRemodAdd: 1992,
-    YrSold: 2008, BedroomAbvGr: 2, FullBath: 1, HalfBath: 0, Fireplaces: 0, CentralAir: "Y", SaleCondition: "Normal" },
-  family: { Neighborhood: "CollgCr", BldgType: "1Fam", HouseStyle: "2Story", MSZoning: "RL", Foundation: "PConc",
-    "1stFlrSF": 1100, "2ndFlrSF": 850, TotalBsmtSF: 1050, LotArea: 9800, GarageCars: 2, OverallQual: 7, OverallCond: 5,
-    ExterQual: "Gd", KitchenQual: "Gd", BsmtQual: "Gd", HeatingQC: "Ex", YearBuilt: 2003, YearRemodAdd: 2003,
-    YrSold: 2008, BedroomAbvGr: 3, FullBath: 2, HalfBath: 1, Fireplaces: 1, CentralAir: "Y", SaleCondition: "Normal" },
-  luxury: { Neighborhood: "NridgHt", BldgType: "1Fam", HouseStyle: "2Story", MSZoning: "RL", Foundation: "PConc",
-    "1stFlrSF": 1900, "2ndFlrSF": 1150, TotalBsmtSF: 1850, LotArea: 14000, GarageCars: 3, OverallQual: 9, OverallCond: 5,
-    ExterQual: "Ex", KitchenQual: "Ex", BsmtQual: "Ex", HeatingQC: "Ex", YearBuilt: 2007, YearRemodAdd: 2007,
-    YrSold: 2008, BedroomAbvGr: 4, FullBath: 3, HalfBath: 1, Fireplaces: 2, CentralAir: "Y", SaleCondition: "Normal" },
-};
-const FORM_KEYS = ["Neighborhood", "BldgType", "HouseStyle", "MSZoning", "Foundation", "1stFlrSF", "2ndFlrSF",
-  "TotalBsmtSF", "LotArea", "GarageCars", "OverallQual", "OverallCond", "ExterQual", "KitchenQual", "BsmtQual",
-  "HeatingQC", "YearBuilt", "YearRemodAdd", "YrSold", "BedroomAbvGr", "FullBath", "HalfBath", "Fireplaces",
-  "CentralAir", "SaleCondition"];
 
 /* ------------------------------------------------------------------ routing */
+const PAGES = ["estimate", "screener", "whatif", "market", "models", "insights", "data", "batch"];
 function route() {
   const page = (location.hash || "#estimate").slice(1);
-  const valid = ["estimate", "whatif", "market", "models", "insights", "batch"];
-  const p = valid.includes(page) ? page : "estimate";
+  const p = PAGES.includes(page) ? page : "estimate";
   $$(".page").forEach(el => el.classList.toggle("active", el.id === "page-" + p));
   $$("#nav a").forEach(a => a.classList.toggle("active", a.dataset.page === p));
   if (!S.meta) return;
-  ({ whatif: loadWhatIf, market: loadMarket, models: loadModels, insights: loadInsights, batch: loadBatch }[p] || (() => { }))();
+  ({ screener: loadScreener, whatif: loadWhatIf, market: loadMarket, models: loadModels,
+     insights: loadInsights, data: loadData, batch: loadBatch }[p] || (() => Plotly.Plots.resize("pickMap")))();
   window.scrollTo({ top: 0 });
 }
 window.addEventListener("hashchange", route);
 
-/* ------------------------------------------------------------------ estimator form */
-function buildForm() {
-  const { options, defaults } = S.meta;
-  for (const [name, opts] of Object.entries(options)) {
-    const sel = $(`select[name="${name}"]`);
-    if (!sel) continue;
-    sel.innerHTML = opts.map(o => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
-  }
-  $$(".seg").forEach(seg => {
-    seg.innerHTML = seg.dataset.options.split("|").map(p => {
-      const [v, l] = p.split(":");
-      return `<button type="button" data-v="${esc(v)}">${esc(l)}</button>`;
-    }).join("");
-    seg.addEventListener("click", e => {
-      const b = e.target.closest("button"); if (!b) return;
-      setField(seg.dataset.name, seg.dataset.type === "num" ? +b.dataset.v : b.dataset.v); changed();
-    });
-  });
-  $$(".stepper").forEach(st => {
-    st.innerHTML = `<button type="button" data-d="-1" aria-label="decrease">−</button><span></span><button type="button" data-d="1" aria-label="increase">+</button>`;
-    st.addEventListener("click", e => {
-      const b = e.target.closest("button"); if (!b) return;
-      const v = Math.min(+st.dataset.max, Math.max(+st.dataset.min, (S.house[st.dataset.name] || 0) + +b.dataset.d));
-      setField(st.dataset.name, v); changed();
-    });
-  });
-  $("#houseForm").addEventListener("input", e => {
-    const el = e.target; if (!el.name) return;
-    let v = el.type === "checkbox" ? (el.checked ? "Y" : "N") : el.value;
-    if (el.type === "number" || el.type === "range" || el.dataset.type === "num") {
-      if (v === "") return;
-      v = +v;
-    }
-    S.house[el.name] = v;
-    if (el.type === "range") updateSliderLabel(el.name);
-    $$(".preset").forEach(p => p.classList.remove("active"));
-    changed();
-  });
-  $$(".preset").forEach(b => b.addEventListener("click", () => applyPreset(b.dataset.preset)));
-  const ms = $("#modelSelect");
-  ms.innerHTML = S.meta.models.map(m => `<option value="${esc(m.name)}">${esc(m.name)}${m.name === S.meta.best_model ? " ★" : ""}</option>`).join("");
-  ms.addEventListener("change", () => { S.model = ms.value; changed(0); });
-
-  const d = {};
-  for (const k of FORM_KEYS) d[k] = defaults[k];
-  d.YrSold = 2008;
-  S.typical = d;
-  applyPreset("family");
+/* ------------------------------------------------------------------ estimate: location */
+function drawPickMap() {
+  const l = S.lot;
+  Plotly.react("pickMap", [{
+    type: "scattermap", lat: l ? [l.lat] : [], lon: l ? [l.lon] : [], mode: "markers",
+    marker: { size: 16, color: "#1e4fd8" }, hovertext: l ? [l.address] : [], hoverinfo: "text",
+  }], mapLayout({ map: l ? { center: { lat: l.lat, lon: l.lon }, zoom: 13.5 } : {} }), PLOT_CFG);
 }
 
-function applyPreset(name) {
-  const base = name === "typical" ? S.typical : { ...S.typical, ...PRESETS[name] };
-  for (const k of FORM_KEYS) setField(k, base[k]);
-  $$(".preset").forEach(p => p.classList.toggle("active", p.dataset.preset === name));
+function bindPickMap() {
+  const el = $("#pickMap");
+  // MapLibre click -> lat/lon via the internal map object
+  el.on("plotly_relayout", () => { });
+  const attach = () => {
+    const sub = el._fullLayout && el._fullLayout.map && el._fullLayout.map._subplot;
+    if (!sub || !sub.map) return setTimeout(attach, 300);
+    if (sub.map._casaBound) return;
+    sub.map._casaBound = true;
+    sub.map.on("click", async e => {
+      try { setLot(await api(`/api/nearest?lat=${e.lngLat.lat}&lon=${e.lngLat.lng}`)); }
+      catch (err) { console.error(err); }
+    });
+    sub.map.getCanvas().style.cursor = "crosshair";
+  };
+  attach();
+}
+
+function setLot(lot, keepInputs = false) {
+  S.lot = lot;
+  drawPickMap(); bindPickMap();
+  $("#lotCard").innerHTML = `
+    <div class="lot-title"><b>${esc(lot.address)}</b><span>${esc(lot.neighborhood)} · ${esc(lot.zip ? fmt(lot.zip) : "")}</span></div>
+    <div class="lot-facts">
+      <span>BBL ${lot.bbl}</span><span>last sold as ${esc(lot.class_name)}</span>
+      ${lot.year_built ? `<span>built ${fmt(lot.year_built)}</span>` : ""}
+      ${lot.floors ? `<span>${fmt(lot.floors)} floors</span>` : ""}
+      ${lot.units_in_building ? `<span>${fmt(lot.units_in_building)} units</span>` : ""}
+      ${lot.avg_unit_sqft ? `<span>avg unit ${fmt(lot.avg_unit_sqft)} sq ft</span>` : ""}
+      ${lot.dist_subway_m != null ? `<span>subway ${fmt(lot.dist_subway_m)} m</span>` : ""}
+      ${lot.median_income ? `<span>tract income ${kmoney(lot.median_income)}</span>` : ""}
+      ${lot.historic ? `<span>historic district</span>` : ""}
+      ${lot.snap_m != null && lot.snap_m > 60 ? `<span class="warn">snapped ${fmt(lot.snap_m)} m</span>` : ""}
+    </div>`;
+  if (!keepInputs) {
+    $("#fClass").value = lot.class_name;
+    $("#fYear").value = lot.year_built ? Math.round(lot.year_built) : "";
+    $("#fLsf").value = lot.lot_area ? Math.round(lot.lot_area) : "";
+    if (!$("#fGsf").value) $("#fGsf").value = 1600;
+    $("#fObs").value = ""; $("#fPrev").value = ""; $("#fPrevY").value = ""; $("#fPh").checked = false;
+    $("#fFloor").value = lot.floors && !["1-family", "2-family", "3-family"].includes(lot.class_name) ? Math.max(1, Math.round(lot.floors / 2)) : "";
+    toggleType();
+  }
   changed(0);
 }
 
-function setField(name, v) {
-  S.house[name] = v;
-  const el = $(`[name="${name}"]`);
-  if (el) {
-    if (el.type === "checkbox") el.checked = v === "Y";
-    else el.value = v;
-    if (el.tagName === "SELECT" && el.value !== String(v)) {  // unseen value: add it
-      el.insertAdjacentHTML("beforeend", `<option value="${esc(v)}">${esc(v)}</option>`); el.value = v;
-    }
-    if (el.type === "range") updateSliderLabel(name);
-  }
-  const seg = $(`.seg[data-name="${name}"]`);
-  if (seg) $$("button", seg).forEach(b => b.classList.toggle("on", b.dataset.v === String(v)));
-  const st = $(`.stepper[data-name="${name}"] span`);
-  if (st) st.textContent = v;
+let searchT;
+function bindSearch() {
+  const inp = $("#addrSearch"), box = $("#searchResults");
+  inp.addEventListener("input", () => {
+    clearTimeout(searchT);
+    const q = inp.value.trim();
+    if (q.length < 3) { box.innerHTML = ""; box.classList.remove("open"); return; }
+    searchT = setTimeout(async () => {
+      const res = await api(`/api/search?q=${encodeURIComponent(q)}`);
+      box.innerHTML = res.length ? res.map((r, i) => `<div class="sr" data-i="${i}"><b>${esc(r.address)}</b><span>${esc(r.neighborhood)} · ${esc(r.class_name)}</span></div>`).join("")
+        : `<div class="sr muted">No sold lot matches that address</div>`;
+      box.classList.add("open");
+      $$(".sr[data-i]", box).forEach(el => el.onclick = () => { setLot(res[+el.dataset.i]); box.classList.remove("open"); inp.value = res[+el.dataset.i].address; });
+    }, 220);
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".search-wrap")) box.classList.remove("open"); });
 }
 
-function updateSliderLabel(name) {
-  const v = +S.house[name];
-  $(`.slider-val[data-for="${name}"]`).innerHTML = `<b>${v}</b>/10 · ${QUAL_TEXT[v] || ""}`;
+function isHouse() { return ["1-family", "2-family", "3-family"].includes($("#fClass").value); }
+function toggleType() {
+  $$(".house-only").forEach(el => el.style.display = isHouse() ? "" : "none");
+  $$(".apt-only").forEach(el => el.style.display = isHouse() ? "none" : "");
+}
+
+function request() {
+  const num = id => { const v = $(id).value; return v === "" ? null : +v; };
+  return {
+    bbl: S.lot.bbl, class_name: $("#fClass").value, model: S.model,
+    gross_square_feet: isHouse() ? num("#fGsf") : null, land_square_feet: isHouse() ? num("#fLsf") : null,
+    year_built: num("#fYear"), valuation_month: $("#fMonth").value || null,
+    prev_price: num("#fPrev"), prev_year: num("#fPrevY"), observed_price: num("#fObs"),
+    unit_floor: isHouse() ? null : num("#fFloor"), penthouse: !isHouse() && $("#fPh").checked,
+  };
 }
 
 let debounce;
-function changed(delay = 220) {
+function changed(delay = 250) {
+  if (!S.lot) return;
   clearTimeout(debounce);
   $("#price").classList.add("loading");
   debounce = setTimeout(predict, delay);
@@ -170,11 +173,11 @@ function changed(delay = 220) {
 async function predict() {
   const id = ++S.reqId;
   try {
-    const r = await post("/api/predict", { house: S.house, model: S.model });
-    if (id !== S.reqId) return;  // a newer request is in flight
+    const r = await post("/api/predict", request());
+    if (id !== S.reqId) return;
     S.last = r;
     renderEstimate(r);
-    S.loaded.whatif = false;  // house changed, so What-if should refresh next time
+    S.loaded.whatif = false;
   } catch (e) {
     if (id !== S.reqId) return;
     $("#price").textContent = "Error";
@@ -186,50 +189,56 @@ async function predict() {
 
 function renderEstimate(r) {
   animateNumber($("#price"), r.price);
-  $("#priceRange").innerHTML = `Likely between <b>${money(r.low)}</b> and <b>${money(r.high)}</b>`;
-  const lo = r.low * 0.85, hi = r.high * 1.15, span = hi - lo;
+  $("#priceRange").innerHTML = `Likely between <b>${money(r.low)}</b> and <b>${money(r.high)}</b> · ${esc(r.class_name)} · valued ${esc(r.valuation_month)}`;
+  const obs = r.verdict ? r.verdict.observed : null;
+  const lo = Math.min(r.low, obs || r.low) * 0.85, hi = Math.max(r.high, obs || r.high) * 1.12, span = hi - lo;
   $("#rangeFill").style.left = ((r.low - lo) / span * 100) + "%";
   $("#rangeFill").style.width = ((r.high - r.low) / span * 100) + "%";
   $("#rangeMarker").style.left = `calc(${(r.price - lo) / span * 100}% - 1.5px)`;
+  $("#rangeObs").style.display = obs ? "" : "none";
+  if (obs) $("#rangeObs").style.left = `calc(${(obs - lo) / span * 100}% - 6px)`;
   $("#rangeMin").textContent = kmoney(lo); $("#rangeMax").textContent = kmoney(hi);
 
-  $("#kPpsf").textContent = money(r.price_per_sqft);
-  $("#kArea").textContent = `${fmt(r.living_area)} sq ft living area`;
+  const v = r.verdict;
+  $("#verdict").className = "verdict " + (v ? v.z : "");
+  $("#verdict").innerHTML = v ? `<b>${money(v.observed)}</b> is <b>${pct(v.gap_pct, 0)}</b> vs the estimate, so it's <b>${esc(v.label)}</b>.
+     ${v.z === "ok" ? "It sits inside the 80% range." : "It's outside the 80% range the model achieves on unseen sales. Worth a closer look."}` : "";
+
+  if (r.price_per_sqft) { $("#kPpsfK").textContent = "Price per sq ft"; $("#kPpsf").textContent = money(r.price_per_sqft); $("#kArea").textContent = `${fmt(request().gross_square_feet)} sq ft`; }
+  else { $("#kPpsfK").textContent = "Building"; $("#kPpsf").textContent = r.lot.floors ? `${fmt(r.lot.floors)} fl.` : "—"; $("#kArea").textContent = r.lot.units_in_building ? `${fmt(r.lot.units_in_building)} units in the building` : ""; }
   $("#kCons").textContent = money(r.consensus);
-  $("#kSpread").textContent = `models agree within ±${r.spread_pct.toFixed(1)}%`;
+  $("#kSpread").textContent = `models disagree by ±${r.spread_pct.toFixed(0)}% (log sd)`;
   const diff = (r.price / r.comparables_median - 1) * 100;
-  $("#kComp").textContent = (diff >= 0 ? "+" : "") + diff.toFixed(0) + "%";
-  $("#kComp").style.color = Math.abs(diff) < 10 ? "var(--pos)" : "var(--warn)";
-  $("#kCompS").textContent = `comps median ${money(r.comparables_median)}`;
+  $("#kComp").textContent = pct(diff, 0);
+  $("#kComp").style.color = Math.abs(diff) < 15 ? "var(--pos)" : "var(--warn)";
+  $("#kCompS").textContent = `nearby median ${money(r.comparables_median)}`;
 
   // drivers
-  const box = $("#drivers");
-  if (!r.explanation) {
-    box.innerHTML = `<div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg><div><b>${esc(r.model)}</b> doesn't support per-house explanations. AdaBoost and PCA-based features have no fast exact SHAP. Pick another model to see the drivers.</div></div>`;
-    $("#driverLegend").style.display = "none";
-    $("#driverSub").textContent = "How each attribute moves the price compared with an average Ames home (SHAP values)";
-  } else {
-    $("#driverLegend").style.display = "";
-    $("#driverSub").innerHTML = `Starting from the average Ames home (<b>${money(r.explanation.baseline)}</b>), each attribute pushes the ${esc(r.model)} estimate up or down`;
-    const items = r.explanation.items;
-    const maxAbs = Math.max(...items.map(i => Math.abs(i.pct)), 1);
-    box.innerHTML = items.map(it => {
+  const ex = r.explanation;
+  if (!ex) { $("#drivers").innerHTML = `<div class="muted">No explanation available.</div>`; $("#groupBars").innerHTML = ""; }
+  else {
+    $("#driverSub").innerHTML = `SHAP values from <b>${esc(r.explanation_model)}</b>. Starting from the model's average sale (<b>${money(ex.baseline)}</b>), each factor pushes the price up or down.`;
+    const gMax = Math.max(...ex.groups.map(g => Math.abs(g.pct)), 1);
+    $("#groupBars").innerHTML = ex.groups.map(g => `<div class="gb"><span>${esc(g.group)}</span>
+      <div class="bar-wrap"><div class="axis"></div><div class="bar ${g.pct >= 0 ? "pos" : "neg"}" style="left:${g.pct >= 0 ? 50 : 50 - Math.abs(g.pct) / gMax * 50}%;width:${Math.abs(g.pct) / gMax * 50}%"></div></div>
+      <b class="${g.pct >= 0 ? "pos" : "neg"}">${pct(g.pct, 0)}</b></div>`).join("");
+    const maxAbs = Math.max(...ex.items.map(i => Math.abs(i.pct)), 1);
+    $("#drivers").innerHTML = ex.items.map(it => {
       const w = Math.abs(it.pct) / maxAbs * 50, pos = it.pct >= 0;
-      const other = it.feature.includes("other features");
-      return `<div class="driver ${other ? "other" : ""}">
-        <div class="name" title="${esc(it.label)}">${esc(it.label)}${it.value !== "" ? `<small>${esc(it.value)}</small>` : ""}</div>
+      return `<div class="driver ${it.feature === "other" ? "other" : ""}">
+        <div class="name" title="${esc(it.group)}">${esc(it.label)}${it.value !== "" ? `<small>${esc(it.value)}</small>` : ""}</div>
         <div class="bar-wrap"><div class="axis"></div><div class="bar ${pos ? "pos" : "neg"}" style="left:${pos ? 50 : 50 - w}%;width:${w}%"></div></div>
-        <div class="pct ${pos ? "pos" : "neg"}">${pos ? "+" : ""}${it.pct.toFixed(1)}%</div></div>`;
+        <div class="pct ${pos ? "pos" : "neg"}">${pct(it.pct)}</div></div>`;
     }).join("");
   }
 
   // all models
-  const maxP = Math.max(...r.all_models.map(m => m.price));
-  const minP = Math.min(...r.all_models.map(m => m.price)) * 0.8;
+  const prices = r.all_models.map(m => m.price);
+  const maxP = Math.max(...prices), minP = Math.min(...prices) * 0.8;
   $("#modelList").innerHTML = [...r.all_models].reverse().map(m => `
     <div class="model-row ${m.model === r.model ? "current" : ""}" data-model="${esc(m.model)}">
       <span>${esc(m.model)}</span>
-      <div><div class="bar" style="width:${(m.price - minP) / (maxP - minP) * 100}%"></div></div>
+      <div><div class="bar" style="width:${(m.price - minP) / (maxP - minP || 1) * 100}%;background:${MODEL_COLORS[m.model] || "#94a3b8"}"></div></div>
       <span class="val">${money(m.price)}</span></div>`).join("");
   $$("#modelList .model-row").forEach(row => row.addEventListener("click", () => {
     S.model = row.dataset.model; $("#modelSelect").value = S.model; changed(0);
@@ -237,13 +246,19 @@ function renderEstimate(r) {
   $("#modelSelect").value = r.model;
 
   // comparables
-  $("#compSub").innerHTML = `The closest matches that actually sold in <b>${esc(r.neighborhood_label)}</b>: similar size, quality and age. Their median sale price was <b>${money(r.comparables_median)}</b>.`;
-  const cols = [["Living area", "GrLivArea", v => fmt(v) + " sq ft"], ["Basement", "TotalBsmtSF", v => fmt(v) + " sq ft"],
-    ["Quality", "OverallQual", v => v + "/10"], ["Built", "YearBuilt", v => v], ["Beds", "BedroomAbvGr", v => v],
-    ["Baths", "FullBath", v => v], ["Garage", "GarageCars", v => v + " car" + (v === 1 ? "" : "s")],
-    ["Sold", "YrSold", v => v], ["Sale price", "SalePrice", v => `<b>${money(v)}</b>`]];
-  $("#compTable").innerHTML = `<thead><tr>${cols.map(c => `<th class="${c[1] === "SalePrice" ? "num" : ""}">${c[0]}</th>`).join("")}</tr></thead>
-    <tbody>${r.comparables.map(row => `<tr>${cols.map(c => `<td class="${c[1] === "SalePrice" ? "num" : ""}">${c[2](row[c[1]])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const c = r.comparables;
+  $("#compSub").innerHTML = `${c.length} closest ${esc(r.ptype.toLowerCase())} sales. Median <b>${money(r.comparables_median)}</b>.`;
+  Plotly.react("compMap", [
+    { type: "scattermap", lat: c.map(x => x.latitude), lon: c.map(x => x.longitude), mode: "markers",
+      marker: { size: 12, color: "#e8833a" }, hoverinfo: "text",
+      hovertext: c.map(x => `${x.address}<br>${x.class_name} · ${x.sale_date}<br><b>${money(x.sale_price)}</b>`) },
+    { type: "scattermap", lat: [r.lot.lat], lon: [r.lot.lon], mode: "markers", marker: { size: 17, color: "#1e4fd8" },
+      hovertext: [`${r.lot.address}<br>estimate ${money(r.price)}`], hoverinfo: "text" },
+  ], mapLayout({ map: { center: { lat: r.lot.lat, lon: r.lot.lon }, zoom: 14 } }), PLOT_CFG);
+  $("#compTable").innerHTML = `<thead><tr><th>Address</th><th>Class</th><th>Sold</th><th class="num">Floor area</th><th class="num">Built</th><th class="num">Distance</th><th class="num">Price</th></tr></thead>
+    <tbody>${c.map(x => `<tr><td>${esc(String(x.address).toLowerCase().replace(/\b\w/g, s => s.toUpperCase()))}</td><td>${esc(x.class_name)}</td><td>${esc(x.sale_date)}</td>
+      <td class="num">${x.gross_square_feet ? fmt(x.gross_square_feet) : "—"}</td><td class="num">${x.year_built ? fmt(x.year_built) : "—"}</td>
+      <td class="num">${fmt(x.dist_m)} m</td><td class="num"><b>${money(x.sale_price)}</b></td></tr>`).join("")}</tbody>`;
 }
 
 function animateNumber(el, to) {
@@ -257,310 +272,310 @@ function animateNumber(el, to) {
   requestAnimationFrame(step);
 }
 
+async function initEstimate() {
+  $("#fClass").innerHTML = S.meta.classes.map(c => `<option>${esc(c)}</option>`).join("");
+  $("#fMonth").min = S.meta.months.min; $("#fMonth").max = S.meta.months.max; $("#fMonth").value = S.meta.months.max;
+  $("#modelSelect").innerHTML = S.meta.models.map(m => `<option value="${esc(m.name)}">${esc(m.name)}${m.name === S.meta.default_model ? " ★" : ""}</option>`).join("");
+  $("#modelSelect").onchange = e => { S.model = e.target.value; changed(0); };
+  S.model = S.meta.default_model;
+  ["#fGsf", "#fLsf", "#fYear", "#fMonth", "#fPrev", "#fPrevY", "#fObs", "#fFloor", "#fPh"].forEach(id => $(id).addEventListener("input", () => changed()));
+  $("#fClass").addEventListener("change", () => { toggleType(); changed(0); });
+  bindSearch();
+  const feat = await api("/api/featured");
+  $("#featured").innerHTML = feat.map((f, i) => `<button class="preset" data-i="${i}">${esc(f.borough)} · ${esc(f.class_name)}</button>`).join("");
+  $$("#featured .preset").forEach(b => b.onclick = () => {
+    $$("#featured .preset").forEach(x => x.classList.toggle("active", x === b)); setLot(feat[+b.dataset.i]);
+  });
+  $("#featured .preset").classList.add("active");
+  setLot(feat[0]);
+}
+
+/* ------------------------------------------------------------------ screener */
+async function loadScreener() {
+  if (!S.loaded.screenerInit) {
+    $("#scBoro").innerHTML += S.meta.boroughs.map(b => `<option>${esc(b)}</option>`).join("");
+    ["#scBoro", "#scType", "#scDir", "#scGap"].forEach(id => $(id).onchange = runScreener);
+    S.loaded.screenerInit = true;
+    runScreener();
+  } else Plotly.Plots.resize("scMap");
+}
+
+async function runScreener() {
+  const q = new URLSearchParams({ borough: $("#scBoro").value, ptype: $("#scType").value, direction: $("#scDir").value, min_gap: $("#scGap").value });
+  const r = await api("/api/screener?" + q);
+  const s = r.stats;
+  $("#scStats").innerHTML = [
+    ["Test sales in view", fmt(s.n), "2024–25, never seen in training"],
+    ["Sold well above model", s.share_over.toFixed(1) + "%", "above the 80% band"],
+    ["Sold well below model", s.share_under.toFixed(1) + "%", "below the 80% band"],
+    ["Typical gap", "±" + s.median_abs_gap.toFixed(0) + "%", "median |actual / model − 1| · " + s.model],
+  ].map(([k, v, sub]) => `<div class="card stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`).join("");
+  const rows = r.rows;
+  Plotly.react("scMap", [{
+    type: "scattermap", lat: rows.map(x => x.latitude), lon: rows.map(x => x.longitude), mode: "markers",
+    marker: { size: 8, color: rows.map(x => x.gap > 0 ? "#dc2626" : "#2563eb"), opacity: 0.75 },
+    hoverinfo: "text", hovertext: rows.map(x => `${x.neighborhood}<br>${x.class_name} · ${x.sale_date}<br>sold ${money(x.sale_price)} · model ${money(x.pred)}<br><b>${pct(x.gap, 0)}</b>`),
+  }], mapLayout(), PLOT_CFG);
+  $("#scTable").innerHTML = `<thead><tr><th>Date</th><th>Neighbourhood</th><th>Class</th><th class="num">Sold</th><th class="num">Model</th><th class="num">Gap</th></tr></thead>
+    <tbody>${rows.slice(0, 200).map(x => `<tr><td>${esc(x.sale_date)}</td><td>${esc(x.neighborhood)}</td><td>${esc(x.class_name)}${x.is_repeat_sale ? ' <span class="tag">repeat</span>' : ""}</td>
+      <td class="num">${money(x.sale_price)}</td><td class="num">${money(x.pred)}</td><td class="num" style="color:${x.gap > 0 ? "#dc2626" : "#2563eb"}"><b>${pct(x.gap, 0)}</b></td></tr>`).join("")}</tbody>`;
+}
+
 /* ------------------------------------------------------------------ what-if */
-function loadWhatIf() {
-  const wf = S.meta.whatif_features;
-  if (!S.wiModels.length) S.wiModels = [S.meta.best_model, "Random Forest", "Ridge (baseline)", "Decision Tree"];
-  $("#wiFeatures").innerHTML = Object.entries(wf).map(([k, f]) =>
+async function loadWhatIf() {
+  if (!S.wf) S.wf = await api("/api/whatif_features");
+  if (!S.wiModels.length) S.wiModels = [S.meta.default_model, "Random Forest", "Ridge", "Decision Tree"].filter(m => S.meta.models.some(x => x.name === m));
+  $("#wiFeatures").innerHTML = Object.entries(S.wf).map(([k, f]) =>
     `<button class="chip ${k === S.wiFeature ? "on" : ""}" data-f="${k}">${esc(f.label)}</button>`).join("");
-  $("#wiModels").innerHTML = S.meta.models.map(m =>
+  $("#wiModels").innerHTML = S.meta.models.filter(m => m.family !== "Baseline").map(m =>
     `<button class="chip model ${S.wiModels.includes(m.name) ? "on" : ""}" data-m="${esc(m.name)}">${esc(m.name)}</button>`).join("");
   $$("#wiFeatures .chip").forEach(c => c.onclick = () => { S.wiFeature = c.dataset.f; loadWhatIf(); });
   $$("#wiModels .chip").forEach(c => c.onclick = () => {
     const m = c.dataset.m;
     S.wiModels = S.wiModels.includes(m) ? S.wiModels.filter(x => x !== m) : [...S.wiModels, m];
-    if (!S.wiModels.length) S.wiModels = [S.meta.best_model];
+    if (!S.wiModels.length) S.wiModels = [S.meta.default_model];
     loadWhatIf();
   });
-  const h = S.house, nb = S.meta.options.Neighborhood.find(o => o.value === h.Neighborhood);
-  $("#wiHouse").innerHTML = `<span class="muted" style="background:none;padding-left:0">Your house:</span>` +
-    [nb ? nb.label : h.Neighborhood, `${fmt(h["1stFlrSF"] + h["2ndFlrSF"])} sq ft`, `quality ${h.OverallQual}/10`,
-    `built ${h.YearBuilt}`, `${h.BedroomAbvGr} bed`, `${h.FullBath} bath`, `${h.GarageCars}-car garage`].map(s => `<span>${esc(s)}</span>`).join("") +
-    ` <a href="#estimate" class="small" style="margin-left:6px">Edit →</a>`;
-  runWhatIf();
-}
-
-async function runWhatIf() {
-  const el = $("#wiChart");
+  if (!S.lot) return;
+  const q = request();
+  $("#wiHouse").innerHTML = `<span class="muted" style="background:none;padding-left:0">Property:</span>` +
+    [S.lot.address, S.lot.neighborhood, q.class_name, q.gross_square_feet ? fmt(q.gross_square_feet) + " sq ft" : null, q.year_built ? "built " + q.year_built : null]
+      .filter(Boolean).map(s => `<span>${esc(s)}</span>`).join("") + ` <a href="#estimate" class="small" style="margin-left:6px">Change →</a>`;
+  const notes = {
+    valuation_month: "Only the date changes, so this traces how the models' market-cycle features (mortgage rate, Case-Shiller index, time trend) move the value of this exact property from 2016 to 2025.",
+    gross_square_feet: "Applies to houses only, since apartments have no recorded floor area. Tree models give step-shaped curves and flatten where little training data exists. Ridge, linear on log price, gives a smooth curve.",
+    year_built: "Age effects in NYC are non-monotonic: pre-war buildings often command a premium over post-war construction.",
+    unit_floor: "Apartments only. Higher floors usually sell for more (light, views, less noise), and the curve shows how strongly each model learned that from parsed unit numbers.",
+    prev_price: "A previous deed price (sold in 2019) is strong, legitimate information. It shows how much each model trusts a property's own price history.",
+  };
+  $("#wiNote").innerHTML = `<b>Reading this chart:</b> ${notes[S.wiFeature]}`;
   try {
-    const r = await post("/api/whatif", { house: S.house, feature: S.wiFeature, models: S.wiModels });
-    const f = S.meta.whatif_features[r.feature];
-    const current = r.feature === "GrLivArea" ? S.house["1stFlrSF"] + S.house["2ndFlrSF"] : S.house[r.feature];
-    const traces = Object.entries(r.curves).map(([m, ys]) => ({
-      x: r.grid, y: ys, name: m, mode: "lines+markers", line: { width: 2.6, color: MODEL_COLORS[m], shape: "linear" },
-      marker: { size: 5 }, hovertemplate: `<b>${m}</b><br>${f.label}: %{x}<br>Price: $%{y:,.0f}<extra></extra>`,
-    }));
-    Plotly.react(el, traces, layout({
-      xaxis: { title: { text: `${f.label}${f.unit ? " (" + f.unit + ")" : ""}` } },
-      yaxis: { title: { text: "Predicted price" }, tickprefix: "$", tickformat: ",.0f" },
-      shapes: current != null ? [{ type: "line", x0: current, x1: current, yref: "paper", y0: 0, y1: 1, line: { dash: "dot", color: "#0f172a", width: 1.5 } }] : [],
-      annotations: current != null ? [{ x: current, yref: "paper", y: 1.02, text: "your house", showarrow: false, font: { size: 11 } }] : [],
-      margin: { l: 80, r: 20, t: 24, b: 50 }, legend: { orientation: "h", y: -0.2 },
-    }), PLOT_CFG);
-    // summary: effect of moving from the current value one step up
-    const idx = r.grid.reduce((bi, g, i) => Math.abs(g - current) < Math.abs(r.grid[bi] - current) ? i : bi, 0);
-    $("#wiSummary").innerHTML = Object.entries(r.curves).map(([m, ys]) => {
-      const total = ys[ys.length - 1] - ys[0];
-      const up = idx < ys.length - 1 ? ys[idx + 1] - ys[idx] : null;
-      return `<div class="wi-card" style="border-left-color:${MODEL_COLORS[m]}">
-        <div class="m">${esc(m)}</div>
-        <div class="d">${up == null ? "—" : (up >= 0 ? "+" : "−") + money(Math.abs(up))}</div>
-        <div class="r">for +${f.step} ${esc(f.unit || "")} from your house · full range ${total >= 0 ? "+" : "−"}${kmoney(Math.abs(total))}</div></div>`;
-    }).join("");
-    S.loaded.whatif = true;
-  } catch (e) {
-    el.innerHTML = `<div class="error">${esc(e.message)}</div>`;
-  }
+    const r = await post("/api/whatif", { base: q, feature: S.wiFeature, models: S.wiModels });
+    const x = S.wiFeature === "valuation_month" ? r.grid.map(g => g + "-01") : r.grid;
+    Plotly.react("wiChart", Object.entries(r.curves).map(([m, ys]) => ({
+      x, y: ys, name: m, mode: "lines+markers", line: { width: 2.6, color: MODEL_COLORS[m] }, marker: { size: 5 },
+      hovertemplate: `<b>${m}</b><br>%{x}<br>$%{y:,.0f}<extra></extra>`,
+    })), layout({ xaxis: { title: { text: r.label } }, yaxis: { title: { text: "Predicted price" }, tickprefix: "$", tickformat: ",.0f" },
+      margin: { l: 80, r: 20, t: 24, b: 50 }, legend: { orientation: "h", y: -0.2 } }), PLOT_CFG);
+  } catch (e) { $("#wiChart").innerHTML = `<div class="error">${esc(e.message)}</div>`; }
 }
 
 /* ------------------------------------------------------------------ market */
 async function loadMarket() {
-  if (S.loaded.market) return;
+  if (S.loaded.market) { ["mkMap", "mkTrend", "mkVol", "mkNb", "mkBoro"].forEach(id => Plotly.Plots.resize(id)); return; }
   const m = S.market = await api("/api/market");
   S.loaded.market = true;
   const s = m.summary;
   $("#mkStats").innerHTML = [
-    ["Sales in dataset", fmt(s.n), "Ames, Iowa · 2006–2010"],
-    ["Median sale price", money(s.median), `mean ${money(s.mean)}`],
-    ["Median price / sq ft", money(s.ppsf), "of above-ground living area"],
-    ["Price range", `${kmoney(s.min)} – ${kmoney(s.max)}`, "cheapest to most expensive"],
+    ["Cleaned sales", fmt(s.n), `${s.first} to ${s.last}`],
+    ["Median price, 2023–25", money(s.median), `${fmt(s.recent)} sales`],
+    ["Boroughs", "5", "Manhattan, Brooklyn, Queens, Bronx, Staten Island"],
+    ["Property types", "3", "houses (1–3 family), condos, co-ops"],
   ].map(([k, v, sub]) => `<div class="card stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></div>`).join("");
+  $("#mkType").onchange = drawMarketMap; drawMarketMap();
 
-  const nb = [...m.neighborhoods].reverse();
-  Plotly.react("mkNb", [{
-    type: "bar", orientation: "h", x: nb.map(n => n.median_price), y: nb.map(n => n.label),
-    marker: { color: nb.map(n => n.price_per_sqft), colorscale: [[0, "#c7d7fe"], [1, "#1e3a8a"]], showscale: true,
-      colorbar: { title: { text: "$/sq ft", side: "right" }, thickness: 10, len: 0.5, tickprefix: "$" } },
-    customdata: nb.map(n => [n.count, n.price_per_sqft, n.median_year, n.median_area]),
-    hovertemplate: "<b>%{y}</b><br>Median price: $%{x:,.0f}<br>$/sq ft: $%{customdata[1]:.0f}<br>Sales: %{customdata[0]}<br>Typical build year: %{customdata[2]:.0f}<br>Typical size: %{customdata[3]:,.0f} sq ft<extra></extra>",
-  }], layout({ margin: { l: 150, r: 10, t: 4, b: 40 }, xaxis: { tickprefix: "$", tickformat: ".3~s" }, yaxis: { tickfont: { size: 11 } } }), PLOT_CFG);
-
-  const sel = $("#mkFilter");
-  sel.innerHTML = `<option value="">All neighbourhoods</option>` + m.neighborhoods.slice().sort((a, b) => a.label.localeCompare(b.label))
-    .map(n => `<option value="${esc(n.Neighborhood)}">${esc(n.label)}</option>`).join("");
-  sel.onchange = drawScatter;
-  drawScatter();
-
-  Plotly.react("mkYear", [{
-    x: m.yearly.year, y: m.yearly.median, mode: "lines+markers+text", text: m.yearly.median.map(kmoney), textposition: "top center",
-    line: { color: "#0f766e", width: 3 }, marker: { size: 8 }, hovertemplate: "%{x}: $%{y:,.0f}<extra></extra>",
-  }], layout({ margin: { l: 60, r: 16, t: 20, b: 30 }, yaxis: { tickprefix: "$", tickformat: ".3~s", range: [140000, 180000] }, xaxis: { dtick: 1 } }), PLOT_CFG);
+  const bounds = QBOUNDS.map(q => ({ type: "line", x0: q, x1: q, yref: "paper", y0: 0, y1: 1, line: { dash: "dash", color: "#475569", width: 1 } }));
+  const types = ["House", "Condo", "Co-op"];
+  Plotly.react("mkTrend", types.map(t => ({ x: m.quarterly.q, y: m.quarterly[t], name: t, mode: "lines", line: { width: 2.5, color: TYPE_COLORS[t] },
+    hovertemplate: `${t} %{x}: $%{y:,.0f}<extra></extra>` })),
+    layout({ yaxis: { tickprefix: "$", tickformat: ".2~s" }, shapes: bounds, margin: { l: 60, r: 10, t: 6, b: 50 } }), PLOT_CFG);
+  Plotly.react("mkVol", types.map(t => ({ x: m.volume.q, y: m.volume[t], name: t, type: "bar", marker: { color: TYPE_COLORS[t] } })),
+    layout({ barmode: "stack", shapes: bounds, margin: { l: 50, r: 10, t: 6, b: 50 } }), PLOT_CFG);
+  const nb = m.neighborhoods, sel = [...nb.slice(0, 15), ...nb.slice(-15)].reverse();
+  Plotly.react("mkNb", [{ type: "bar", orientation: "h", x: sel.map(n => n.median_price), y: sel.map(n => n.neighborhood),
+    marker: { color: sel.map(n => Math.log(n.median_price)), colorscale: [[0, "#c7d7fe"], [1, "#1e3a8a"]] },
+    customdata: sel.map(n => n.n), hovertemplate: "<b>%{y}</b><br>median $%{x:,.0f}<br>%{customdata} sales<extra></extra>" }],
+    layout({ margin: { l: 230, r: 10, t: 4, b: 40 }, xaxis: { type: "log", tickprefix: "$", tickformat: ".2~s" }, yaxis: { tickfont: { size: 10.5 } } }), PLOT_CFG);
+  Plotly.react("mkBoro", types.map(t => ({ type: "bar", x: m.boro.borough, y: m.boro[t], name: t, marker: { color: TYPE_COLORS[t] },
+    hovertemplate: `${t} · %{x}: $%{y:,.0f}<extra></extra>` })), layout({ barmode: "group", yaxis: { tickprefix: "$", tickformat: ".2~s" } }), PLOT_CFG);
 }
 
-function drawScatter() {
-  const p = S.market.points, f = $("#mkFilter").value;
-  const idx = p.Neighborhood.map((n, i) => (!f || n === f) ? i : -1).filter(i => i >= 0);
-  const pick = k => idx.map(i => p[k][i]);
-  Plotly.react("mkScatter", [{
-    type: "scatter", mode: "markers", x: pick("GrLivArea"), y: pick("SalePrice"),
-    marker: { size: f ? 8 : 5, color: pick("OverallQual"), colorscale: "Viridis", cmin: 1, cmax: 10, opacity: 0.7,
-      colorbar: { title: { text: "Quality" }, thickness: 10, len: 0.7 } },
-    customdata: idx.map(i => [p.OverallQual[i], p.YearBuilt[i], p.Neighborhood[i]]),
-    hovertemplate: "%{x:,} sq ft · $%{y:,.0f}<br>Quality %{customdata[0]} · built %{customdata[1]}<br>%{customdata[2]}<extra></extra>",
-  }], layout({ xaxis: { title: { text: "Above-ground living area (sq ft)" } }, yaxis: { tickprefix: "$", tickformat: ".3~s" }, margin: { l: 60, r: 10, t: 6, b: 44 } }), PLOT_CFG);
+function drawMarketMap() {
+  const p = S.market.points, t = $("#mkType").value;
+  const idx = p.price.map((_, i) => i).filter(i => !t || p.ptype[i] === t);
+  Plotly.react("mkMap", [{
+    type: "scattermap", lat: idx.map(i => p.lat[i]), lon: idx.map(i => p.lon[i]), mode: "markers",
+    marker: { size: 5, opacity: 0.7, color: idx.map(i => Math.log10(p.price[i])), colorscale: "Viridis", cmin: 5.2, cmax: 6.6,
+      colorbar: { thickness: 10, len: 0.6, tickvals: [5.3, 5.7, 6, 6.3, 6.6], ticktext: ["$200k", "$500k", "$1M", "$2M", "$4M"] } },
+    hoverinfo: "text", hovertext: idx.map(i => `${p.nb[i]}<br>${p.ptype[i]} · ${money(p.price[i])}`),
+  }], mapLayout(), PLOT_CFG);
 }
 
 /* ------------------------------------------------------------------ models */
-const GUIDE = {
-  "Ridge (baseline)": "Linear regression with an L2 penalty that shrinks coefficients to avoid overfitting. Predicts log price as a weighted sum of all features. Fast and transparent, and surprisingly strong here thanks to the log target and engineered features.",
-  "PCA + Ridge": "First compresses the 224 standardised features into a few uncorrelated principal components (directions of maximum variance), then fits Ridge on them. Removes multicollinearity but can discard signal that is useful for price.",
-  "Decision Tree": "A single tree of yes/no questions (e.g. 'quality > 7?') chosen to reduce prediction error the most at each split. Easy to read, but it predicts in coarse steps and overfits easily.",
-  "Random Forest": "Bagging: hundreds of deep trees, each trained on a bootstrap sample with a random subset of features, then averaged. Averaging reduces variance compared with one tree.",
-  "AdaBoost": "Boosting by re-weighting: each new tree focuses on the houses the previous ones predicted worst, and trees get weighted votes. The earliest boosting algorithm.",
-  "Gradient Boosting": "Boosting by gradient descent: each shallow tree is fit to the residual errors of the ensemble so far, and a learning rate shrinks each step.",
-  "XGBoost": "An optimised gradient boosting with second-order gradients, L1/L2 regularisation on leaf weights, column subsampling and histogram-based splits.",
-  "LightGBM": "Gradient boosting that grows trees leaf-wise (always splitting the most useful leaf) with histogram binning. Very fast, here the fastest booster to train.",
-  "CatBoost": "Gradient boosting with symmetric (oblivious) trees and ordered boosting to reduce target leakage. Robust defaults, and the best model on this data.",
-};
+const GUIDE = [
+  ["Baselines", "Median predicts the same price for everything. The neighbourhood median predicts the typical 2016–22 price for that neighbourhood and property type. OLS uses 5 core features. A useful model must beat all three."],
+  ["Ridge & PCA + Ridge", "A linear model on log price with an L2 penalty that keeps correlated features (areas, unit counts) stable. PCA first compresses the standardised features into uncorrelated components holding most of the variance."],
+  ["Decision Tree", "Recursive if-then splits that minimise squared error. Easy to read, but one tree overfits and gives step-shaped predictions."],
+  ["Random Forest (bagging)", "Hundreds of deep trees, each on a bootstrap sample with random feature subsets, averaged together. This lowers variance but can't correct the bias they share."],
+  ["AdaBoost", "Fits trees in sequence, re-weighting the sales the previous trees got most wrong."],
+  ["Gradient Boosting · XGBoost · LightGBM · CatBoost", "Each new shallow tree fits the residual errors of the ensemble so far. XGBoost adds regularisation and histogram splits, LightGBM grows leaf-wise for speed, and CatBoost uses symmetric trees that resist overfitting."],
+  ["Ensemble (val-weighted)", "A weighted average of the models' log-price predictions. Non-negative weights are fit on the 2023 validation year by least squares, so the test period never influences them."],
+];
+const METRICS = { RMSLE: ["Test RMSLE", false], MdAPE_pct: ["Median abs. % error", false], MAE: ["MAE ($)", false], R2_log: ["R² (log price)", true], Within_10pct: ["Within ±10% (%)", true] };
 
 async function loadModels() {
-  if (!S.bench) S.bench = (await api("/api/benchmark")).rows;
-  const b = S.bench, best = [...b].sort((x, y) => x.RMSE - y.RMSE)[0];
-  const fastest = [...b].sort((x, y) => x.Train_time_s - y.Train_time_s)[0];
-  const smallest = [...b].sort((x, y) => x.Size_KB - y.Size_KB)[0];
-  $("#mdIntro").textContent = `Nine models were tuned with 5-fold cross-validation on ${fmt(S.meta.train_rows)} training houses, then scored once on ${fmt(S.meta.test_rows)} houses they had never seen.`;
+  if (S.loaded.models) return;
+  S.bench = await api("/api/benchmark");
+  S.loaded.models = true;
+  const rows = S.bench.rows, best = rows.filter(r => r.Family !== "Baseline").sort((a, b) => a.RMSLE - b.RMSLE)[0];
+  const nb = rows.find(r => r.Model.startsWith("Neighbourhood"));
+  const single = rows.filter(r => !["Baseline", "Ensemble"].includes(r.Family)).sort((a, b) => a.RMSLE - b.RMSLE)[0];
   $("#mdStats").innerHTML = [
-    ["Most accurate", best.Model, `RMSE ${money(best.RMSE)} · R² ${best.R2.toFixed(3)}`],
-    ["Typical error", best.MAPE_.toFixed(1) + "%", `mean absolute % error (${best.Model})`],
-    ["Fastest to train", fastest.Model, `${fastest.Train_time_s.toFixed(2)} s · RMSE ${money(fastest.RMSE)}`],
-    ["Smallest model", smallest.Model, `${fmt(smallest.Size_KB)} KB on disk`],
-  ].map(([k, v, s]) => `<div class="card stat"><div class="k">${k}</div><div class="v" style="font-size:${v.length > 12 ? 20 : 25}px">${esc(v)}</div><div class="s">${s}</div></div>`).join("");
+    ["Best model", best.Model, `RMSLE ${best.RMSLE.toFixed(3)} · R² ${best.R2_log.toFixed(3)}`],
+    ["vs neighbourhood baseline", pct((best.RMSLE / nb.RMSLE - 1) * 100, 0), "change in RMSLE (lower is better)"],
+    ["Median abs. error", best.MdAPE_pct.toFixed(1) + "%", `${best.Within_10pct.toFixed(0)}% of sales within ±10%`],
+    ["Best single model", single.Model, `RMSLE ${single.RMSLE.toFixed(3)} · trains in ${single.Train_time_s.toFixed(0)} s`],
+  ].map(([k, v, sub]) => `<div class="card stat"><div class="k">${k}</div><div class="v" style="font-size:20px">${esc(v)}</div><div class="s">${sub}</div></div>`).join("");
   renderBenchTable();
-
-  const metrics = { RMSE: "RMSE ($)", MAE: "MAE ($)", MAPE_: "MAPE (%)", R2: "R²", Train_time_s: "Train time", Size_KB: "Size" };
-  $("#mdMetric").innerHTML = Object.entries(metrics).map(([k, l]) => `<button class="chip ${k === S.mdMetric ? "on" : ""}" data-k="${k}">${l}</button>`).join("");
-  $$("#mdMetric .chip").forEach(c => c.onclick = () => { S.mdMetric = c.dataset.k; loadModels(); });
-  const k = S.mdMetric, higher = k === "R2";
-  const sorted = [...b].sort((x, y) => higher ? x[k] - y[k] : y[k] - x[k]);
-  const fmtV = v => k === "RMSE" || k === "MAE" ? money(v) : k === "R2" ? v.toFixed(3) : k === "MAPE_" ? v.toFixed(2) + "%" : k === "Size_KB" ? fmt(v) + " KB" : v.toFixed(2) + " s";
-  Plotly.react("mdBar", [{
-    type: "bar", orientation: "h", y: sorted.map(r => r.Model), x: sorted.map(r => r[k]),
-    marker: { color: sorted.map(r => MODEL_COLORS[r.Model]) }, text: sorted.map(r => fmtV(r[k])), textposition: "outside", cliponaxis: false,
-    hovertemplate: "%{y}: %{text}<extra></extra>",
-  }], layout({
-    margin: { l: 130, r: 70, t: 4, b: 36 },
-    xaxis: { type: (k === "Train_time_s" || k === "Size_KB") ? "log" : "linear", range: k === "R2" ? [0.8, 0.97] : undefined },
-  }), PLOT_CFG);
-
-  const maxSize = Math.max(...b.map(r => r.Size_KB));
-  Plotly.react("mdScatter", [{
-    type: "scatter", mode: "markers+text", x: b.map(r => r.Train_time_s), y: b.map(r => r.RMSE), text: b.map(r => r.Model),
-    textposition: "top center", textfont: { size: 11 },
-    marker: { size: b.map(r => 12 + Math.sqrt(r.Size_KB / maxSize) * 46), color: b.map(r => MODEL_COLORS[r.Model]), opacity: 0.8, line: { color: "#fff", width: 1.5 } },
-    customdata: b.map(r => [r.Size_KB, r.Latency_ms_per_row]),
-    hovertemplate: "<b>%{text}</b><br>Train: %{x:.2f}s<br>RMSE: $%{y:,.0f}<br>Size: %{customdata[0]:,.0f} KB<br>Latency: %{customdata[1]:.1f} ms/house<extra></extra>",
-  }], layout({ xaxis: { type: "log", title: { text: "Training time (s, log scale)" }, tickvals: [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], ticktext: ["0.05", "0.1", "0.2", "0.5", "1", "2", "5", "10"], range: [Math.log10(0.03), Math.log10(14)] }, yaxis: { title: { text: "Test RMSE" }, tickprefix: "$", tickformat: ",.0f" }, margin: { l: 70, r: 20, t: 10, b: 50 } }), PLOT_CFG);
-
-  $("#mdGuide").innerHTML = b.map(r => `<div class="card"><h4>${esc(r.Model)} <span class="tag ${r.Family}">${r.Family}</span></h4><p>${GUIDE[r.Model] || ""}</p>
-    <p class="muted small" style="margin-top:8px">Test RMSE ${money(r.RMSE)} · R² ${r.R2.toFixed(3)} · ${esc(r.Complexity)}</p></div>`).join("");
+  $("#mdMetric").innerHTML = Object.entries(METRICS).map(([k, [l]]) => `<button class="chip ${k === S.mdMetric ? "on" : ""}" data-k="${k}">${l}</button>`).join("");
+  $$("#mdMetric .chip").forEach(c => c.onclick = () => { S.mdMetric = c.dataset.k; $$("#mdMetric .chip").forEach(x => x.classList.toggle("on", x === c)); drawBenchBar(); });
+  drawBenchBar();
+  const segTypes = [...new Set(S.bench.segments.map(s => s.segment_type))];
+  $("#mdSeg").innerHTML = segTypes.map(t => `<button class="chip ${t === S.mdSeg ? "on" : ""}" data-t="${t}">${t}</button>`).join("");
+  $$("#mdSeg .chip").forEach(c => c.onclick = () => { S.mdSeg = c.dataset.t; $$("#mdSeg .chip").forEach(x => x.classList.toggle("on", x === c)); drawSeg(); });
+  drawSeg();
+  const nonBase = rows.filter(r => r.Family !== "Baseline" && r.Family !== "Ensemble");
+  Plotly.react("mdScatter", [{ x: nonBase.map(r => r.Train_time_s), y: nonBase.map(r => r.RMSLE), text: nonBase.map(r => r.Model), mode: "markers+text",
+    textposition: "top center", marker: { size: nonBase.map(r => 12 + Math.sqrt(r.Size_KB) / 8), color: nonBase.map(r => MODEL_COLORS[r.Model] || "#94a3b8"), opacity: 0.8, line: { color: "#fff", width: 1 } },
+    customdata: nonBase.map(r => [r.Size_KB / 1024, r.Latency_ms_per_row]),
+    hovertemplate: "<b>%{text}</b><br>train %{x:.1f}s · RMSLE %{y:.3f}<br>%{customdata[0]:.1f} MB · %{customdata[1]:.1f} ms/row<extra></extra>" }],
+    layout({ xaxis: { type: "log", title: { text: "Training time (s, log)" } }, yaxis: { title: { text: "Test RMSLE" } } }), PLOT_CFG);
+  const w = Object.entries(S.bench.weights).sort((a, b) => a[1] - b[1]);
+  Plotly.react("mdWeights", [{ type: "bar", orientation: "h", x: w.map(x => x[1]), y: w.map(x => x[0]), marker: { color: w.map(x => MODEL_COLORS[x[0]] || "#94a3b8") },
+    text: w.map(x => (x[1] * 100).toFixed(0) + "%"), textposition: "outside", hovertemplate: "%{y}: %{x:.3f}<extra></extra>" }],
+    layout({ margin: { l: 140, r: 40, t: 6, b: 40 }, xaxis: { tickformat: ".0%" } }), PLOT_CFG);
+  $("#mdGuide").innerHTML = GUIDE.map(([h, p]) => `<div class="card card-pad"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join("");
 }
 
 function renderBenchTable() {
-  const cols = [
-    ["Model", "Model", null], ["Family", "Family", null], ["CV RMSLE", "CV_RMSLE", v => v.toFixed(4), "min"],
-    ["Test RMSE", "RMSE", money, "min"], ["MAE", "MAE", money, "min"], ["MAPE", "MAPE_", v => v.toFixed(2) + "%", "min"],
-    ["R²", "R2", v => v.toFixed(4), "max"], ["Train (s)", "Train_time_s", v => v.toFixed(2), "min"],
-    ["Latency (ms)", "Latency_ms_per_row", v => v.toFixed(1), "min"], ["Size (KB)", "Size_KB", v => fmt(v), "min"],
-  ];
-  const { key, asc } = S.benchSort;
-  const rows = [...S.bench].sort((a, b) => (typeof a[key] === "string" ? a[key].localeCompare(b[key]) : a[key] - b[key]) * (asc ? 1 : -1));
-  const bestVal = {};
-  cols.forEach(c => { if (c[3]) bestVal[c[1]] = (c[3] === "min" ? Math.min : Math.max)(...S.bench.map(r => r[c[1]])); });
-  const bestModel = [...S.bench].sort((a, b) => a.RMSE - b.RMSE)[0].Model;
-  $("#mdTable").innerHTML = `<thead><tr>${cols.map(c => `<th class="sortable ${c[2] ? "num" : ""}" data-k="${c[1]}">${c[0]}${key === c[1] ? (asc ? " ↑" : " ↓") : ""}</th>`).join("")}</tr></thead>
-  <tbody>${rows.map(r => `<tr>${cols.map(c => {
-    if (c[1] === "Model") return `<td><b>${esc(r.Model)}</b>${r.Model === bestModel ? '<span class="badge-best">BEST</span>' : ""}</td>`;
-    if (c[1] === "Family") return `<td><span class="tag ${r.Family}">${r.Family}</span></td>`;
-    return `<td class="num ${bestVal[c[1]] === r[c[1]] ? "best" : ""}">${c[2](r[c[1]])}</td>`;
-  }).join("")}</tr>`).join("")}</tbody>`;
-  $$("#mdTable th").forEach(th => th.onclick = () => {
-    const k = th.dataset.k;
-    S.benchSort = { key: k, asc: S.benchSort.key === k ? !S.benchSort.asc : !["R2"].includes(k) };
-    renderBenchTable();
+  const cols = [["Model", "Model"], ["Family", "Family"], ["Val RMSLE", "Val_RMSLE", 3], ["Test RMSLE", "RMSLE", 3], ["R² log", "R2_log", 3],
+    ["MdAPE", "MdAPE_pct", 1, "%"], ["±10%", "Within_10pct", 0, "%"], ["MAE", "MAE", "$"], ["RMSE", "RMSE", "$"], ["Train s", "Train_time_s", 1],
+    ["ms/row", "Latency_ms_per_row", 1], ["Size", "Size_KB", "kb"]];
+  const higher = new Set(["R2_log", "Within_10pct"]);
+  const rows = [...S.bench.rows].sort((a, b) => {
+    const k = S.benchSort.key, va = a[k], vb = b[k];
+    return (typeof va === "string" ? va.localeCompare(vb) : (va ?? 1e18) - (vb ?? 1e18)) * (S.benchSort.asc ? 1 : -1);
+  });
+  const learned = S.bench.rows.filter(r => r.Family !== "Baseline");
+  const bestOf = k => higher.has(k) ? Math.max(...learned.map(r => r[k] ?? -1e9)) : Math.min(...learned.map(r => r[k] ?? 1e18));
+  const show = (r, c) => {
+    const v = r[c[1]];
+    if (c[2] === "$") return money(v);
+    if (c[2] === "kb") return v == null ? "—" : v > 1024 ? (v / 1024).toFixed(1) + " MB" : fmt(v) + " KB";
+    if (typeof c[2] === "number") return v == null ? "—" : fmt(v, c[2]) + (c[3] || "");
+    return c[1] === "Family" ? `<span class="tag ${esc(v)}">${esc(v)}</span>` : `<b>${esc(v)}</b>`;
+  };
+  $("#mdTable").innerHTML = `<thead><tr>${cols.map(c => `<th class="${typeof c[2] !== "undefined" ? "num" : ""} sortable" data-k="${c[1]}">${c[0]}${S.benchSort.key === c[1] ? (S.benchSort.asc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr class="${r.Family === "Baseline" ? "baseline" : ""}">${cols.map(c => {
+      const isBest = c[2] !== undefined && r.Family !== "Baseline" && r[c[1]] === bestOf(c[1]) && !["Train_time_s", "Latency_ms_per_row", "Size_KB"].includes(c[1]);
+      return `<td class="${c[2] !== undefined ? "num" : ""} ${isBest ? "best" : ""}">${show(r, c)}</td>`;
+    }).join("")}</tr>`).join("")}</tbody>`;
+  $$("#mdTable th.sortable").forEach(th => th.onclick = () => {
+    const k = th.dataset.k; S.benchSort = { key: k, asc: S.benchSort.key === k ? !S.benchSort.asc : !higher.has(k) }; renderBenchTable();
   });
 }
 
-/* ------------------------------------------------------------------ insights */
-const FIG_CAPTIONS = {
-  eda_target_distribution: "Sale price is right-skewed, and the log transform makes it symmetric",
-  eda_missing_values: "Missing values: most mean 'feature absent', not 'unknown'",
-  eda_key_relationships: "Price vs living area, quality, year built and neighbourhood",
-  eda_target_correlation: "Correlation of each numeric feature with log price",
-  eda_correlation_heatmap: "Multicollinearity among the top features",
-  eda_feature_distributions: "Distributions of key numeric features",
-  eda_sale_condition: "Abnormal and family sales sell for less",
-  ablation_drop_group: "A1 · Error increase when each feature group is removed",
-  ablation_single_group: "A2 · Accuracy using a single feature group",
-  ablation_topk: "A4 · Accuracy vs number of top features kept",
-  ablation_pca: "A5 · PCA scree plot and accuracy vs number of components",
-  viz_class_separation: "B1 · Price tiers in PCA and t-SNE space",
-  viz_pred_vs_actual: "B2 · Predicted vs actual for every model",
-  viz_residuals: "B3 · Residual diagnostics",
-  viz_error_by_segment: "B4 · Where errors are largest: price tier and neighbourhood",
-  viz_residual_correlation: "B5 · Do models make the same mistakes?",
-  efficiency_tradeoff: "C · Accuracy vs training cost",
-  efficiency_bars: "C · Training time, latency and model size",
-  decision_tree_structure: "C · Structure of the tuned decision tree (top levels)",
-  interp_permutation_importance: "F1 · Permutation importance across all 9 models",
-  interp_shap_compare: "F2 · SHAP importance compared across models",
-  interp_shap_beeswarm: "F2 · SHAP beeswarm for the best model",
-  interp_shap_waterfall_expensive: "F3 · Explaining the most expensive test house",
-  interp_shap_waterfall_cheap: "F3 · Explaining the cheapest test house",
-  interp_partial_dependence: "F4 · Partial dependence and ICE curves",
-};
+function drawBenchBar() {
+  const [label, higher] = METRICS[S.mdMetric];
+  const rows = [...S.bench.rows].sort((a, b) => (higher ? a[S.mdMetric] - b[S.mdMetric] : b[S.mdMetric] - a[S.mdMetric]));
+  Plotly.react("mdBar", [{ type: "bar", orientation: "h", x: rows.map(r => r[S.mdMetric]), y: rows.map(r => r.Model),
+    marker: { color: rows.map(r => MODEL_COLORS[r.Model] || "#94a3b8") }, text: rows.map(r => S.mdMetric === "MAE" ? kmoney(r.MAE) : fmt(r[S.mdMetric], S.mdMetric.includes("RMSLE") || S.mdMetric.includes("R2") ? 3 : 1)),
+    textposition: "outside", hovertemplate: `%{y}: %{x}<extra>${label}</extra>` }],
+    layout({ margin: { l: 210, r: 50, t: 6, b: 40 }, xaxis: { title: { text: label } } }), PLOT_CFG);
+}
 
+function drawSeg() {
+  const seg = S.bench.segments.filter(s => s.segment_type === S.mdSeg);
+  const order = { "price band": ["Bottom 10%", "10-50%", "50-90%", "Top 10%"] }[S.mdSeg] || [...new Set(seg.map(s => s.segment))].sort();
+  const models = S.bench.rows.filter(r => r.Family !== "Baseline" || r.Model.startsWith("Neighbourhood")).sort((a, b) => b.RMSLE - a.RMSLE).map(r => r.Model);
+  const z = models.map(m => order.map(o => (seg.find(s => s.model === m && s.segment === o) || {}).MdAPE_pct ?? null));
+  Plotly.react("mdSegChart", [{ type: "heatmap", z, x: order, y: models, colorscale: "RdYlGn", reversescale: true,
+    text: z.map(r => r.map(v => v == null ? "" : v.toFixed(1))), texttemplate: "%{text}", hovertemplate: "%{y} · %{x}: %{z:.1f}%<extra></extra>", showscale: false }],
+    layout({ margin: { l: 210, r: 10, t: 6, b: 40 } }), PLOT_CFG);
+}
+
+/* ------------------------------------------------------------------ insights */
 async function loadInsights() {
   if (!S.insights) S.insights = await api("/api/insights");
+  if (!S.inKey) S.inKey = S.insights[0]?.key;
   $("#inTabs").innerHTML = S.insights.map(s => `<button class="chip ${s.key === S.inKey ? "on" : ""}" data-k="${s.key}">${esc(s.title)}</button>`).join("");
   $$("#inTabs .chip").forEach(c => c.onclick = () => { S.inKey = c.dataset.k; loadInsights(); });
-  const sec = S.insights.find(s => s.key === S.inKey);
-  $("#inTitle").textContent = sec.title;
-  $("#inText").innerHTML = sec.html || "";
-  $("#inFigs").innerHTML = sec.figures.map(f => `<div class="card fig" data-src="/figures/${f}.png">
-    <img src="/figures/${f}.png" alt="${esc(FIG_CAPTIONS[f] || f)}" loading="lazy"><div class="cap">${esc(FIG_CAPTIONS[f] || f)}</div></div>`).join("");
+  const s = S.insights.find(x => x.key === S.inKey);
+  if (!s) return;
+  $("#inTitle").textContent = s.title;
+  $("#inText").innerHTML = s.html || `<p class="muted">See the figures.</p>`;
+  $("#inFigs").innerHTML = s.figures.map(f => `<div class="card fig" data-src="/figures/${f}.png"><img loading="lazy" src="/figures/${f}.png" alt="${esc(f)}"><div class="cap">${esc(f.replace(/_/g, " "))}</div></div>`).join("");
   $$("#inFigs .fig").forEach(el => el.onclick = () => { $("#lightbox img").src = el.dataset.src; $("#lightbox").classList.add("open"); });
 }
 $("#lightbox").onclick = () => $("#lightbox").classList.remove("open");
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").classList.remove("open"); });
 
+/* ------------------------------------------------------------------ data */
+async function loadData() {
+  if (S.loaded.data) return;
+  const a = await api("/api/audit");
+  S.loaded.data = true;
+  $("#dtValid").innerHTML = `<thead><tr><th>Check</th><th>Result</th><th>Detail</th></tr></thead><tbody>${a.validation.map(v =>
+    `<tr><td>${esc(v.check)}</td><td><span class="tag ${v.result === "PASS" ? "pass" : "fail"}">${esc(v.result)}</span></td><td class="small">${esc(v.detail)}</td></tr>`).join("")}</tbody>`;
+  $("#dtClean").innerHTML = `<thead><tr><th>Step</th><th class="num">Before</th><th class="num">Removed</th><th>Note</th></tr></thead><tbody>${a.cleaning.map(c =>
+    `<tr><td>${esc(c.step)}</td><td class="num">${fmt(c.rows_before)}</td><td class="num"><b>${fmt(c.removed)}</b></td><td class="small muted">${esc(c.note || "")}</td></tr>`).join("")}</tbody>`;
+  $("#dtLeak").innerHTML = `<thead><tr><th>Feature group</th><th>Decision</th><th>Why</th></tr></thead><tbody>${a.leakage.map(l =>
+    `<tr><td><b>${esc(l.group)}</b></td><td><span class="tag ${l.decision.startsWith("EXCL") ? "fail" : l.decision.startsWith("SAFE") ? "pass" : ""}">${esc(l.decision)}</span></td><td class="small">${esc(l.why)}</td></tr>`).join("")}</tbody>`;
+  const g = Object.entries(S.meta.feature_groups);
+  Plotly.react("dtGroups", [{ type: "bar", orientation: "h", x: g.map(x => x[1]), y: g.map(x => x[0]), text: g.map(x => x[1]), textposition: "outside", marker: { color: "#1e4fd8" } }],
+    layout({ margin: { l: 190, r: 30, t: 4, b: 30 } }), PLOT_CFG);
+}
+
 /* ------------------------------------------------------------------ batch */
 function loadBatch() {
-  if (!S.btModels.length) S.btModels = [S.meta.best_model];
+  if (!S.btModels.length) S.btModels = [S.meta.default_model];
   $("#btModels").innerHTML = S.meta.models.map(m => `<button class="chip model ${S.btModels.includes(m.name) ? "on" : ""}" data-m="${esc(m.name)}">${esc(m.name)}</button>`).join("");
   $$("#btModels .chip").forEach(c => c.onclick = () => {
     const m = c.dataset.m;
     S.btModels = S.btModels.includes(m) ? S.btModels.filter(x => x !== m) : [...S.btModels, m];
-    if (!S.btModels.length) S.btModels = [S.meta.best_model];
+    if (!S.btModels.length) S.btModels = [S.meta.default_model];
     loadBatch();
   });
   if (S.loaded.batch) return;
   S.loaded.batch = true;
-  const dz = $("#dropzone"), input = $("#fileInput");
-  const setFile = f => {
-    if (!f) return;
-    S.btFile = f;
-    $("#dzTitle").textContent = f.name;
-    $("#dzSub").textContent = `${(f.size / 1024).toFixed(1)} KB · click to choose another file`;
-    $("#btRun").disabled = false;
-  };
-  input.onchange = () => setFile(input.files[0]);
-  ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+  const dz = $("#dropzone"), fi = $("#fileInput");
+  const setFile = f => { S.btFile = f; $("#dzTitle").textContent = f.name; $("#dzSub").textContent = `${fmt(f.size / 1024)} KB · ready`; $("#btRun").disabled = false; };
+  fi.onchange = () => fi.files[0] && setFile(fi.files[0]);
+  ["dragover", "dragenter"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
   ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
-  dz.addEventListener("drop", e => setFile(e.dataTransfer.files[0]));
+  dz.addEventListener("drop", e => e.dataTransfer.files[0] && setFile(e.dataTransfer.files[0]));
   $("#btRun").onclick = runBatch;
 }
 
 async function runBatch() {
-  if (!S.btFile) return;
   const fd = new FormData();
-  fd.append("file", S.btFile);
-  fd.append("models", S.btModels.join("|"));
-  $("#btRun").disabled = true;
-  $("#btStatus").innerHTML = `<span class="spinner"></span> Valuing houses…`;
+  fd.append("file", S.btFile); fd.append("models", S.btModels.join("|"));
+  $("#btStatus").textContent = "Valuing…"; $("#btRun").disabled = true;
   try {
     const r = await api("/api/batch", { method: "POST", body: fd });
-    $("#btStatus").textContent = "";
-    const pcols = r.columns.filter(c => c.startsWith("pred_"));
-    const avgs = pcols.map(c => { const i = r.columns.indexOf(c); const vals = r.rows.map(x => x[i]); return vals.reduce((a, b) => a + b, 0) / vals.length; });
+    $("#btStatus").textContent = `${fmt(r.n)} rows valued${r.failed ? `, ${r.failed} without a known BBL skipped` : ""}`;
     const blob = URL.createObjectURL(new Blob([r.csv], { type: "text/csv" }));
-    $("#btResult").innerHTML = `
-      <div class="stat-cards">
-        <div class="card stat"><div class="k">Houses valued</div><div class="v">${fmt(r.n)}</div><div class="s">${r.missing_filled ? r.missing_filled + " missing columns filled with typical values" : "all columns provided"}</div></div>
-        ${pcols.slice(0, 2).map((c, i) => `<div class="card stat"><div class="k">Average estimate · ${esc(c.slice(5))}</div><div class="v">${money(avgs[i])}</div><div class="s">across ${fmt(r.rows.length)} shown rows</div></div>`).join("")}
-        ${r.mape ? Object.entries(r.mape).slice(0, 1).map(([m, v]) => `<div class="card stat"><div class="k">Accuracy vs your SalePrice</div><div class="v">${v.toFixed(1)}%</div><div class="s">MAPE · ${esc(m)}</div></div>`).join("") : ""}
-      </div>
-      ${r.missing_filled > 20 ? `<div class="callout" style="margin-bottom:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg><div>${r.missing_filled} columns weren't in your file, so typical values were used. Estimates are less precise with fewer attributes.</div></div>` : ""}
-      <div class="card">
-        <div class="card-pad" style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px">
-          <div><h3>Results</h3><div class="card-sub">${r.n > r.rows.length ? `Showing first ${r.rows.length} of ${r.n}. Download for all rows.` : `${r.n} rows`}</div></div>
-          <a class="btn primary" href="${blob}" download="casacast_predictions.csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Download CSV</a>
-        </div>
-        <div class="table-wrap" style="max-height:520px;overflow:auto"><table>
-          <thead><tr>${r.columns.map(c => `<th class="${c.startsWith("pred_") || c === "SalePrice" ? "num" : ""}">${esc(c.startsWith("pred_") ? c.slice(5) : c)}</th>`).join("")}</tr></thead>
-          <tbody>${r.rows.map(row => `<tr>${row.map((v, i) => { const c = r.columns[i]; const num = c.startsWith("pred_") || c === "SalePrice"; return `<td class="${num ? "num" : ""}">${num ? money(v) : esc(v)}</td>`; }).join("")}</tr>`).join("")}</tbody>
-        </table></div>
-      </div>`;
-  } catch (e) {
-    $("#btStatus").textContent = "";
-    $("#btResult").innerHTML = `<div class="error">${esc(e.message)}</div>`;
-  } finally {
-    $("#btRun").disabled = false;
-  }
+    const acc = r.mdape ? `<div class="stat-cards" style="margin-bottom:14px">${Object.entries(r.mdape).map(([m, v]) =>
+      `<div class="card stat"><div class="k">${esc(m)}</div><div class="v">${v.toFixed(1)}%</div><div class="s">median abs. % error on your file</div></div>`).join("")}</div>` : "";
+    $("#btResult").innerHTML = `${acc}<div class="card"><div class="card-pad" style="display:flex;justify-content:space-between;align-items:center">
+      <div><h3>Results</h3><div class="card-sub">Showing up to 500 rows</div></div><a class="btn primary" href="${blob}" download="casacast_valuations.csv">Download CSV</a></div>
+      <div class="table-wrap"><table><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${r.rows.map(row => `<tr>${row.map((v, i) => `<td>${r.columns[i].startsWith("pred_") ? money(v) : r.columns[i] === "gap_pct" ? `<b style="color:${v > 0 ? "#dc2626" : "#2563eb"}">${pct(v, 0)}</b>` : esc(v ?? "—")}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  } catch (e) { $("#btStatus").innerHTML = `<span class="error">${esc(e.message)}</span>`; }
+  finally { $("#btRun").disabled = false; }
 }
 
 /* ------------------------------------------------------------------ boot */
 (async function boot() {
   try {
     S.meta = await api("/api/meta");
-    S.model = S.meta.best_model;
-    $("#statusDot").className = "status-dot ok";
-    $("#statusText").textContent = `${S.meta.models.length} models loaded`;
-    buildForm();
+    $("#statusDot").classList.add("ok");
+    $("#statusText").textContent = `${S.meta.models.length} models · ${fmt(S.meta.n_total)} sales`;
     route();
+    await initEstimate();
   } catch (e) {
-    $("#statusDot").className = "status-dot err";
-    $("#statusText").textContent = "Backend offline";
-    $("main").insertAdjacentHTML("afterbegin", `<div class="error" style="margin-bottom:16px">Couldn't reach the CasaCast API (${esc(e.message)}). Start it with <code>uvicorn webapp.server:app --port 8000</code>.</div>`);
-    route();
+    $("#statusDot").classList.add("err");
+    $("#statusText").textContent = "Backend not reachable";
+    console.error(e);
   }
 })();
