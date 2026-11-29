@@ -42,20 +42,36 @@ def residual_bands() -> dict:
 
 def make_house(overrides: dict) -> dict:
     """Start from the typical training house, apply user inputs, keep dependent fields coherent."""
-    r = dict(load_meta()["ui_defaults"])
-    r.update({k: v for k, v in overrides.items() if v is not None and k in r})
-    num = {k for k, v in load_meta()["ui_defaults"].items() if isinstance(v, (int, float))}
-    for k in num:
-        r[k] = float(r[k])
+    defaults = load_meta()["ui_defaults"]
+    r = dict(defaults)
+    for k, v in overrides.items():
+        if k not in defaults or v is None:
+            continue
+        if isinstance(defaults[k], (int, float)):
+            v = float(v)
+            if not np.isfinite(v):
+                raise ValueError(f"{k} must be finite")
+        elif not isinstance(v, str):
+            raise ValueError(f"{k} must be a category name")
+        r[k] = v
+    if overrides.get("GrLivArea") is not None and not any(
+        overrides.get(c) is not None for c in ("1stFlrSF", "2ndFlrSF", "LowQualFinSF")
+    ):
+        scale = r["GrLivArea"] / (r["1stFlrSF"] + r["2ndFlrSF"] + r["LowQualFinSF"])
+        for c in ("1stFlrSF", "2ndFlrSF", "LowQualFinSF"):
+            r[c] *= scale
     r["GrLivArea"] = r["1stFlrSF"] + r["2ndFlrSF"] + r.get("LowQualFinSF", 0)
+    if r["GrLivArea"] <= 0:
+        raise ValueError("Living area must be positive")
     if r["TotalBsmtSF"] <= 0:
         r.update(TotalBsmtSF=0, BsmtFinSF1=0, BsmtFinSF2=0, BsmtUnfSF=0, BsmtFullBath=0, BsmtHalfBath=0)
         for c in ["BsmtQual", "BsmtCond", "BsmtExposure", "BsmtFinType1", "BsmtFinType2"]:
             r[c] = "None"
     else:
-        r["BsmtFinSF1"] = min(r["BsmtFinSF1"], r["TotalBsmtSF"])
-        r["BsmtFinSF2"] = 0
-        r["BsmtUnfSF"] = r["TotalBsmtSF"] - r["BsmtFinSF1"]
+        r["BsmtFinSF1"] = np.clip(r["BsmtFinSF1"], 0, r["TotalBsmtSF"])
+        remaining = r["TotalBsmtSF"] - r["BsmtFinSF1"]
+        r["BsmtFinSF2"] = np.clip(r["BsmtFinSF2"], 0, remaining)
+        r["BsmtUnfSF"] = remaining - r["BsmtFinSF2"]
         if r["BsmtQual"] == "None":
             r["BsmtQual"] = "TA"
     if r["GarageCars"] <= 0:
@@ -63,7 +79,7 @@ def make_house(overrides: dict) -> dict:
         for c in ["GarageType", "GarageFinish", "GarageQual", "GarageCond"]:
             r[c] = "None"
     else:
-        if "GarageArea" not in overrides:
+        if overrides.get("GarageArea") is None:
             r["GarageArea"] = r["GarageCars"] * 260.0
         if r["GarageType"] == "None":
             r.update(GarageType="Attchd", GarageFinish="Unf", GarageQual="TA", GarageCond="TA")
@@ -147,12 +163,15 @@ def comparables(house: dict, k: int = 6) -> pd.DataFrame:
 def what_if(house: dict, feature: str, grid, model_names) -> dict:
     """Vary one raw attribute across `grid` and return each model's predicted prices."""
     out = {m: [] for m in model_names}
-    ratio = house["2ndFlrSF"] / max(house["GrLivArea"], 1)
     rows = []
     for v in grid:
         r = dict(house)
         if feature == "GrLivArea":  # change living area via the floors, keeping their ratio
-            r["1stFlrSF"], r["2ndFlrSF"] = v * (1 - ratio), v * ratio
+            for c in ("1stFlrSF", "2ndFlrSF", "LowQualFinSF"):
+                r[c] = house[c] * v / house["GrLivArea"]
+        elif feature == "GarageCars":
+            area_per_car = house["GarageArea"] / house["GarageCars"] if house["GarageCars"] else 260
+            r.update(GarageCars=v, GarageArea=v * area_per_car)
         else:
             r[feature] = v
         rows.append(make_house(r))
@@ -165,9 +184,21 @@ def what_if(house: dict, feature: str, grid, model_names) -> dict:
 def predict_frame(df: pd.DataFrame, model_names) -> tuple[pd.DataFrame, list[str]]:
     """Batch prediction for an uploaded CSV (original or tidy column names)."""
     df = df.copy()
+    if df.empty:
+        raise ValueError("The CSV has no rows")
     df.columns = [_clean_name(c) for c in df.columns]
     df = df.drop(columns=[c for c in df.columns if c.lower().startswith("unnamed")])
     defaults = load_meta()["ui_defaults"]
+    if not df.columns.is_unique:
+        raise ValueError("Duplicate column names after removing spaces and slashes")
+    if not any(c in df for c in defaults):
+        raise ValueError("The CSV needs at least one Ames housing attribute")
+    if "SalePrice" in df:
+        prices = pd.to_numeric(df["SalePrice"], errors="raise")
+        known = prices.dropna()
+        if not np.isfinite(known).all() or (known <= 0).any():
+            raise ValueError("Provided SalePrice values must be finite and positive")
+        df["SalePrice"] = prices
     missing = [c for c in defaults if c not in df.columns]
     for c in missing:
         df[c] = defaults[c]

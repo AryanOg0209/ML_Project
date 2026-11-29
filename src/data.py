@@ -109,7 +109,8 @@ def featurize(df: pd.DataFrame) -> pd.DataFrame:
     """Row-wise cleaning + feature engineering. No learned statistics, so no leakage."""
     df = fill_absent(df.drop(columns=[c for c in DROP + [TARGET] if c in df], errors="ignore"))
 
-    df["MSSubClass"] = df["MSSubClass"].astype(str)  # an integer code, but nominal
+    # CSV columns with blanks and UI defaults can represent class 50 as 50.0.
+    df["MSSubClass"] = df["MSSubClass"].astype("str").str.replace(r"\.0+$", "", regex=True)
     for col, mapping in ORDINAL_MAPS.items():
         df[col] = df[col].map(mapping).astype(float)  # unknown level -> NaN -> imputed
 

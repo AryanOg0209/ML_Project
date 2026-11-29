@@ -165,8 +165,11 @@ def whatif(req: WhatIfRequest):
     f = WHATIF_FEATURES[req.feature]
     grid = np.arange(f["min"], f["max"] + f["step"], f["step"]).tolist()
     names = [_model_or_best(m) for m in (req.models or [load_meta()["best_model"]])]
-    house = inf.make_house(req.house)
-    curves = inf.what_if(house, req.feature, grid, names)
+    try:
+        house = inf.make_house(req.house)
+        curves = inf.what_if(house, req.feature, grid, names)
+    except (ValueError, TypeError) as e:
+        raise HTTPException(400, str(e)) from e
     return {"feature": req.feature, "grid": grid, "curves": curves, "current": house.get(req.feature)}
 
 
@@ -242,7 +245,7 @@ INSIGHTS = [
 def insights():
     out = []
     for key, title, md, figs in INSIGHTS:
-        html = _md_to_html((REPORTS_DIR / md).read_text()) if md and (REPORTS_DIR / md).exists() else ""
+        html = _md_to_html((REPORTS_DIR / md).read_text(encoding="utf-8")) if md and (REPORTS_DIR / md).exists() else ""
         if key == "efficiency":
             html = ("<p>Training time is measured single-threaded on the full training set. Latency is the "
                     "median time to price one house through the full pipeline. Size is the compressed model "
@@ -278,7 +281,7 @@ async def batch(file: UploadFile = File(...), models: str = Form("")):
     pred_cols = [f"pred_{m}" for m in names]
     show = [c for c in ["Neighborhood", "GrLivArea", "OverallQual", "YearBuilt", "SalePrice"] if c in out]
     metrics = None
-    if "SalePrice" in out:
+    if "SalePrice" in out and out.SalePrice.notna().any():
         metrics = {m: float(np.mean(np.abs(out[f"pred_{m}"] - out.SalePrice) / out.SalePrice) * 100) for m in names}
     preview = out[show + pred_cols].head(500)
     return {"n": len(out), "missing_filled": len(missing), "columns": show + pred_cols,

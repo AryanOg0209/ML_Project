@@ -129,6 +129,8 @@ def main():
     feats = {"OverallQual": np.arange(1, 11), "GrLivArea": np.linspace(600, 3500, 15),
              "YearBuilt": np.linspace(1880, 2010, 14), "GarageCars": np.arange(0, 5)}
     pd_models = ["CatBoost", "Random Forest", "Ridge (baseline)", "Decision Tree"]
+    if best not in pd_models:
+        pd_models.append(best)
     sample = raw_te.sample(60, random_state=RANDOM_STATE)
     fig, axes = plt.subplots(1, 4, figsize=(20, 4.8))
     pd_effect = {}
@@ -156,7 +158,7 @@ def main():
                  "because `GarageArea` (held fixed) already carries that information, which shows "
                  "correlated features sharing credit. The Decision Tree curves are coarse step functions and, for "
                  "quality and area, react much more strongly than the smoother ensembles.")
-    (REPORTS_DIR / "interpret_summary.md").write_text("\n".join(lines) + "\n")
+    (REPORTS_DIR / "interpret_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

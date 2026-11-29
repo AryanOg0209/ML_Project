@@ -237,7 +237,9 @@ function renderEstimate(r) {
   $("#modelSelect").value = r.model;
 
   // comparables
-  $("#compSub").innerHTML = `The closest matches that actually sold in <b>${esc(r.neighborhood_label)}</b>: similar size, quality and age. Their median sale price was <b>${money(r.comparables_median)}</b>.`;
+  const sameNeighborhood = r.comparables.every(row => row.Neighborhood === S.house.Neighborhood);
+  const location = sameNeighborhood ? esc(r.neighborhood_label) : "Ames";
+  $("#compSub").innerHTML = `The closest matches that actually sold in <b>${location}</b>: similar size, quality and age. Their median sale price was <b>${money(r.comparables_median)}</b>.`;
   const cols = [["Living area", "GrLivArea", v => fmt(v) + " sq ft"], ["Basement", "TotalBsmtSF", v => fmt(v) + " sq ft"],
     ["Quality", "OverallQual", v => v + "/10"], ["Built", "YearBuilt", v => v], ["Beds", "BedroomAbvGr", v => v],
     ["Baths", "FullBath", v => v], ["Garage", "GarageCars", v => v + " car" + (v === 1 ? "" : "s")],
@@ -280,12 +282,15 @@ function loadWhatIf() {
   runWhatIf();
 }
 
+let whatIfRequest = 0;
 async function runWhatIf() {
+  const id = ++whatIfRequest;
   const el = $("#wiChart");
   try {
     const r = await post("/api/whatif", { house: S.house, feature: S.wiFeature, models: S.wiModels });
+    if (id !== whatIfRequest) return;
     const f = S.meta.whatif_features[r.feature];
-    const current = r.feature === "GrLivArea" ? S.house["1stFlrSF"] + S.house["2ndFlrSF"] : S.house[r.feature];
+    const current = r.current;
     const traces = Object.entries(r.curves).map(([m, ys]) => ({
       x: r.grid, y: ys, name: m, mode: "lines+markers", line: { width: 2.6, color: MODEL_COLORS[m], shape: "linear" },
       marker: { size: 5 }, hovertemplate: `<b>${m}</b><br>${f.label}: %{x}<br>Price: $%{y:,.0f}<extra></extra>`,
@@ -309,6 +314,7 @@ async function runWhatIf() {
     }).join("");
     S.loaded.whatif = true;
   } catch (e) {
+    if (id !== whatIfRequest) return;
     el.innerHTML = `<div class="error">${esc(e.message)}</div>`;
   }
 }
@@ -399,7 +405,7 @@ async function loadModels() {
     hovertemplate: "%{y}: %{text}<extra></extra>",
   }], layout({
     margin: { l: 130, r: 70, t: 4, b: 36 },
-    xaxis: { type: (k === "Train_time_s" || k === "Size_KB") ? "log" : "linear", range: k === "R2" ? [0.8, 0.97] : undefined },
+    xaxis: { type: (k === "Train_time_s" || k === "Size_KB") ? "log" : "linear", rangemode: "tozero" },
   }), PLOT_CFG);
 
   const maxSize = Math.max(...b.map(r => r.Size_KB));
@@ -409,7 +415,7 @@ async function loadModels() {
     marker: { size: b.map(r => 12 + Math.sqrt(r.Size_KB / maxSize) * 46), color: b.map(r => MODEL_COLORS[r.Model]), opacity: 0.8, line: { color: "#fff", width: 1.5 } },
     customdata: b.map(r => [r.Size_KB, r.Latency_ms_per_row]),
     hovertemplate: "<b>%{text}</b><br>Train: %{x:.2f}s<br>RMSE: $%{y:,.0f}<br>Size: %{customdata[0]:,.0f} KB<br>Latency: %{customdata[1]:.1f} ms/house<extra></extra>",
-  }], layout({ xaxis: { type: "log", title: { text: "Training time (s, log scale)" }, tickvals: [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10], ticktext: ["0.05", "0.1", "0.2", "0.5", "1", "2", "5", "10"], range: [Math.log10(0.03), Math.log10(14)] }, yaxis: { title: { text: "Test RMSE" }, tickprefix: "$", tickformat: ",.0f" }, margin: { l: 70, r: 20, t: 10, b: 50 } }), PLOT_CFG);
+  }], layout({ xaxis: { type: "log", title: { text: "Training time (s, log scale)" } }, yaxis: { title: { text: "Test RMSE" }, tickprefix: "$", tickformat: ",.0f" }, margin: { l: 70, r: 20, t: 10, b: 50 } }), PLOT_CFG);
 
   $("#mdGuide").innerHTML = b.map(r => `<div class="card"><h4>${esc(r.Model)} <span class="tag ${r.Family}">${r.Family}</span></h4><p>${GUIDE[r.Model] || ""}</p>
     <p class="muted small" style="margin-top:8px">Test RMSE ${money(r.RMSE)} · R² ${r.R2.toFixed(3)} · ${esc(r.Complexity)}</p></div>`).join("");

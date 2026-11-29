@@ -117,7 +117,7 @@ def main():
                  f"({X.select_dtypes('number').shape[1]} numeric, "
                  f"{X.select_dtypes(exclude='number').shape[1]} categorical). "
                  "Stratified 80/20 split by price quintile.")
-    (REPORTS_DIR / "eda_summary.md").write_text("\n".join(lines) + "\n")
+    (REPORTS_DIR / "eda_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

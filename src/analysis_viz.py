@@ -93,7 +93,7 @@ def main():
     tier_te = pd.qcut(y, 5, labels=TIERS)
     ape = pct.abs()
     by_tier = ape.groupby(tier_te, observed=True).mean()[models]
-    nb = raw.loc[X_te.index, "Neighborhood"].values
+    nb = raw.loc[preds.index, "Neighborhood"]
     by_nb = ape.groupby(nb).mean()
     counts = pd.Series(nb).value_counts()
     by_nb = by_nb.loc[counts[counts >= 10].index]
@@ -132,7 +132,7 @@ def main():
     lines.append(f"- The 10 hardest houses (saved to `reports/hardest_houses.csv`) include "
                  f"{(w.SaleCondition != 'Normal').sum()} non-normal sales (abnormal, family or partial). "
                  "These are prices the features can't explain.")
-    (REPORTS_DIR / "viz_summary.md").write_text("\n".join(lines) + "\n")
+    (REPORTS_DIR / "viz_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

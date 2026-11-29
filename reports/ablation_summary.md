@@ -19,13 +19,13 @@
 - only Age: 0.410
 - only Sale: 0.169
 
-**A4 Top-k MI features** (mean test RMSE across models): k=3: $29,358, k=5: $26,377, k=10: $23,801, k=20: $22,211, k=35: $21,497, k=50: $20,812, k=89: $20,103
+**A4 Top-k MI features** (mean test RMSE across models): k=3: $29,358, k=5: $26,377, k=10: $23,801, k=20: $22,211, k=35: $21,497, k=50: $20,812, k=89: $20,259
 
 **A5 PCA:** 61 of 224 components keep 95% of variance.
 - Ridge (baseline): best with PCA $18,502 at 150 PCs vs $18,256 on original features
-- Decision Tree: best with PCA $25,906 at 30 PCs vs $29,229 on original features
-- Random Forest: best with PCA $24,399 at 2 PCs vs $20,386 on original features
-- Gradient Boosting: best with PCA $23,135 at 2 PCs vs $18,169 on original features
-- XGBoost: best with PCA $23,399 at 30 PCs vs $18,707 on original features
-- LightGBM: best with PCA $25,131 at 75 PCs vs $18,622 on original features
-- CatBoost: best with PCA $20,765 at 75 PCs vs $17,816 on original features
+- Decision Tree: best with PCA $25,906 at 30 PCs vs $29,965 on original features
+- Random Forest: best with PCA $24,399 at 2 PCs vs $20,158 on original features
+- Gradient Boosting: best with PCA $23,135 at 2 PCs vs $18,245 on original features
+- XGBoost: best with PCA $23,399 at 30 PCs vs $18,738 on original features
+- LightGBM: best with PCA $25,131 at 75 PCs vs $18,689 on original features
+- CatBoost: best with PCA $20,765 at 75 PCs vs $17,986 on original features

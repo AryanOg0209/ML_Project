@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import KFold, RandomizedSearchCV
 from sklearn.tree import plot_tree
+from src.artifacts import save_model
 
 from src.config import CV_FOLDS, MODELS_DIR, N_ITER_SEARCH, RANDOM_STATE, REPORTS_DIR
 from src.data import FEATURE_GROUPS, get_data, split_columns, ui_defaults
@@ -66,7 +67,7 @@ def main():
         batch_t, single_t = time_inference(pipe, X_te)
 
         path = MODELS_DIR / f"{slug(name)}.joblib"
-        joblib.dump(pipe, path, compress=3)
+        save_model(pipe, path)
         kind, n = count_complexity(pipe)
         extra = ""
         if "pca" in pipe.named_steps:
@@ -88,7 +89,7 @@ def main():
     bench = pd.DataFrame(rows).sort_values("RMSE").reset_index(drop=True)
     bench.to_csv(REPORTS_DIR / "benchmark.csv", index=False)
     pd.DataFrame(preds, index=X_te.index).to_csv(REPORTS_DIR / "test_predictions.csv")
-    best = bench.iloc[0]["Model"]
+    best = bench.loc[bench["CV_RMSLE"].idxmin(), "Model"]
 
     meta = {
         "best_model": best,

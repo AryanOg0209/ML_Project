@@ -15,9 +15,11 @@ import plotly.express as px  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
 
-from src.artifacts import load_meta, load_model, raw_partial_dependence  # noqa: E402
+from src.artifacts import load_meta, load_model  # noqa: E402
 from src.config import FIG_DIR, REPORTS_DIR  # noqa: E402
-from src.data import _clean_name, featurize, load_raw, remove_outliers  # noqa: E402
+from src.data import featurize, load_raw, remove_outliers  # noqa: E402
+
+from src.inference import make_house, predict_frame, what_if  # noqa: E402
 
 st.set_page_config(page_title="Ames Real Estate Price Predictor", page_icon="🏠", layout="wide")
 
@@ -58,33 +60,6 @@ QUAL_LABEL = {"Ex": "Excellent", "Gd": "Good", "TA": "Typical", "Fa": "Fair", "P
 def predict_all(row: pd.DataFrame) -> dict:
     X = featurize(row)
     return {m: float(np.expm1(p.predict(X))[0]) for m, p in MODELS.items()}
-
-
-def make_consistent(r: dict) -> dict:
-    """Keep dependent raw fields coherent with what the user typed."""
-    r["GrLivArea"] = r["1stFlrSF"] + r["2ndFlrSF"] + r.get("LowQualFinSF", 0)
-    if r["TotalBsmtSF"] <= 0:
-        r.update(TotalBsmtSF=0, BsmtFinSF1=0, BsmtFinSF2=0, BsmtUnfSF=0, BsmtFullBath=0, BsmtHalfBath=0)
-        for c in ["BsmtQual", "BsmtCond", "BsmtExposure", "BsmtFinType1", "BsmtFinType2"]:
-            r[c] = "None"
-    else:
-        r["BsmtFinSF1"] = min(r["BsmtFinSF1"], r["TotalBsmtSF"])
-        r["BsmtFinSF2"] = 0
-        r["BsmtUnfSF"] = r["TotalBsmtSF"] - r["BsmtFinSF1"]
-        if r["BsmtQual"] == "None":
-            r["BsmtQual"] = "TA"
-    if r["GarageCars"] <= 0:
-        r.update(GarageCars=0, GarageArea=0)
-        for c in ["GarageType", "GarageFinish", "GarageQual", "GarageCond"]:
-            r[c] = "None"
-    elif r["GarageType"] == "None":
-        r["GarageType"], r["GarageFinish"], r["GarageQual"], r["GarageCond"] = "Attchd", "Unf", "TA", "TA"
-    if r["Fireplaces"] == 0:
-        r["FireplaceQu"] = "None"
-    elif r["FireplaceQu"] == "None":
-        r["FireplaceQu"] = "TA"
-    r["YearRemodAdd"] = max(r["YearRemodAdd"], r["YearBuilt"])
-    return r
 
 
 def local_shap(model_name: str, row: pd.DataFrame):
@@ -178,7 +153,7 @@ def house_form() -> pd.DataFrame:
         r["Fireplaces"] = bb2.number_input("Fireplaces", 0, 3, int(D["Fireplaces"]))
         r["TotRmsAbvGrd"] = max(int(D["TotRmsAbvGrd"]), r["BedroomAbvGr"] + 2)
         r["CentralAir"] = "Y" if st.checkbox("Central air", value=D["CentralAir"] == "Y") else "N"
-    r = make_consistent(r)
+    r = make_house(r)
     st.session_state["house"] = r
     return pd.DataFrame([r])
 
@@ -245,7 +220,7 @@ elif page == "What-If Analysis":
     st.title("What-if analysis")
     st.caption("Change one attribute of the house from the Price Estimator page and watch every model's "
                "predicted price respond. Engineered features (TotalSF, HouseAge, ...) are recomputed each time.")
-    house = st.session_state.get("house", make_consistent(dict(D)))
+    house = st.session_state.get("house", make_house({}))
     feats = {"OverallQual": (1, 10, 1), "GrLivArea": (500, 4000, 100), "1stFlrSF": (400, 3000, 100),
              "TotalBsmtSF": (0, 3000, 100), "YearBuilt": (1880, 2010, 5), "OverallCond": (1, 10, 1),
              "LotArea": (2000, 40000, 1000), "GarageCars": (0, 4, 1), "Fireplaces": (0, 3, 1),
@@ -255,19 +230,9 @@ elif page == "What-If Analysis":
     grid = np.arange(lo, hi + step, step)
     chosen = st.multiselect("Models", list(MODELS), default=[BEST, "Random Forest", "Ridge (baseline)",
                                                              "Decision Tree"])
-    base = pd.DataFrame([house])
-    rows = []
-    for m in chosen:
-        if f == "GrLivArea":  # vary living area through the floors, keeping 1st/2nd ratio
-            ratio = house["2ndFlrSF"] / max(house["GrLivArea"], 1)
-            curves = []
-            for v in grid:
-                r = dict(house); r["1stFlrSF"] = v * (1 - ratio); r["2ndFlrSF"] = v * ratio
-                curves.append(float(np.expm1(MODELS[m].predict(featurize(pd.DataFrame([make_consistent(r)]))))[0]))
-            vals = np.array(curves)
-        else:
-            vals = raw_partial_dependence(MODELS[m], base, f, grid)[:, 0]
-        rows += [{"Model": m, f: g, "Predicted price": v} for g, v in zip(grid, vals)]
+    curves = what_if(house, f, grid, chosen)
+    rows = [{"Model": model, f: value, "Predicted price": price}
+            for model, prices in curves.items() for value, price in zip(grid, prices)]
     if rows:
         dfw = pd.DataFrame(rows)
         fig = px.line(dfw, x=f, y="Predicted price", color="Model", markers=True)
@@ -333,7 +298,7 @@ elif page == "Analysis Reports":
     for tab, (md, figs) in zip(tabs, groups):
         with tab:
             if md and (REPORTS_DIR / md).exists():
-                st.markdown((REPORTS_DIR / md).read_text())
+                st.markdown((REPORTS_DIR / md).read_text(encoding="utf-8"))
             if md is None:
                 bench = benchmark()
                 st.markdown("Training time is single-threaded on the full training set. Latency is the median "
@@ -357,23 +322,21 @@ elif page == "Batch Prediction":
                        "ames_template.csv", "text/csv")
     up = st.file_uploader("Upload CSV", type="csv")
     if up is not None:
-        df = pd.read_csv(up)
-        df.columns = [_clean_name(c) for c in df.columns]
-        if "Unnamed:0" in df.columns:
-            df = df.drop(columns=["Unnamed:0"])
-        missing = [c for c in D if c not in df.columns]
-        for c in missing:
-            df[c] = D[c]
-        X = featurize(df)
-        out = df.copy()
-        for m in st.multiselect("Models to run", list(MODELS), default=[model_choice]):
-            out[f"pred_{m}"] = np.expm1(MODELS[m].predict(X)).round(0)
+        chosen = st.multiselect("Models to run", list(MODELS), default=[model_choice])
+        if not chosen:
+            st.info("Choose a model to run predictions.")
+            st.stop()
+        try:
+            out, missing = predict_frame(pd.read_csv(up), chosen)
+        except (ValueError, TypeError) as e:
+            st.error(f"Could not predict on this file: {e}")
+            st.stop()
         st.success(f"Predicted {len(out)} houses." + (f" Filled {len(missing)} missing columns with defaults."
                                                       if missing else ""))
-        pred_cols = [c for c in out.columns if c.startswith("pred_")]
+        pred_cols = [f"pred_{m}" for m in chosen]
         front = [c for c in ["Neighborhood", "GrLivArea", "OverallQual", "YearBuilt", "SalePrice"] if c in out]
         st.dataframe(out[front + pred_cols], width="stretch")
-        if "SalePrice" in out and pred_cols:
+        if "SalePrice" in out and out["SalePrice"].notna().any():
             mape = {c: float(np.mean(np.abs(out[c] - out["SalePrice"]) / out["SalePrice"]) * 100) for c in pred_cols}
             st.write("MAPE vs the provided SalePrice:", {k: f"{v:.2f}%" for k, v in mape.items()})
         st.download_button("⬇️ Download predictions", out.to_csv(index=False), "predictions.csv", "text/csv")

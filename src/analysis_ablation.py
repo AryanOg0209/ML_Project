@@ -38,6 +38,12 @@ def fit_eval(model, cols, X_tr, X_te, y_tr, y_te, params, pca=None):
                  ("pca", PCA(n_components=pca, random_state=RANDOM_STATE)),
                  ("model", pipe.named_steps["model"])]
         pipe = Pipeline(steps)
+    elif "pca" in pipe.named_steps:
+        # A count tuned on all features can exceed the encoded width of a subset.
+        components = pipe.named_steps["pca"].n_components
+        if isinstance(components, (int, np.integer)):
+            encoded = pipe.named_steps["prep"].fit_transform(X_tr[cols])
+            pipe.set_params(pca__n_components=min(components, *encoded.shape))
     pipe.fit(X_tr[cols], y_tr)
     return regression_report(y_te, pipe.predict(X_te[cols]))
 
@@ -100,9 +106,13 @@ def main():
     mi = mi.sort_values(ascending=False)
     mi.to_csv(REPORTS_DIR / "mutual_information.csv", header=["MI"])
     ks = [3, 5, 10, 20, 35, 50, len(allc)]
-    jobs = [(k, m, list(mi.index[:k]), None) for k in ks for m in models]
+    jobs = [(k, m, list(mi.index[:k]), None) for k in ks[:-1] for m in models]
     print(f"A4: {len(jobs)} fits ...")
     topk = run(jobs, X_tr, X_te, y_tr, y_te, params)
+    # Keep the same full-feature control for every comparison. Reordering columns
+    # by MI can change the splits chosen by a seeded tree.
+    control = grp.loc[grp.Config == "All features"].assign(Config=len(allc))
+    topk = pd.concat([topk, control], ignore_index=True)
     topk.to_csv(REPORTS_DIR / "ablation_topk.csv", index=False)
 
     fig, ax = plt.subplots(1, 2, figsize=(15, 4.8))
@@ -168,7 +178,7 @@ def main():
     for m in pca_models:
         d = pcs[pcs.Model == m].set_index("Config")["RMSE"]
         lines.append(f"- {m}: best with PCA ${d.min():,.0f} at {d.idxmin()} PCs vs ${full[m]:,.0f} on original features")
-    (REPORTS_DIR / "ablation_summary.md").write_text("\n".join(lines) + "\n")
+    (REPORTS_DIR / "ablation_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 

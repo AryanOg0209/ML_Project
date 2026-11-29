@@ -1,6 +1,6 @@
 # CasaCast — Real Estate Price Prediction (Ames Housing)
 
-CasaCast predicts residential sale prices in Ames, Iowa from 80 property attributes. We benchmark PCA, a Decision Tree, a Random Forest and five boosting algorithms. We then analyse the models through feature ablation, visualisation, efficiency and interpretability, and serve everything through **CasaCast**: a web app with a FastAPI backend and a custom HTML/JS frontend.
+CasaCast predicts residential sale prices in Ames, Iowa from 79 property attributes. We benchmark PCA, a Decision Tree, a Random Forest and five boosting algorithms. We then analyse the models through feature ablation, visualisation, efficiency and interpretability, and serve everything through **CasaCast**: a web app with a FastAPI backend and a custom HTML/JS frontend.
 
 See **[PLAN.md](PLAN.md)** for the dataset decision, the pipeline flowchart and the rubric coverage matrix.
 
@@ -12,7 +12,7 @@ See **[PLAN.md](PLAN.md)** for the dataset decision, the pipeline flowchart and 
 | Gradient Boosting | 0.115 | $18,245 | $11,664 | 7.1% | 0.948 | 1.0 s | 874 KB |
 | Ridge (baseline) | 0.116 | $18,256 | $12,543 | 7.6% | 0.947 | 0.06 s | 8 KB |
 | LightGBM | 0.115 | $18,689 | $11,897 | 7.2% | 0.945 | 0.4 s | 276 KB |
-| XGBoost | 0.114 | $18,738 | $12,044 | 7.2% | 0.945 | 1.1 s | 683 KB |
+| XGBoost | 0.114 | $18,738 | $12,044 | 7.2% | 0.945 | 1.1 s | 679 KB |
 | PCA + Ridge | 0.119 | $18,899 | $12,949 | 7.8% | 0.944 | 0.08 s | 193 KB |
 | Random Forest | 0.129 | $20,158 | $13,066 | 7.8% | 0.936 | 3.1 s | 23 MB |
 | AdaBoost | 0.133 | $21,398 | $14,920 | 8.9% | 0.928 | 6.7 s | 1.5 MB |
@@ -23,7 +23,7 @@ Full numbers are in `reports/benchmark.csv`. Re-running `src.train` regenerates 
 **Key findings**
 - Gradient-boosted trees win, but a well-regularised **Ridge on a log target with engineered features comes within 1.5%** while training 60× faster. On this data, careful feature engineering matters about as much as the choice of algorithm.
 - **Bagging vs boosting:** the Random Forest reduces variance but can't fix bias. Boosting corrects residuals step by step and beats it by about 10% RMSE, while also being smaller.
-- **Ablation (A):** removing the *Size* group raises error by about 23%, *Quality* by about 6%. Size alone gives R² 0.89. PCA keeps 95% of the variance in 61 of 224 components, but it **hurts tree models** (they lose the axis-aligned splits on meaningful features) and leaves Ridge almost unchanged.
+- **Ablation (A):** removing the *Size* group raises error by about 23%, *Quality* by about 6%. Size alone gives R² 0.89. On the training set, 61 of 224 principal components capture 95% of the variance. The PCA sweep raises RMSE for the tree ensembles and changes Ridge only slightly. The single Decision Tree improves from $29,965 to $25,906 at 30 components.
 - **Visualisation (B):** PC1 correlates r = 0.93 with log price. Errors are largest for *Budget* houses (about 13% MAPE) and in IDOTRR, Edwards and OldTown. Residuals are highly correlated across models (r ≈ 0.84), so the hard houses are hard for every model, and many are abnormal or family sales.
 - **Efficiency (C):** the Pareto-efficient models are Ridge, Gradient Boosting and CatBoost. The Random Forest is the largest model (23 MB) and is not on the front.
 - **Interpretability (F):** `QualxArea`, `TotalSF`, `OverallQual` and house age dominate in SHAP and permutation importance. Partial dependence shows that going from quality 1 to 10 more than doubles the predicted price.
@@ -64,6 +64,8 @@ python -m src.analysis_interpret           # ~3 min
 uvicorn webapp.server:app --port 8000     # CasaCast web app → http://localhost:8000
 streamlit run app/streamlit_app.py         # optional analyst dashboard → http://localhost:8501
 ```
+
+On Windows PowerShell, create the environment with `python -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1` before installing the requirements. Run `python -m unittest discover -s tests -v` to check held-out predictions and inference edge cases.
 
 The trained models are committed in `models/`, so you can skip the training steps and start the web app straight away.
 
