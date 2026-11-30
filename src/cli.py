@@ -54,6 +54,10 @@ def parse_args():
             "fit-final-development",
             "calibrate",
             "inference-smoke",
+            "serve",
+            "api-smoke",
+            "ui-smoke",
+            "batch-test",
         ],
         help="Command to execute",
     )
@@ -93,6 +97,7 @@ def parse_args():
     parser.add_argument("--reports", type=Path, default=ROOT / "reports/phase04")
     parser.add_argument("--all", action="store_true", help="Train every registered model")
     parser.add_argument("--partition", choices=["development"], default="development")
+    parser.add_argument("--port", type=int, default=8000, help="Loopback port for serve")
     return parser.parse_args()
 
 
@@ -256,6 +261,21 @@ def main():
         sys.exit(cmd_verify_phase(args))
     elif args.command == "verify-all":
         sys.exit(cmd_test(args))
+    elif args.command == "serve":
+        if not args.dry_run:
+            import uvicorn
+
+            uvicorn.run("webapp.server:app", host="127.0.0.1", port=args.port)
+    elif args.command in {"api-smoke", "ui-smoke", "batch-test"}:
+        if not args.dry_run:
+            import pytest
+
+            cases = {
+                "api-smoke": "not batch_input_errors and not streamlit_renders",
+                "ui-smoke": "real_routes or whatif or parity or streamlit_renders",
+                "batch-test": "batch_input_errors or parity",
+            }
+            sys.exit(pytest.main([str(ROOT / "tests/test_phase13_ui.py"), "-q", "-k", cases[args.command]]))
     elif args.command in {"train", "tuning-study", "pca-study", "benchmark"}:
         if args.dry_run:
             return

@@ -1,0 +1,61 @@
+{
+  "via": "HTTP loopback, single Uvicorn worker, two BLAS threads",
+  "run_id": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+  "limited": {
+    "uncached_http_ms": [
+      26.09,
+      28.04,
+      27.13,
+      25.8,
+      27.39,
+      26.18,
+      25.95,
+      28.05,
+      26.83,
+      26.78
+    ],
+    "uncached_median_ms": 26.805,
+    "cached_http_ms": [
+      1.77,
+      1.41,
+      1.43,
+      1.29,
+      1.28
+    ],
+    "cached_median_ms": 1.41
+  },
+  "full": {
+    "uncached_http_ms": [
+      65.97,
+      67.79,
+      70.78,
+      70.81,
+      74.14,
+      74.43,
+      78.92,
+      76.06,
+      71.66,
+      69.47
+    ],
+    "uncached_median_ms": 71.235,
+    "cached_http_ms": [
+      1.61,
+      1.27,
+      1.2,
+      1.16,
+      1.14
+    ],
+    "cached_median_ms": 1.2
+  },
+  "maximum_batch": {
+    "rows": 100,
+    "mode": "full",
+    "valid": 100,
+    "loopback_ms": 9734.93
+  },
+  "whatif_uncached": {
+    "points": 5,
+    "modes": 2,
+    "loopback_ms": 668.22
+  }
+}

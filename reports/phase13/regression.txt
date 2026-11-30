@@ -1,0 +1,24 @@
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+...............                                           [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\BTech\Semester_5\ML\Project\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_phase05_study.py::test_original_scale_round_trip[raw]
+  C:\BTech\Semester_5\ML\Project\src\phase05_study.py:114: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+    "dollar_abs_residual_fitted_spearman":float(stats.spearmanr(abs(e),p).statistic),
+
+tests/test_phase05_study.py::test_original_scale_round_trip[raw]
+tests/test_phase05_study.py::test_original_scale_round_trip[log1p]
+  C:\BTech\Semester_5\ML\Project\src\phase05_study.py:115: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+    "log_abs_residual_fitted_spearman":float(stats.spearmanr(abs(log_error),p).statistic)}
+
+tests/test_phase08.py::test_phase08_persisted_deliverables_hashes_and_roundtrip
+  C:\BTech\Semester_5\ML\Project\src\phase11_training.py:138: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+    ).order("transaction_id").df().set_index("transaction_id", verify_integrity=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+231 passed, 5 warnings, 15 subtests passed in 26.49s

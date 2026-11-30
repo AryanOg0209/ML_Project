@@ -1,0 +1,96 @@
+{
+  "phase": "13",
+  "T22": "PASS",
+  "phase12_checkpoint": "b79fd743357903beacd4c9d05d8fab73c9fc8b8f",
+  "phase12_aggregate_hashes_verified": 23,
+  "phase12_figure_hashes_verified": 2,
+  "phase12_prediction_rows": 10373,
+  "phase12_label_free_prediction_sha256": "939d2caff005cb3d443399cbaaa580338a858d27c7ca7c3fd85ca9797fffea5f",
+  "predictor_lock_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+  "interval_parameters_canonical_sha256": "0390b2ac27fb18acd5b67b1499ad72f6450ad512703d375f9666581c16b25beb",
+  "canonical_schema_sha256": "d84947008b3e6f285ea28486ca0583e2ab27070ad18af52697e889bb2d4ac8f7",
+  "restricted_calibration_targets_read": false,
+  "restricted_test_targets_read": false,
+  "regression": {
+    "tests_passed": 231,
+    "subtests_passed": 15,
+    "warnings": 5,
+    "seconds": 26.49
+  },
+  "cli_checks_passed": {
+    "api-smoke": 7,
+    "ui-smoke": 5,
+    "batch-test": 3,
+    "serve": true
+  },
+  "fastapi_browser_viewport_widths": [
+    1280,
+    768,
+    390
+  ],
+  "streamlit_browser_valuation": "PASS",
+  "browser_batch_upload_and_download": "PASS",
+  "local_serving_only": true,
+  "phase14_started": false,
+  "map_source": {
+    "url": "https://data.cityofnewyork.us/d/gthc-hcne",
+    "features": 5,
+    "crs": "WGS84"
+  },
+  "assets": {
+    "reports/phase13/http_examples.json": {
+      "canonical_sha256": "d066285cf6128dfb1c0e720237443157b3003662750d157bb4dfb0667a213f5b"
+    },
+    "reports/phase13/latency.json": {
+      "canonical_sha256": "ed77d73c57061e0619a9556524847d8e9fa5fe2bcbb2aadcf5ff818c227359bd"
+    },
+    "reports/phase13/regression.txt": {
+      "canonical_sha256": "97af1c441426e23f6cb602592b2b6bbe130bbbaa52c9accd7c066989a1c4c14c"
+    },
+    "reports/phase13/screenshots/market-desktop.jpg": {
+      "sha256": "d6da46d0d31a60d88aa49f4778599616ffc489d4d7505a2e972f9a6998f2abaf",
+      "dimensions": [
+        1264,
+        1481
+      ]
+    },
+    "reports/phase13/screenshots/market-mobile.jpg": {
+      "sha256": "cebe49c119f8c1a0e56bd5f69d67933bccdccb35c2742c541c2de921f5950988",
+      "dimensions": [
+        375,
+        2085
+      ]
+    },
+    "reports/phase13/screenshots/research-desktop.jpg": {
+      "sha256": "c50210e261f240fabd5a9bba6615952c003e7e31de7e71fcfc3edbaeaf56f93c",
+      "dimensions": [
+        1264,
+        3143
+      ]
+    },
+    "reports/phase13/screenshots/streamlit-analyst.jpg": {
+      "sha256": "15f2205f98f5a5f31a3dff08b8716b6ee02524e0caf0adc9d8dbc7e366d2e33d",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    "reports/phase13/screenshots/valuation-desktop.jpg": {
+      "sha256": "f3c77d695e40300311fe8b9d270ba42648d411909504bc0549f5f2c0d1f33500",
+      "dimensions": [
+        1264,
+        1223
+      ]
+    },
+    "reports/phase13/screenshots/valuation-mobile.jpg": {
+      "sha256": "e305cc94dda676663b0e7dacce3c4435f4840340799a7c07691a5b0553b0bd59",
+      "dimensions": [
+        375,
+        2261
+      ]
+    },
+    "webapp/static/boroughs.geojson": {
+      "canonical_sha256": "24d6ca2bbaa799d0f8c3fa40e28cc7ec9de811fd72dce7336be3ed3347ff396a"
+    }
+  }
+}

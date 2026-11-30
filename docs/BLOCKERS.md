@@ -81,4 +81,8 @@ The Phase 08 selected-forecast regression reconstructs its inputs and validates 
 
 ## Phase 12 limitations
 
-Phase 12 opened the final targets after committing the frozen prediction receipt. Full-mode coverage was 49.44% for 621 sales above $2 million, 56.03% for 116 Manhattan sales and 0 of 34 for amounts at or below $25,000. The fixed time warning put every final observed-price comparison into review. Retain these limitations in any future presentation of the evaluation. Phase 13 awaits explicit authorization. [Final evaluation](../reports/final_evaluation.md)
+Phase 12 opened the final targets after committing the frozen prediction receipt. Full-mode coverage was 49.44% for 621 sales above $2 million, 56.03% for 116 Manhattan sales and 0 of 34 for amounts at or below $25,000. The fixed time warning put every final observed-price comparison into review. Phase 13 exposes these limitations in the valuation and research views. [Final evaluation](../reports/final_evaluation.md)
+
+## Phase 13 operating scope
+
+Local serving requires the verified development Parquets and dated ACRIS reference, which live outside Git. Both modes use historical 2023–2024 inputs. Comparable retrieval depends on dated evidence and parcel identity, with no coverage for Staten Island in the reference. Phase 14 awaits authorization. [Web API](API_CONTRACT.md) · [UI verification](../reports/ui_test_report.md)

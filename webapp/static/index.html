@@ -3,244 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CasaCast · ML House Price Predictor</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%231e4fd8'/><path d='M5 11.5 12 6l7 5.5V18a1 1 0 0 1-1 1h-3.5v-4.5h-5V19H6a1 1 0 0 1-1-1z' fill='white'/></svg>">
+  <meta name="description" content="Historical property valuations and New York City residential market research.">
+  <title>Property Valuation · CasaCast</title>
   <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#estimate">
-      <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="#fff"/></svg></span>
-      <span>CasaCast<small>House price predictions for Ames, Iowa</small></span>
-    </a>
-    <nav class="nav" id="nav">
-      <a href="#estimate" data-page="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Estimate</a>
-      <a href="#whatif" data-page="whatif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6"/></svg>What-if</a>
-      <a href="#market" data-page="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Market</a>
-      <a href="#models" data-page="models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="16" y="3" width="4" height="17"/></svg>Models</a>
-      <a href="#insights" data-page="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>Insights</a>
-      <a href="#batch" data-page="batch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Batch</a>
-    </nav>
-    <div class="status-pill"><span class="status-dot" id="statusDot"></span><span id="statusText">Connecting…</span></div>
-  </div>
-</header>
-
-<main>
-  <!-- ============================================================ ESTIMATE -->
-  <section class="page" id="page-estimate">
-    <div class="page-head">
-      <div>
-        <h1>What's this home worth?</h1>
-        <p>Describe the house and nine trained models estimate its sale price instantly. You also see a likely price range, what's driving the estimate, and comparable homes that actually sold in Ames.</p>
-      </div>
-      <div class="presets" id="presets">
-        <button class="preset" data-preset="starter">🏠 Starter home</button>
-        <button class="preset" data-preset="family">🏡 Family home</button>
-        <button class="preset" data-preset="luxury">🏰 Luxury home</button>
-        <button class="preset" data-preset="typical">↺ Typical</button>
-      </div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="#valuation" aria-label="CasaCast property valuation">CasaCast<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#valuation" aria-current="page">Valuation</a>
+        <a href="#market">Market</a>
+        <a href="#research">Research</a>
+        <a href="#what-if">What-if</a>
+        <a href="#batch">Batch</a>
+        <a href="#methods">Methodology</a>
+      </nav>
+      <span class="masthead-note">NYC residential research</span>
     </div>
-
-    <div class="estimator">
-      <form class="card" id="houseForm" autocomplete="off" onsubmit="return false">
-        <div class="form-section">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg>Location & type</h4>
-          <div class="fields">
-            <div class="field full"><label>Neighbourhood</label><select name="Neighborhood"></select></div>
-            <div class="field"><label>Building type</label><select name="BldgType"></select></div>
-            <div class="field"><label>House style</label><select name="HouseStyle"></select></div>
-            <div class="field"><label>Zoning</label><select name="MSZoning"></select></div>
-            <div class="field"><label>Foundation</label><select name="Foundation"></select></div>
-          </div>
+  </header>
+  <main class="shell" id="main-content">
+    <div id="app-error" class="notice error" role="alert" hidden></div>
+    <section id="valuation" class="page">
+      <header class="page-head split-head">
+        <div>
+          <p class="eyebrow">Valuation desk</p>
+          <h1>Property valuation</h1>
+          <p>Estimate the sale price of a New York City home using historical property data.</p>
         </div>
-
-        <div class="form-section">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>Size</h4>
-          <div class="fields three">
-            <div class="field"><label>1st floor</label><div class="input-unit"><input type="number" name="1stFlrSF" min="300" max="5000" step="50"><span>sq ft</span></div></div>
-            <div class="field"><label>2nd floor <span class="hint">(0 if none)</span></label><div class="input-unit"><input type="number" name="2ndFlrSF" min="0" max="3000" step="50"><span>sq ft</span></div></div>
-            <div class="field"><label>Basement <span class="hint">(0 if none)</span></label><div class="input-unit"><input type="number" name="TotalBsmtSF" min="0" max="5000" step="50"><span>sq ft</span></div></div>
-            <div class="field"><label>Lot size</label><div class="input-unit"><input type="number" name="LotArea" min="1000" max="200000" step="500"><span>sq ft</span></div></div>
-            <div class="field" style="grid-column: span 2"><label>Garage capacity</label><div class="seg" data-name="GarageCars" data-type="num" data-options="0:None|1:1 car|2:2 cars|3:3 cars|4:4 cars"></div></div>
+        <div class="scope-note"><span>Supported valuation dates</span><strong>January 2023 – December 2024</strong></div>
+      </header>
+      <div class="workbench">
+        <div class="panel property-panel">
+          <div class="panel-head">
+            <div><h2>Property details</h2><p>Start with the location, property type and floor area.</p></div>
+            <button class="button outline small" type="button" id="preset" disabled>Load example</button>
           </div>
+          <form id="valuation-form" autocomplete="off">
+            <div data-property-fields><p class="muted">Loading the verified input schema…</p></div>
+            <div class="form-end"><button class="button primary" type="submit" disabled>Estimate property value</button><span class="muted small-text">USD · square feet</span></div>
+            <p class="form-message" data-message role="status" aria-live="polite"></p>
+          </form>
         </div>
-
-        <div class="form-section">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Quality & condition</h4>
-          <div class="fields">
-            <div class="field full"><label>Overall quality <span class="hint">(materials & finish)</span></label>
-              <div class="slider-row"><input type="range" name="OverallQual" min="1" max="10" step="1"><div class="slider-val" data-for="OverallQual"></div></div></div>
-            <div class="field full"><label>Overall condition</label>
-              <div class="slider-row"><input type="range" name="OverallCond" min="1" max="10" step="1"><div class="slider-val" data-for="OverallCond"></div></div></div>
-            <div class="field full"><label>Exterior quality</label><div class="seg" data-name="ExterQual" data-options="Po:Poor|Fa:Fair|TA:Typical|Gd:Good|Ex:Excellent"></div></div>
-            <div class="field full"><label>Kitchen quality</label><div class="seg" data-name="KitchenQual" data-options="Po:Poor|Fa:Fair|TA:Typical|Gd:Good|Ex:Excellent"></div></div>
-            <div class="field full"><label>Basement quality <span class="hint">(ceiling height)</span></label><div class="seg" data-name="BsmtQual" data-options="None:No bsmt|Fa:Fair|TA:Typical|Gd:Good|Ex:Excellent"></div></div>
-            <div class="field full"><label>Heating quality</label><div class="seg" data-name="HeatingQC" data-options="Po:Poor|Fa:Fair|TA:Typical|Gd:Good|Ex:Excellent"></div></div>
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Age & amenities</h4>
-          <div class="fields three">
-            <div class="field"><label>Year built</label><input type="number" name="YearBuilt" min="1872" max="2010"></div>
-            <div class="field"><label>Year remodelled</label><input type="number" name="YearRemodAdd" min="1950" max="2010"></div>
-            <div class="field"><label>Year sold</label><select name="YrSold" data-type="num"><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option></select></div>
-            <div class="field"><label>Bedrooms</label><div class="stepper" data-name="BedroomAbvGr" data-min="0" data-max="8"></div></div>
-            <div class="field"><label>Full bathrooms</label><div class="stepper" data-name="FullBath" data-min="0" data-max="4"></div></div>
-            <div class="field"><label>Half bathrooms</label><div class="stepper" data-name="HalfBath" data-min="0" data-max="2"></div></div>
-            <div class="field"><label>Fireplaces</label><div class="stepper" data-name="Fireplaces" data-min="0" data-max="3"></div></div>
-            <div class="field"><label>&nbsp;</label><label class="toggle"><input type="checkbox" name="CentralAir"><span class="track"></span><span class="lbl">Central air</span></label></div>
-            <div class="field"><label>Sale type</label><select name="SaleCondition"></select></div>
-          </div>
-        </div>
+        <aside class="result-column" aria-label="Valuation results and reliability">
+          <section class="panel result-panel" id="valuation-result" aria-live="polite"></section>
+          <section class="reliability" aria-labelledby="reliability-heading">
+            <p class="eyebrow">Independent 2024 evaluation</p>
+            <h2 id="reliability-heading">How reliable is the interval?</h2>
+            <div id="coverage-summary" class="coverage-summary"><p class="muted">Loading verified coverage…</p></div>
+            <a class="text-link" href="#methods">See methodology and limitations</a>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="market" class="page" hidden>
+      <header class="page-head"><p class="eyebrow">Market explorer</p><h1>New York City sales</h1><p>Compare recorded sale prices across boroughs and property types.</p></header>
+      <form class="filters panel" id="market-form">
+        <label>Sale year<select name="year"><option value="">All years</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option></select></label>
+        <label>Borough<select name="borough" data-boroughs><option value="">All boroughs</option></select></label>
+        <label>Property type<select name="property_type" data-types><option value="">All types</option></select></label>
+        <label>Published before <span class="optional">Optional</span><input name="published_by" type="date" min="2019-01-01" max="2024-12-31"></label>
+        <button class="button primary" type="submit">Apply filters</button>
       </form>
-
-      <div class="result">
-        <div class="card price-card">
-          <div class="price-top">
-            <span class="eyebrow">Estimated sale price</span>
-            <select class="model-select" id="modelSelect" title="Model used for the estimate"></select>
-          </div>
-          <div class="price" id="price">—</div>
-          <div class="price-range" id="priceRange">&nbsp;</div>
-          <div class="range-bar"><div class="range-fill" id="rangeFill"></div><div class="range-marker" id="rangeMarker"></div></div>
-          <div class="range-labels"><span id="rangeMin"></span><span>80% likely range, based on this model's errors on 585 unseen houses</span><span id="rangeMax"></span></div>
-          <div class="kpis">
-            <div class="kpi"><div class="k">Price per sq ft</div><div class="v" id="kPpsf">—</div><div class="s" id="kArea"></div></div>
-            <div class="kpi"><div class="k">All-model consensus</div><div class="v" id="kCons">—</div><div class="s" id="kSpread"></div></div>
-            <div class="kpi"><div class="k">vs comparable sales</div><div class="v" id="kComp">—</div><div class="s" id="kCompS"></div></div>
-          </div>
-        </div>
-
-        <div class="card card-pad">
-          <div class="card-head">
-            <div><h3>What's driving this estimate</h3><div class="card-sub" id="driverSub">How each attribute moves the price compared with an average Ames home (SHAP values)</div></div>
-          </div>
-          <div class="drivers" id="drivers"></div>
-          <div class="legend-inline" id="driverLegend"><span><i style="background:#4ade80"></i>raises the price</span><span><i style="background:#fb923c"></i>lowers the price</span></div>
-        </div>
-
-        <div class="card card-pad">
-          <div class="card-head"><div><h3>Every model's opinion</h3><div class="card-sub">Click a model to use it for the estimate</div></div></div>
-          <div class="model-list" id="modelList"></div>
-        </div>
+      <p class="form-message" id="market-status" role="status"></p>
+      <div id="market-content"></div>
+    </section>
+    <section id="research" class="page" hidden>
+      <header class="page-head"><p class="eyebrow">Model research</p><h1>Evaluation and model comparison</h1><p>Compare the locked predictor with individual models, ensembles and historical baselines.</p></header>
+      <div class="filters panel" id="research-controls">
+        <label>Evaluation period<select name="view"><option value="final">2024 final test</option><option value="development">2022 development</option></select></label>
+        <label>Subgroup<select name="segment"><option value="">All eligible transactions</option></select></label>
+        <label>Rank by<select name="metric"><option value="rmsle">RMSLE</option><option value="mae">MAE</option><option value="rmse">RMSE</option><option value="mdape_pct">MdAPE</option><option value="mape_pct">MAPE</option><option value="r2">R²</option></select></label>
       </div>
-    </div>
-
-    <div class="card" style="margin-top:22px">
-      <div class="card-pad" style="padding-bottom:6px"><h3>Comparable homes that sold</h3><div class="card-sub" id="compSub">The closest matches in the dataset: same neighbourhood, similar size, quality and age</div></div>
-      <div class="table-wrap"><table id="compTable"></table></div>
-    </div>
-  </section>
-
-  <!-- ============================================================ WHAT-IF -->
-  <section class="page" id="page-whatif">
-    <div class="page-head">
-      <div><h1>What-if analysis</h1><p>Should you renovate, add a garage, or finish the basement? Change one attribute of your house and see how each model's estimate responds. Everything else stays as you set it on the Estimate page.</p></div>
-    </div>
-    <div class="card card-pad">
-      <div class="grid" style="gap:14px">
-        <div><div class="eyebrow" style="margin-bottom:8px">Attribute to change</div><div class="chips" id="wiFeatures"></div></div>
-        <div><div class="eyebrow" style="margin-bottom:8px">Models to compare</div><div class="chips" id="wiModels"></div></div>
-      </div>
-      <div id="wiChart" class="chart" style="min-height:430px;margin-top:10px"></div>
-      <div class="whatif-summary" id="wiSummary"></div>
-      <div class="note"><b>Reading this chart:</b> tree-based models (Decision Tree, Random Forest, boosting) give step-shaped curves and flatten outside the range of houses they were trained on, because trees can't extrapolate. Ridge, a linear model on log price, gives smooth exponential curves. The dotted line marks your current house.</div>
-      <div class="house-summary" id="wiHouse"></div>
-    </div>
-  </section>
-
-  <!-- ============================================================ MARKET -->
-  <section class="page" id="page-market">
-    <div class="page-head">
-      <div><h1>Ames housing market</h1><p>The 2,925 real sales (2006–2010) the models learned from. Compare neighbourhoods and see how size and quality relate to price.</p></div>
-    </div>
-    <div class="stat-cards" id="mkStats"></div>
-    <div class="grid cols-2">
-      <div class="card card-pad"><div class="card-head"><div><h3>Median price by neighbourhood</h3><div class="card-sub">Bar colour = median price per sq ft</div></div></div><div id="mkNb" class="chart" style="min-height:640px"></div></div>
-      <div class="grid">
-        <div class="card card-pad">
-          <div class="card-head"><div><h3>Living area vs sale price</h3><div class="card-sub">Each dot is a sale, coloured by overall quality</div></div>
-            <select id="mkFilter" style="width:220px"><option value="">All neighbourhoods</option></select></div>
-          <div id="mkScatter" class="chart" style="min-height:340px"></div>
+      <p class="form-message" id="research-status" role="status"></p>
+      <div id="research-content"></div>
+      <div id="insights-content"></div>
+    </section>
+    <section id="what-if" class="page" hidden>
+      <header class="page-head"><p class="eyebrow">Scenario analysis</p><h1>What-if analysis</h1><p>Change one property characteristic and compare the resulting estimates. These are modelled associations, not causal effects.</p></header>
+      <div class="workbench">
+        <div class="panel property-panel">
+          <div class="panel-head"><div><h2>Base property</h2><p>Keep the other property facts and date fixed.</p></div><button class="button outline small" type="button" id="copy-property" disabled>Use valuation details</button></div>
+          <form id="scenario-form">
+            <div data-property-fields><p class="muted">Loading the verified input schema…</p></div>
+            <fieldset class="form-section"><legend>Scenario range</legend>
+              <div class="fields"><label class="span-2">Characteristic<select name="sweep_field" id="sweep-field"></select></label>
+                <label>Start<input name="sweep_min" type="number" step="any" required></label>
+                <label>End<input name="sweep_max" type="number" step="any" required></label>
+              </div>
+              <p class="hint" id="sweep-hint"></p>
+              <label class="check"><input type="checkbox" name="compare_modes" checked> Compare with limited inputs when using full mode</label>
+            </fieldset>
+            <div class="form-end"><button class="button primary" type="submit" disabled>Run scenarios</button></div>
+            <p class="form-message" data-message role="status"></p>
+          </form>
         </div>
-        <div class="card card-pad"><div class="card-head"><div><h3>Median price by year sold</h3><div class="card-sub">The 2008 housing crisis is visible but mild in Ames</div></div></div><div id="mkYear" class="chart" style="min-height:220px"></div></div>
+        <section class="panel result-panel" id="scenario-result" aria-live="polite"><p class="eyebrow">Scenario results</p><h2>No scenarios yet</h2><p class="muted">Enter a base property and choose the range to compare.</p></section>
       </div>
-    </div>
-  </section>
-
-  <!-- ============================================================ MODELS -->
-  <section class="page" id="page-models">
-    <div class="page-head">
-      <div><h1>Model benchmark</h1><p id="mdIntro">Nine models were tuned with 5-fold cross-validation on the training set, then scored once on houses they had never seen.</p></div>
-    </div>
-    <div class="stat-cards" id="mdStats"></div>
-    <div class="card" style="margin-bottom:18px">
-      <div class="card-pad" style="padding-bottom:6px"><h3>Full results</h3><div class="card-sub">Click a column to sort. Green marks the best value in each column.</div></div>
-      <div class="table-wrap"><table id="mdTable"></table></div>
-    </div>
-    <div class="grid cols-2">
-      <div class="card card-pad"><div class="card-head"><div><h3>Compare models by</h3></div><div class="chips" id="mdMetric"></div></div><div id="mdBar" class="chart"></div></div>
-      <div class="card card-pad"><div class="card-head"><div><h3>Accuracy vs computational cost</h3><div class="card-sub">Bubble size = model file size. Bottom-left is best.</div></div></div><div id="mdScatter" class="chart"></div></div>
-    </div>
-    <h2 style="font-size:19px;margin:30px 0 14px">How each model works</h2>
-    <div class="guide" id="mdGuide"></div>
-  </section>
-
-  <!-- ============================================================ INSIGHTS -->
-  <section class="page" id="page-insights">
-    <div class="page-head">
-      <div><h1>Analysis insights</h1><p>Exploratory analysis plus four in-depth studies run across all models: feature ablation, visualisation, efficiency and interpretability. Click any chart to enlarge it.</p></div>
-    </div>
-    <div class="chips" id="inTabs" style="margin-bottom:18px"></div>
-    <div class="insight-body">
-      <div class="card card-pad insight-text"><h3 id="inTitle" style="margin-bottom:12px"></h3><div id="inText"></div></div>
-      <div class="fig-grid" id="inFigs"></div>
-    </div>
-  </section>
-
-  <!-- ============================================================ BATCH -->
-  <section class="page" id="page-batch">
-    <div class="page-head">
-      <div><h1>Batch valuation</h1><p>Price a whole portfolio at once. Upload a CSV of houses in Ames format. Column names can be the original ones ("Gr Liv Area") or tidy ones ("GrLivArea"), and any missing columns are filled with typical values.</p></div>
-      <a class="btn" href="/api/template.csv" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Download template CSV</a>
-    </div>
-    <div class="grid cols-2" style="align-items:start">
-      <div class="card card-pad">
-        <label class="dropzone" id="dropzone">
-          <input type="file" id="fileInput" accept=".csv" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
-          <h3 id="dzTitle">Drop a CSV here or click to browse</h3>
-          <p id="dzSub">Up to 5,000 rows</p>
-        </label>
-        <div style="margin-top:16px"><div class="eyebrow" style="margin-bottom:8px">Models to run</div><div class="chips" id="btModels"></div></div>
-        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
-          <button class="btn primary" id="btRun" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 4 14 8-14 8z"/></svg>Run valuation</button>
-          <span id="btStatus" class="muted small"></span>
-        </div>
+    </section>
+    <section id="batch" class="page" hidden>
+      <header class="page-head"><p class="eyebrow">Batch valuation</p><h1>Value a list of properties</h1><p>Upload property details and download estimates with intervals, warnings and row-level validation.</p></header>
+      <div class="workbench batch-grid">
+        <form id="batch-form" class="panel property-panel">
+          <div class="panel-head"><div><h2>Import a CSV file</h2><p id="batch-limit">Use the CasaCast template for the supported fields.</p></div></div>
+          <div class="form-section"><label>Property CSV<input name="file" type="file" accept=".csv,text/csv" required></label><a class="text-link" href="/api/template.csv">Download CSV template</a></div>
+          <div class="form-end"><button type="submit" class="button primary">Process CSV</button></div>
+          <p class="form-message" id="batch-status" role="status"></p>
+        </form>
+        <section class="panel result-panel" id="batch-result" aria-live="polite"><p class="eyebrow">Results preview</p><h2>No file processed</h2><p class="muted">Successful valuations and rows that need attention will appear here.</p></section>
       </div>
-      <div class="card card-pad" id="btSummaryCard">
-        <h3>How it works</h3>
-        <ol class="muted" style="padding-left:18px;margin:10px 0 0;font-size:13.5px">
-          <li>Download the template to see the format (5 real Ames houses).</li>
-          <li>Upload your file and pick one or more models.</li>
-          <li>Each row goes through the same pipeline as the Estimate page: feature engineering, preprocessing, then the model.</li>
-          <li>If your file includes <code>SalePrice</code>, we also report each model's accuracy on it.</li>
-        </ol>
+    </section>
+    <section id="methods" class="page" hidden>
+      <header class="page-head"><p class="eyebrow">Methodology</p><h1>Data, validation and limitations</h1><p>How the historical estimates were built, tested and calibrated.</p></header>
+      <div class="method-grid">
+        <section class="panel result-panel"><h2>Research scope</h2><p>CasaCast estimates nominal USD sale prices for one- to three-family NYC properties on historical dates in 2023 and 2024. The study uses city sales, dated PLUTO data and ACRIS publication evidence.</p><p>Inference uses the frozen Phase 11 predictor. The data study covers sales from 2019 to 2024. The Market Explorer exposes development-era aggregates and a separate dated deed reference.</p>
+          <ul class="source-links"><li><a href="https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page">NYC Department of Finance sales</a></li><li><a href="https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change">NYC Planning PLUTO</a></li><li><a href="https://www.nyc.gov/site/finance/property/acris.page">NYC ACRIS records</a></li></ul>
+        </section>
+        <section class="panel result-panel"><h2>Uncertainty and use</h2><div id="methods-coverage"></div><p>Intervals describe nominal marginal coverage under calibration assumptions. They are not probabilities for individual homes. Historical price discrepancies warrant review and may reflect transaction circumstances.</p><p>For academic research. These estimates do not replace a professional appraisal or establish a current market value.</p></section>
       </div>
-    </div>
-    <div id="btResult" style="margin-top:18px"></div>
-  </section>
-</main>
-
-<footer>
-  Built on the Ames Housing dataset (De Cock, 2011, <i>Journal of Statistics Education</i>): 2,925 residential sales in Ames, Iowa, 2006–2010. Prices are in nominal USD of that period.
-</footer>
-
-<div class="lightbox" id="lightbox"><img alt=""></div>
-
-<script src="/vendor/plotly.min.js"></script>
-<script src="/app.js"></script>
+      <section class="panel result-panel definitions-panel"><h2>Property field definitions</h2><div id="field-definitions"></div></section>
+    </section>
+  </main>
+  <footer class="shell footer"><strong>CasaCast</strong><span>Historical NYC property research</span><a href="#methods">Data and limitations</a></footer>
 </body>
 </html>

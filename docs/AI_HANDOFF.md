@@ -4,7 +4,9 @@
 
 Use the phase ledger for the current checkpoint and authorization boundary. [Phase ledger](PROJECT_STATE.json) · [Implementation masterplan](IMPLEMENTATION_MASTERPLAN.md) · [Prediction contract](PREDICTION_CONTRACT.md) · [Decisions](DECISIONS.md) · [Blockers](BLOCKERS.md)
 
-Phase 12 evaluated the locked predictor and 18 comparators on 10,373 frozen 2024 transactions. The full predictor measured 0.46605 RMSLE and $263,626 MAE. At an 80% nominal level, coverage was 77.72% for full inputs and 76.63% for limited inputs. The original predictor and interval parameters remain locked. The 2024 target set has been evaluated and is unavailable for further tuning. Phase 13 requires explicit authorization. [Final evaluation](../reports/final_evaluation.md) · [Predictor lock](../reports/selection_lock.json) · [Inference contract](INFERENCE_CONTRACT.md)
+Phase 13 completed the NYC application and verified Python, REST, Streamlit and CSV parity. Start at the API setup instructions and browser evidence. Both surfaces use the frozen Phase 11 predictor and interval parameters, and the research interface reads published Phase 12 aggregates. Phase 14 awaits authorization. [Web API](API_CONTRACT.md) · [UI verification](../reports/ui_test_report.md)
+
+Phase 12 evaluated the locked predictor and 18 comparators on 10,373 frozen 2024 transactions. The full predictor measured 0.46605 RMSLE and $263,626 MAE. At an 80% nominal level, coverage was 77.72% for full inputs and 76.63% for limited inputs. The 2024 targets were evaluated once under the frozen protocol. [Final evaluation](../reports/final_evaluation.md) · [Predictor lock](../reports/selection_lock.json) · [Inference contract](INFERENCE_CONTRACT.md)
 
 ## Historical Phase 02B handoff
 

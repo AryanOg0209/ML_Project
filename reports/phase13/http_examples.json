@@ -1,0 +1,130 @@
+{
+  "health": {
+    "status": "ready",
+    "run_id": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+    "verified_schema": true
+  },
+  "examples": [
+    {
+      "scenario": "illustrative limited",
+      "request": {
+        "valuation_date": "2023-10-01",
+        "borough": "queens",
+        "property_type": "single_family",
+        "mode": "limited",
+        "fields": {
+          "lotarea": 3000.0,
+          "bldgarea": 1356.0,
+          "unitsres": 1,
+          "yearbuilt": 1935,
+          "numfloors": 2.0
+        }
+      },
+      "response": {
+        "version": "nyc-phase11-v1",
+        "run_id": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+        "data_id": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+        "predictor": "limited_gbm",
+        "valuation_date": "2023-10-01",
+        "currency": "USD",
+        "area_unit": "ft\u00b2",
+        "input_mode": "limited",
+        "estimate_usd": 687066.4727128823,
+        "interval_usd": [
+          502849.9704391419,
+          938769.60960589
+        ],
+        "nominal_level": 0.8,
+        "interval_method": "global",
+        "missing_features": [
+          "latitude",
+          "longitude"
+        ],
+        "ood_status": "review",
+        "warnings": [
+          "missing_location",
+          "thin_spatial_support"
+        ],
+        "model_disagreement_log1p": null,
+        "discrepancy": null,
+        "comparable_sales": [],
+        "comparable_status": "no_comparable_sales_found",
+        "explanation": "Historical model association. No independent market appraisal. The nominal level describes marginal calibration. Conditional or future coverage can differ.",
+        "explanation_scale": "log1p(USD) disagreement",
+        "explanation_quality": "Scope and support diagnostics",
+        "date_context": "calibration_year"
+      }
+    },
+    {
+      "scenario": "illustrative full",
+      "request": {
+        "valuation_date": "2023-10-01",
+        "borough": "queens",
+        "property_type": "single_family",
+        "mode": "full",
+        "fields": {
+          "lotarea": 3000.0,
+          "bldgarea": 1356.0,
+          "unitsres": 1,
+          "yearbuilt": 1935,
+          "numfloors": 2.0
+        },
+        "source_available_on": "2022-12-31"
+      },
+      "response": {
+        "version": "nyc-phase11-v1",
+        "run_id": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+        "data_id": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+        "predictor": "geometry_acs_reduced_no_lightgbm",
+        "valuation_date": "2023-10-01",
+        "currency": "USD",
+        "area_unit": "ft\u00b2",
+        "input_mode": "full",
+        "estimate_usd": 692367.6892736403,
+        "interval_usd": [
+          513515.7390749499,
+          933511.7083686595
+        ],
+        "nominal_level": 0.8,
+        "interval_method": "global",
+        "missing_features": [
+          "bldgclass",
+          "bldgdepth",
+          "bldgfront",
+          "bsmtcode",
+          "comarea",
+          "commfar",
+          "facilfar",
+          "irrlotcode",
+          "landuse",
+          "latitude",
+          "longitude",
+          "lotdepth",
+          "lotfront",
+          "lottype",
+          "numbldgs",
+          "proxcode",
+          "residential_floor_share",
+          "residfar",
+          "special_zoning_district",
+          "splitzone",
+          "zonedist1"
+        ],
+        "ood_status": "review",
+        "warnings": [
+          "high_missingness",
+          "missing_location",
+          "thin_spatial_support"
+        ],
+        "model_disagreement_log1p": 0.05813979285347638,
+        "discrepancy": null,
+        "comparable_sales": [],
+        "comparable_status": "no_comparable_sales_found",
+        "explanation": "Historical model association. No independent market appraisal. The nominal level describes marginal calibration. Conditional or future coverage can differ.",
+        "explanation_scale": "log1p(USD) disagreement",
+        "explanation_quality": "Scope and support diagnostics",
+        "date_context": "calibration_year"
+      }
+    }
+  ]
+}

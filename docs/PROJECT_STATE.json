@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "12",
+  "active_phase": "13",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -674,10 +674,26 @@
     },
     "13": {
       "name": "UI migration, functional tests and deployment",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Verified the Phase 12 checkpoint and aggregate receipts, Phase 11 serving bundle and local label-free forecasts",
+        "Integrated the locked NYC predictor into the responsive FastAPI interface and the Streamlit analyst dashboard",
+        "Added historical market aggregates, research comparisons, bounded what-if scenarios and validated CSV import and export",
+        "Measured local latency and verified browser workflows at desktop, tablet and mobile widths"
+      ],
+      "tests": [
+        {"id": "T22", "status": "PASS", "evidence": "reports/ui_test_report.md"},
+        {"id": "REGRESSION", "status": "PASS", "evidence": "reports/phase13/regression.txt"}
+      ],
+      "artifacts": [
+        "docs/API_CONTRACT.md",
+        "reports/ui_test_report.md",
+        "reports/phase13/http_examples.json",
+        "reports/phase13/latency.json",
+        "reports/phase13/verification.json",
+        "reports/phase13/screenshots/valuation-desktop.jpg",
+        "reports/phase13/screenshots/valuation-mobile.jpg"
+      ],
       "blockers": []
     },
     "14": {
@@ -863,8 +879,8 @@
   "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
   "final_test_status": "EVALUATED",
-  "last_verified_commit": "29145ac",
-  "next_action": "Await explicit Phase 13 authorization. Preserve Phase 12 without further final-target access.",
+  "last_verified_commit": "b79fd74",
+  "next_action": "Await authorization for Phase 14. Preserve the locked predictor and the one-time final evaluation.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts. Phase 11 opened only authorized 2023 targets after freezing the predictor. Phase 12 opened 2024 targets once after hashing forecasts and completed frozen evaluation.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

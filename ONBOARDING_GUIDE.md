@@ -1,5 +1,9 @@
 # CasaCast: Comprehensive Project Onboarding & Technical Reference Guide
 
+## Current NYC application
+
+Phase 13 is the current application checkpoint. From the repository root with verified serving artifacts available, run `python -m src.cli serve` for FastAPI or `python -m streamlit run app/streamlit_app.py` for the secondary analyst interface. Both serve historical 2023–2024 NYC valuations. Follow the current API contract for setup, valid fields, CSV import, safeguards and verification. The original Ames technical guide below is retained as project history. [Web API](docs/API_CONTRACT.md) · [Project handoff](docs/AI_HANDOFF.md) · [UI verification](reports/ui_test_report.md)
+
 Welcome to **CasaCast**! This document is designed as an all-in-one onboarding masterclass for anyone joining this project. Whether you are reviewing the machine learning engineering, understanding the statistical choices, or preparing to present and defend the project in a viva/technical interview, this document covers **every file, mathematical equation, design decision, and empirical result** without unnecessary fluff.
 
 ---
