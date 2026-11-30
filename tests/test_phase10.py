@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from src.portability import artifact_path, matches_digest
 import pandas as pd
 import pytest
 
@@ -135,6 +136,6 @@ def test_phase10_persisted_deliverables_and_verification():
     ver = json.loads((ROOT / "reports" / "phase10" / "verification.json").read_text(encoding="utf-8"))
     assert ver["protected_targets_opened"] is False
     for rel_path, expected_sha in ver["artifact_hashes"].items():
-        p = ROOT / rel_path
+        p = ROOT / artifact_path(rel_path)
         assert p.exists(), f"Missing verified Phase 10 artifact: {rel_path}"
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == expected_sha
+        assert matches_digest(p, expected_sha)

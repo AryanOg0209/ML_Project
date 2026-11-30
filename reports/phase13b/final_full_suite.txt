@@ -1,0 +1,35 @@
+E   AssertionError: Source file does not exist on disk: <repo>/data/raw/nyc/macro/MORTGAGE30US.csv
+E   AssertionError: Missing integrated dataset: <repo>/data/processed/nyc/integrated_sales.parquet
+E   _duckdb.IOException: IO Error: No files found that match the pattern "<repo>/data/processed/nyc/integrated_sales.parquet"
+E   _duckdb.IOException: IO Error: No files found that match the pattern "<repo>/data/processed/nyc/integrated_sales.parquet"
+E   _duckdb.IOException: IO Error: No files found that match the pattern "<repo>/data/processed/nyc/integrated_sales.parquet"
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/splits/phase04/verified/summary.json'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/processed/nyc/phase11/comparable_reference.parquet'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/processed/nyc/phase11/comparable_reference.parquet'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/processed/nyc/phase11/comparable_reference.parquet'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/processed/nyc/phase11/comparable_reference.parquet'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/processed/nyc/phase11/comparable_reference.parquet'
+E   AssertionError: assert [] == ['Valuation',...-if', 'Batch']
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/processed/nyc/phase11/comparable_reference.parquet'
+E   AssertionError: {'valuation_date': '2026-01-01'}
+E   KeyError: 'comparable_status'
+E   AssertionError: {'detail': 'Verified valuation artifacts are unavailable in this checkout.'}
+E   assert 503 == 200
+FAILED tests/test_phase02_integration.py::test_source_manifest_integrity - As...
+FAILED tests/test_phase02_integration.py::test_point_in_time_join_cardinality
+FAILED tests/test_phase02_integration.py::test_provisional_macro_observation_precedence
+FAILED tests/test_phase02_integration.py::test_condo_vs_residential_living_area_isolation
+FAILED tests/test_phase02_integration.py::test_duckdb_memory_bounds - _duckdb...
+FAILED tests/test_phase08.py::test_phase08_persisted_deliverables_hashes_and_roundtrip
+FAILED tests/test_phase11.py::test_t19_t20_verified_serialization_modes_and_post_prediction_price
+FAILED tests/test_phase11_review.py::test_production_warnings_preserve_locked_estimate_and_interval[full]
+FAILED tests/test_phase11_review.py::test_production_warnings_preserve_locked_estimate_and_interval[limited]
+FAILED tests/test_phase13_ui.py::test_t22_python_api_streamlit_batch_parity[limited]
+FAILED tests/test_phase13_ui.py::test_t22_python_api_streamlit_batch_parity[full]
+FAILED tests/test_phase13_ui.py::test_t22_streamlit_renders_and_submits - Ass...
+FAILED tests/test_phase13_ui.py::test_t22_real_routes_artifacts_and_geographical_filters
+FAILED tests/test_phase13_ui.py::test_t22_invalid_units_scope_versions_and_unknown_fields
+FAILED tests/test_phase13_ui.py::test_t22_date_context_observed_flags_and_comparables
+FAILED tests/test_phase13_ui.py::test_t22_whatif_recomputes_and_concurrent_results_match
+FAILED tests/test_phase13_ui.py::test_t22_batch_input_errors_and_export_sanitization
+17 failed, 238 passed, 4 warnings, 15 subtests passed in 5.81s

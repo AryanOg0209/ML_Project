@@ -1,0 +1,30 @@
+FFFFFFFFFFFF.F.FFFFFFFF.                                                 [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  <path> 2/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_phase13b_reliability.py::test_non_finite_or_overflowing_json_is_rejected[NaN]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_or_overflowing_json_is_rejected[Infinity]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_or_overflowing_json_is_rejected[-Infinity]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_or_overflowing_json_is_rejected[1e999]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_or_overflowing_json_is_rejected[literal4]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_batch_value_is_invalid_not_missing[nan]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_batch_value_is_invalid_not_missing[inf]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_batch_value_is_invalid_not_missing[-inf]
+FAILED tests/test_phase13b_reliability.py::test_non_finite_batch_value_is_invalid_not_missing[1e999]
+FAILED tests/test_phase13b_reliability.py::test_cached_result_cannot_be_changed_by_a_caller
+FAILED tests/test_phase13b_reliability.py::test_implausible_floor_count_gets_a_warning_without_changing_the_estimate[limited]
+FAILED tests/test_phase13b_reliability.py::test_implausible_floor_count_gets_a_warning_without_changing_the_estimate[full]
+FAILED tests/test_phase13b_reliability.py::test_observed_price_never_changes_estimate_or_interval
+FAILED tests/test_phase13b_reliability.py::test_api_batch_and_direct_predictions_match
+FAILED tests/test_phase13b_reliability.py::test_research_evidence_verifies_after_git_line_ending_conversion
+FAILED tests/test_phase13b_reliability.py::test_text_receipt_accepts_only_line_ending_changes
+FAILED tests/test_phase13b_reliability.py::test_failed_evidence_check_returns_503_without_details[/api/benchmark]
+FAILED tests/test_phase13b_reliability.py::test_failed_evidence_check_returns_503_without_details[/api/insights]
+FAILED tests/test_phase13b_reliability.py::test_failed_evidence_check_returns_503_without_details[/api/review.csv]
+FAILED tests/test_phase13b_reliability.py::test_missing_market_data_returns_503[/api/market]
+FAILED tests/test_phase13b_reliability.py::test_missing_market_data_returns_503[/api/meta]
+21 failed, 3 passed, 1 warning in 2.52s

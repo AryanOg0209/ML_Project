@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from webapp.nyc_service import (
-    BATCH_MAX_BYTES, BOROUGHS, FIGURES, REPORTS, ROOT, TYPES, SweepInput, ValuationInput, WebValuation,
+    ArtifactUnavailable, BATCH_MAX_BYTES, BOROUGHS, FIGURES, REPORTS, ROOT, TYPES, SweepInput, ValuationInput, WebValuation,
     csv_results, evidence, format_error, get_product, records, report_table, template,
 )
 
@@ -45,6 +45,13 @@ def product():
 async def request_error(_: Request, exc: RequestValidationError):
     errors = [{"field": ".".join(map(str, err["loc"])), "message": err["msg"]} for err in exc.errors()]
     return JSONResponse({"detail": "Check the submitted fields.", "errors": errors}, status_code=422)
+
+
+@app.exception_handler(ArtifactUnavailable)
+@app.exception_handler(FileNotFoundError)
+async def artifact_error(_: Request, exc: Exception):
+    log.error("A required local artifact is unavailable", exc_info=exc)
+    return JSONResponse({"detail": "Verified research artifacts are unavailable in this checkout."}, status_code=503)
 
 
 @app.middleware("http")

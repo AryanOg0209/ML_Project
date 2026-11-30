@@ -7,6 +7,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+from src.portability import artifact_path, matches_digest
 import pandas as pd
 import pytest
 
@@ -179,12 +180,12 @@ def test_phase08_persisted_deliverables_hashes_and_roundtrip(tmp_path):
     assert reg["protected_targets_opened"] is False
 
     for rel_path, expected_sha in ver["report_hashes"].items():
-        p = ROOT / rel_path
+        p = ROOT / artifact_path(rel_path)
         assert p.exists(), f"Missing verified report artifact: {rel_path}"
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == expected_sha, f"Hash mismatch: {rel_path}"
+        assert matches_digest(p, expected_sha), f"Hash mismatch: {rel_path}"
 
     for rel_path, expected_sha in ver["cache_hashes"].items():
-        p = ROOT / rel_path
+        p = ROOT / artifact_path(rel_path)
         if p.exists():
             assert digest(p) == expected_sha, f"Cache hash mismatch: {rel_path}"
 
@@ -197,14 +198,14 @@ def test_phase08_persisted_deliverables_hashes_and_roundtrip(tmp_path):
     if not nested.is_file():
         receipt = json.loads((ROOT / "reports/phase11/phase08_nested_receipt.json").read_text())
         published = cands.set_index("candidate").loc[reg["selected_candidate"]]
-        assert receipt["published_summary_sha256"] == digest(cand_path)
+        assert matches_digest(cand_path, receipt["published_summary_sha256"])
         assert receipt["candidate"] == reg["selected_candidate"]
         assert receipt["rows"] == published.nested_oof_rows
         assert len(receipt["fold_prediction_sha256"]) == 5
         assert receipt["rmsle"] == pytest.approx(published.nested_oof_rmsle, abs=1e-7, rel=0)
         assert receipt["mae"] == pytest.approx(published.nested_oof_mae, abs=.1, rel=0)
 
-    sel_spec: EnsembleSpec = joblib.load(ROOT / reg["artifacts"]["selected_ensemble"]["path"])
+    sel_spec: EnsembleSpec = joblib.load(ROOT / artifact_path(reg["artifacts"]["selected_ensemble"]["path"]))
     original = ROOT / "data/processed/nyc/phase08/predictions_2022.parquet"
     base = ROOT / "data/processed/nyc/phase07/0287fb804d7ca304/benchmark/independent_2022.parquet"
     if not (original.is_file() and base.is_file()):

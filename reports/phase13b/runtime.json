@@ -1,0 +1,22 @@
+{
+  "scope": "macOS, Python 3.14; offline test adapter, comparable lookup NOT included; lock hashing of models included in load",
+  "cold_load_s": 0.105,
+  "limited": {
+    "warm_p50_ms": 14.0,
+    "warm_p95_ms": 14.7,
+    "batch_100_s": 1.46,
+    "batch_ok": 100,
+    "repeat_spread_usd": 0.0,
+    "concurrent_max_diff_usd": 0.0
+  },
+  "full": {
+    "warm_p50_ms": 44.8,
+    "warm_p95_ms": 47.9,
+    "batch_100_s": 4.57,
+    "batch_ok": 100,
+    "repeat_spread_usd": 0.0,
+    "concurrent_max_diff_usd": 0.0
+  },
+  "peak_rss_mb": 359,
+  "phase11_model_mb": 22.5
+}

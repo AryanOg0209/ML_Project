@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import numpy as np
+from src.portability import artifact_path, matches_digest
 import pandas as pd
 import pytest
 
@@ -20,7 +21,11 @@ from src.phase09_ablation import (
 
 
 def _canonical_59_columns() -> list[str]:
-    schema = pd.read_csv(ROOT / "data" / "processed" / "nyc" / "phase03" / "verified_v1" / "canonical_schema.csv")
+    # Tracked copy, pinned by the predictor lock, so this check needs no external data.
+    path = ROOT / "reports/phase03/canonical_schema.csv"
+    lock = json.loads((ROOT / "reports/selection_lock.json").read_text(encoding="utf-8-sig"))
+    assert matches_digest(path, lock["canonical_schema_sha256"])
+    schema = pd.read_csv(path)
     return schema.loc[schema["role"] == "model_feature", "feature"].tolist()
 
 
@@ -139,10 +144,10 @@ def test_phase09_persisted_outputs_parity_and_privacy():
     vm = pd.read_csv(ROOT / "reports" / "phase09" / "viz_manifest.csv")
     assert len(vm) >= 6
     for _, row in vm.iterrows():
-        fig_p = ROOT / str(row["figure"])
+        fig_p = ROOT / artifact_path(row["figure"])
         assert fig_p.exists() and fig_p.stat().st_size > 10_000, f"Missing/tiny plot {fig_p}"
         for bpath in str(row["backing_csv"]).split(";"):
-            assert (ROOT / bpath).exists(), f"Missing backing CSV {bpath}"
+            assert (ROOT / artifact_path(bpath)).exists(), f"Missing backing CSV {bpath}"
 
     # Privacy checks on hardest_houses.csv
     hh = pd.read_csv(ROOT / "reports" / "hardest_houses.csv")
@@ -169,6 +174,6 @@ def test_phase09_persisted_outputs_parity_and_privacy():
     ver = json.loads((ROOT / "reports" / "phase09" / "verification.json").read_text(encoding="utf-8"))
     assert ver["protected_targets_opened"] is False
     for rel_path, expected_sha in ver["artifact_hashes"].items():
-        p = ROOT / rel_path
+        p = ROOT / artifact_path(rel_path)
         assert p.exists(), f"Missing verified Phase 09 artifact: {rel_path}"
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == expected_sha, f"SHA mismatch: {rel_path}"
+        assert matches_digest(p, expected_sha), f"SHA mismatch: {rel_path}"

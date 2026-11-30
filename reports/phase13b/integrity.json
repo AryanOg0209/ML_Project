@@ -1,0 +1,48 @@
+{
+  "lock_self_hash_valid": true,
+  "locked_source_mismatches": [],
+  "locked_sources": 10,
+  "locked_artifacts": {
+    "models/nyc/phase11/full_ridge.joblib": "VERIFIED",
+    "models/nyc/phase11/full_pca_ridge.joblib": "VERIFIED",
+    "models/nyc/phase11/full_tree.joblib": "VERIFIED",
+    "models/nyc/phase11/full_forest.joblib": "VERIFIED",
+    "models/nyc/phase11/full_adaboost.joblib": "VERIFIED",
+    "models/nyc/phase11/full_gbm.joblib": "VERIFIED",
+    "models/nyc/phase11/full_xgboost.joblib": "VERIFIED",
+    "models/nyc/phase11/full_lightgbm.joblib": "VERIFIED",
+    "models/nyc/phase11/full_catboost.joblib": "VERIFIED",
+    "models/nyc/phase11/geometry_gbm.joblib": "VERIFIED",
+    "models/nyc/phase11/geometry_xgboost.joblib": "VERIFIED",
+    "models/nyc/phase11/geometry_forest.joblib": "VERIFIED",
+    "models/nyc/phase11/geometry_catboost.joblib": "VERIFIED",
+    "models/nyc/phase11/limited_gbm.joblib": "VERIFIED",
+    "models/nyc/phase11/fitted_policy.json": "VERIFIED",
+    "data/processed/nyc/phase11/comparable_reference.parquet": "MISSING"
+  },
+  "phase12_aggregates": 23,
+  "phase12_aggregate_mismatches": [],
+  "phase12_figures": 2,
+  "phase12_figure_mismatches": [],
+  "phase10_artifacts": 35,
+  "phase10_line_ending_only_differences": 24,
+  "phase10_content_mismatches": [],
+  "retained_rows_by_year": {
+    "2019": 9515,
+    "2020": 18492,
+    "2021": 26260,
+    "2022": 23668,
+    "2023": 17962,
+    "2024": 10373
+  },
+  "retained_rows": 106270,
+  "retention_after_eligibility": {
+    "2019": 0.4047,
+    "2020": 0.9878,
+    "2021": 0.9918,
+    "2022": 0.9867,
+    "2023": 0.9849,
+    "2024": 0.5509
+  },
+  "model_features": 59
+}

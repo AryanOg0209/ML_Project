@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd
 import streamlit as st
 
-from webapp.nyc_service import SweepInput, ValuationInput, csv_results, get_product, report_table, template
+from webapp.nyc_service import ArtifactUnavailable, SweepInput, ValuationInput, csv_results, get_product, report_table, template
 
 
 def evaluate(payload, product=None):
@@ -102,7 +102,7 @@ def main():
     try:
         product = get_product()
         metadata = product.metadata()
-    except (OSError, ValueError):
+    except (OSError, ValueError, ArtifactUnavailable):
         st.error("Verified valuation artifacts are unavailable in this checkout.")
         return
     valuation, market, research, scenarios, batch = st.tabs(

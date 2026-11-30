@@ -8,6 +8,7 @@ and verified 100,000+ clean residential sample size.
 from pathlib import Path
 import hashlib
 import duckdb
+from src.portability import artifact_path
 import pandas as pd
 import pytest
 
@@ -34,7 +35,7 @@ def test_source_manifest_integrity():
     
     # Check that each file exists on disk and has matching SHA-256
     for _, row in df.iterrows():
-        p = ROOT / row["file_path"]
+        p = ROOT / artifact_path(row["file_path"])
         assert p.exists(), f"Source file does not exist on disk: {p}"
         assert p.stat().st_size == row["file_size_bytes"], f"File size mismatch for {p}"
         assert compute_sha256(p) == row["sha256_checksum"], f"SHA-256 mismatch for {p}"

@@ -3,6 +3,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+from src.portability import artifact_path, matches_digest
 import pandas as pd
 import pytest
 
@@ -85,9 +86,9 @@ def test_phase07_benchmark_and_verification_integrity():
     assert proof["seed_fits"] == 70
     assert proof["protected_targets_opened"] is False
     for file_str, expected_hash in proof["report_hashes"].items():
-        path = Path(file_str)
+        path = artifact_path(file_str)
         assert path.exists(), f"Missing hashed report: {file_str}"
-        assert digest(path) == expected_hash, f"Checksum mismatch: {file_str}"
+        assert matches_digest(path, expected_hash), f"Checksum mismatch: {file_str}"
 
     cv = pd.read_csv("reports/cv_benchmark.csv")
     for part, expected_rows in (("oof", 34201), ("independent_2022", 22393)):
@@ -122,7 +123,7 @@ def test_phase07_registered_candidates_hash_and_load():
     assert set(registry["candidate_models"]) == set(NAMES)
     assert registry["protected_targets_opened"] is False
     for name, item in registry["candidate_models"].items():
-        path = Path(item["path"])
+        path = artifact_path(item["path"])
         assert path.exists(), f"Missing candidate model artifact for {name}"
         assert digest(path) == item["sha256"]
         assert item["roundtrip_verified"] is True

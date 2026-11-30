@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import math
+from copy import deepcopy
 from dataclasses import asdict, dataclass
 from datetime import date
 from functools import lru_cache
@@ -12,12 +13,13 @@ from typing import Literal
 
 import numpy as np
 import pandas as pd
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, ValidationError, field_validator
 
 from src.phase03_clean import digest
 from src.phase11_inference import Valuation
 from src.phase11_serving import Request, ServingBundle, predict_price, what_if
 from src.phase11_training import canonical_digest, read
+from src.portability import matches_digest
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
@@ -54,6 +56,10 @@ CSV_RESULT = ("input_id", "row", "status", "error", "estimate_usd", "lower_usd",
               "missing_features", "discrepancy_status", "observed_price_kind", "gap_usd", "gap_percent")
 
 
+class ArtifactUnavailable(RuntimeError):
+    """A required local artifact failed verification. This is never a caller error."""
+
+
 class ValuationInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     valuation_date: date
@@ -68,6 +74,20 @@ class ValuationInput(BaseModel):
     currency: Literal["USD"] = "USD"
     area_unit: Literal["ft2"] = "ft2"
     run_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+    @field_validator("fields")
+    @classmethod
+    def finite_fields(cls, fields):
+        # JSON serialization turns NaN and infinity into null, so reject them before caching.
+        for key, value in fields.items():
+            if isinstance(value, (int, float)):
+                try:
+                    finite = math.isfinite(value)
+                except OverflowError:
+                    finite = False
+                if not finite:
+                    raise ValueError(f"{FIELDS.get(key, key)} must be a finite number")
+        return fields
 
 
 class SweepInput(BaseModel):
@@ -95,17 +115,17 @@ def evidence():
     access = read(REPORTS / "phase12/target_access.json")
     if (final["T21"] != "PASS" or access["status"] != "EVALUATED"
             or len({final["predictions_sha256"], receipt["sha256"], access["prediction_sha256"]}) != 1):
-        raise ValueError("Final evaluation receipts disagree")
+        raise ArtifactUnavailable("Final evaluation receipts disagree")
     for path, expected in final["aggregate_artifact_canonical_hashes"].items():
         if canonical_digest(ROOT / path) != expected:
-            raise ValueError(f"Research artifact changed: {path}")
+            raise ArtifactUnavailable(f"Research artifact changed: {path}")
     for figure in read(REPORTS / "phase12/figure_manifest.json"):
         if digest(ROOT / figure["path"]) != figure["sha256"]:
-            raise ValueError("Research figure changed")
+            raise ArtifactUnavailable("Research figure changed")
     phase10 = read(REPORTS / "phase10/verification.json")["artifact_hashes"]
     for path in ("reports/efficiency.csv", "reports/phase10/importance.csv"):
-        if digest(ROOT / path) != phase10[path]:
-            raise ValueError("Earlier research artifact changed")
+        if not matches_digest(ROOT / path, phase10[path]):
+            raise ArtifactUnavailable("Earlier research artifact changed")
     return final
 
 
@@ -113,6 +133,13 @@ def evidence():
 def report_table(key):
     evidence()
     return pd.read_csv(REPORTS / REPORT_FILES[key])
+
+
+@lru_cache(maxsize=1)
+def floor_bounds():
+    """Development-era floor range. The locked range screen omits this field."""
+    summary = pd.read_csv(REPORTS / "phase03/numeric_summary.csv", index_col=0)
+    return tuple(float(value) for value in summary.loc["numfloors", ["min", "max"]])
 
 
 @lru_cache(maxsize=1)
@@ -125,23 +152,23 @@ def development_market():
         relative = [f"{role}/{year}_{kind}.parquet" for kind in ("features", "targets")]
         paths = [CLEANED / name for name in relative]
         if any(digest(path) != sealed[name] for name, path in zip(relative, paths, strict=True)):
-            raise ValueError("Historical development data changed")
+            raise ArtifactUnavailable("Historical development data changed")
         facts = pd.read_parquet(paths[0], columns=["transaction_id", "bldgarea", "lotarea", "yearbuilt",
                                                    "unitsres", "numfloors", "latitude", "longitude"])
         target = pd.read_parquet(paths[1], columns=["transaction_id", "sale_price"])
         if not facts.transaction_id.equals(target.transaction_id):
-            raise ValueError("Historical market IDs are misaligned")
+            raise ArtifactUnavailable("Historical market IDs are misaligned")
         result.append(facts.assign(price=target.sale_price))
     membership = ROOT / "data/splits/phase04/verified/manifest.parquet"
     expected = read(REPORTS / "phase04/verification.json")["sha256"]["manifest.parquet"]
     if digest(membership) != expected:
-        raise ValueError("Market membership changed")
+        raise ArtifactUnavailable("Market membership changed")
     metadata = pd.read_parquet(membership, columns=[
         "transaction_id", "sale_year", "sale_date", "borough_name", "property_type"],
         filters=[("role", "in", ["train", "validation"])])
     merged = pd.concat(result, ignore_index=True).merge(metadata, on="transaction_id", validate="one_to_one")
     if len(merged) != sum(len(x) for x in result) or not merged.sale_year.between(2019, 2022).all():
-        raise ValueError("Historical market scope is invalid")
+        raise ArtifactUnavailable("Historical market scope is invalid")
     return merged
 
 
@@ -214,18 +241,26 @@ class Product:
                        observed_price_usd=obj.observed_price_usd, observed_price_kind=obj.observed_price_kind,
                        bbl=obj.bbl, source_available_on=obj.source_available_on)
 
-    def _disclosures(self, response):
+    def _disclosures(self, response, floors):
         result = asdict(response)
+        low, high = floor_bounds()
+        if floors is not None and not low <= floors <= high:
+            if "range_extrapolation" not in result["warnings"]:
+                result["warnings"].append("range_extrapolation")
+            result["ood_status"] = "review"
+            if result["discrepancy"]:
+                result["discrepancy"]["status"] = "review_required"
         result["date_context"] = "final_evaluation_year" if response.valuation_date[:4] == "2024" else "calibration_year"
         return result
 
     @lru_cache(maxsize=256)
     def _estimate(self, key):
-        return self._disclosures(predict_price(self.bundle, self.request(ValuationInput.model_validate_json(key))))
+        request = self.request(ValuationInput.model_validate_json(key))
+        return self._disclosures(predict_price(self.bundle, request), request.fields.get("numfloors"))
 
     def predict(self, payload):
         with self.inference_lock:
-            return self._estimate(payload.model_dump_json())
+            return deepcopy(self._estimate(payload.model_dump_json()))
 
     def sweep(self, payload):
         label, minimum, maximum = SWEEPS[payload.field]
@@ -244,8 +279,9 @@ class Product:
         with self.inference_lock:
             if request.valuation_date <= date.fromisoformat(self.lock["training_max_date"]) or request.valuation_date.year > 2024:
                 raise ValueError("Choose a supported historical valuation date from 2023 or 2024.")
-            series = [{"mode": req.mode, "values": [self._disclosures(r) for r in
-                        what_if(self.bundle, req, payload.field, vals)]} for req in requests]
+            series = [{"mode": req.mode, "values": [
+            self._disclosures(r, v if payload.field == "numfloors" else req.fields.get("numfloors"))
+            for v, r in zip(vals, what_if(self.bundle, req, payload.field, vals), strict=True)]} for req in requests]
         return {"field": payload.field, "inputs": vals, "series": series}
 
     @lru_cache(maxsize=1)
