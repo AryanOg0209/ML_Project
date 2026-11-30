@@ -9,10 +9,10 @@ REQ-LEAK-01,EDA & Preprocessing,2,Target leakage audit table of every feature gr
 REQ-LEAK-02,EDA & Preprocessing,2,Repeat sales and near-duplicate handling,Topic7 p3,Phase 03-04,reports/split_diagnostics.md,PASS,Earlier parcel overlap purged across roles and folds with known-property sensitivity separate
 REQ-SPLIT-01,EDA & Preprocessing,2,Chronological or walk-forward validation splits,Topic7 p3,Phase 01/04,reports/split_diagnostics.md,PASS,Frozen chronological protocol and five verified expanding windows
 REQ-SPLIT-02,EDA & Preprocessing,2,Spatial / group-aware evaluation design,Topic7 p4,Phase 01/04,reports/split_diagnostics.md,PASS,Five block-group folds plus same-period and future unseen borough scenarios
-REQ-BASE-01,Model Benchmarking,5,Global mean or median price baseline,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
-REQ-BASE-02,Model Benchmarking,5,Neighborhood-median price baseline,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
-REQ-BASE-03,Model Benchmarking,5,Simple OLS linear model on core features,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
-REQ-BASE-04,Model Benchmarking,5,Regularized linear model (Ridge or Lasso),Topic7 p6,Phase 06-07,reports/cv_benchmark.csv,PENDING,Ridge benchmarked in legacy; to run on new data
+REQ-BASE-01,Model Benchmarking,5,Global mean or median price baseline,Topic7 p3/p6,Phase 06,reports/baseline_benchmark.csv,PASS,Verified global mean and median on six aligned development assessments.
+REQ-BASE-02,Model Benchmarking,5,Neighborhood-median price baseline,Topic7 p3/p6,Phase 06,reports/baseline_benchmark.csv,PASS,Evaluated dated prior neighborhood median and comparables with verified fallback.
+REQ-BASE-03,Model Benchmarking,5,Simple OLS linear model on core features,Topic7 p3/p6,Phase 06,reports/baseline_benchmark.csv,PASS,Evaluated raw-dollar six-input core OLS.
+REQ-BASE-04,Model Benchmarking,5,Regularized linear model (Ridge or Lasso),Topic7 p6,Phase 06-07,reports/baseline_benchmark.csv,PASS,Evaluated the frozen common-feature Ridge baseline.
 REQ-EDA-01,EDA & Preprocessing,2,Full EDA on distributions regions property types and time,Topic7 p5-6,Phase 03,reports/phases/phase_03.md,PASS,"Development numeric, categorical, spatial and temporal EDA"
 REQ-EDA-02,EDA & Preprocessing,2,Pattern of missingness & compare >= 2 imputation methods,Topic7 p4,Phase 03/05,reports/phase05/imputation_comparison.csv,PASS,"Median, mean, indicators and categorical mode compared. Masking and group median are separate artifacts."
 REQ-EDA-03,EDA & Preprocessing,2,Faulty records detection without deleting genuine luxury/distressed,Topic7 p4,Phase 03,reports/phase03/sequential_waterfall.csv,PASS,Deterministic rule exclusions and preservation of valid extremes
@@ -22,9 +22,9 @@ REQ-MOD-01,Model Benchmarking,1,PCA fit on training only with and without compar
 REQ-MOD-02,Model Benchmarking,1,Decision Tree Regressor benchmarking,Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data
 REQ-MOD-03,Model Benchmarking,1,Random Forest Regressor benchmarking,Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data
 REQ-MOD-04,Model Benchmarking,2,All prescribed boosting types (AdaBoost GBM XGBoost LightGBM CatBoost),Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data
-REQ-MET-01,Model Benchmarking,5,Evaluation suite: MAE RMSE R2 and Median Absolute Percentage Error (MdAPE),Topic7 p5-6,Phase 06,src/metrics.py,PENDING,MdAPE to be added to regression_report
-REQ-MET-02,Model Benchmarking,5,Metrics on both original price scale and log transformed scale,Topic7 p4/p6,Phase 06,reports/cv_benchmark.csv,PENDING,To be output across all benchmark tables
-REQ-MET-03,Model Benchmarking,5,Error evaluation on top and bottom price percentiles,Topic7 p5,Phase 06/09/12,reports/segment_errors.csv,PENDING,Extreme price slice analysis
+REQ-MET-01,Model Benchmarking,5,Evaluation suite: MAE RMSE R2 and Median Absolute Percentage Error (MdAPE),Topic7 p5-6,Phase 06,reports/metrics_definition.md,PASS,Metric formulas independently checked and scored on aligned development rows.
+REQ-MET-02,Model Benchmarking,5,Metrics on both original price scale and log transformed scale,Topic7 p4/p6,Phase 06,reports/baseline_benchmark.csv,PASS,Actual nominal currency metrics and training-fold transformed error.
+REQ-MET-03,Model Benchmarking,5,Error evaluation on top and bottom price percentiles,Topic7 p5,Phase 06/09/12,reports/phase06/segment_errors.csv,PASS,Development Q1 to Q5 residual diagnostics. Final evaluation remains scheduled.
 REQ-ANA-01,Additional Analysis,2,Analysis A: Feature Analysis & Ablation Studies across models,Topic7 p7,Phase 09,reports/ablation_groups.csv,PENDING,Legacy completed on Ames; to run on new data
 REQ-ANA-02,Additional Analysis,2,Analysis B: Data & Prediction Visualization across models,Topic7 p7,Phase 09,reports/viz_summary.md,PENDING,Legacy completed on Ames; to run on new data
 REQ-ANA-03,Additional Analysis,2,Analysis C: Model Efficiency Analysis (time memory size Pareto),Topic7 p7,Phase 10,reports/efficiency.csv,PENDING,Legacy completed on Ames; to run on new data

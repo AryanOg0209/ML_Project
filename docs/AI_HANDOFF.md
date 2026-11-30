@@ -53,3 +53,7 @@ Phase 04 is complete. Start with the [split diagnostics](../reports/split_diagno
 ## Latest handoff - Phase 05
 
 Phase 05 passed its gate. Start with [Phase 05 evidence](../reports/phases/phase_05.md), [preprocessing decisions](../reports/preprocessing_decisions.md) and [verification](../reports/phase05/verification.json). The common benchmark uses training-only Box-Cox, fold median and a sparse-compatible one-hot preprocessing recipe. The ACRIS evidence is private local data distinguished by its checksum in the aggregate report. Use only eligible prior references within the fold and keep the 2023 and 2024 targets sealed.
+
+## Latest handoff - Phase 06
+
+Phase 06 passed all six required baselines on five expanding folds and the separate frozen 2022 development holdout. [Evidence](../reports/phases/phase_06.md) and [metric policy](../reports/metrics_definition.md) document paired uncertainty and the rare inverse-domain forecast issue addressed by a train-only high bound. Resumable row-level predictions are local under data/processed/nyc/phase06. Keep final and calibration labels sealed.

@@ -1,0 +1,6 @@
+{
+  "evaluation_and_guard_peak_working_set_bytes": 2308153344,
+  "prediction_cache_bytes": 28497349,
+  "baseline_process_peak_working_set_bytes": null,
+  "caveat": "Baseline fit process peak was unavailable. Windows sampling observed the venv launcher; this report measures the completed Python evaluation and guard process directly."
+}

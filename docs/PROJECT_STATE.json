@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "06",
+  "active_phase": "07",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -306,11 +306,56 @@
     },
     "06": {
       "name": "Baselines, metrics and evaluation harness",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
-      "blockers": []
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Verified Phase 05 checkpoint d3c2b49 and started the common metric and historical baseline implementations.",
+        "Executed six baselines on five aligned expanding folds and the separate 2022 development holdout.",
+        "Verified ground truth, exact forecast IDs, local fallback, bootstrapped differences and prediction hashes.",
+        "Isolated a Box-Cox inverse extrapolation and verified a training-only forecast bound."
+      ],
+      "tests": [
+        {
+          "command": "python -m src.cli baseline",
+          "status": "PASS",
+          "exit_code": 0
+        },
+        {
+          "command": "python -m src.cli evaluate --partition development",
+          "status": "PASS",
+          "exit_code": 0
+        },
+        {
+          "command": "python -m src.phase06_inverse_guard",
+          "status": "PASS",
+          "exit_code": 0,
+          "evidence": "reports/phase06/verification.json"
+        },
+        {
+          "command": "python -m pytest -q -p no:cacheprovider",
+          "status": "PASS",
+          "exit_code": 0,
+          "passed": 166,
+          "subtests_passed": 15,
+          "seconds": 7.46
+        }
+      ],
+      "artifacts": [
+        "configs/phase06_evaluation.json",
+        "reports/phases/phase_06.md",
+        "reports/metrics_definition.md",
+        "reports/baseline_benchmark.csv",
+        "reports/phase06/fold_metrics.csv",
+        "reports/phase06/fold_summary.csv",
+        "reports/phase06/historical_fallbacks.csv",
+        "reports/phase06/inverse_risk.csv",
+        "reports/phase06/paired_intervals.csv",
+        "reports/phase06/resources.json",
+        "reports/phase06/runtime.csv",
+        "reports/phase06/segment_errors.csv",
+        "reports/phase06/verification.json"
+      ],
+      "blockers": [],
+      "completed_at": "2026-11-30T16:25:43+05:30"
     },
     "07": {
       "name": "Nine models, tuning and PCA",
@@ -551,8 +596,8 @@
   "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "4e54fd8",
-  "next_action": "Execute Phase 06 baselines and compare aligned original-USD metrics on the five primary folds and separate 2022 development validation.",
+  "last_verified_commit": "d3c2b49",
+  "next_action": "Pilot, tune and benchmark nine models on frozen development folds, compare PCA and diagnostic splits, and verify fitted candidate artifacts.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

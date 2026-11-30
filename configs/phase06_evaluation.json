@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "primary_metric": "pooled_rmsle",
+  "primary_fold_scheme": "expanding_primary",
+  "secondary_metrics": ["mae", "rmse", "r2", "mdape_pct"],
+  "tail_diagnostics": ["Q1", "Q5"],
+  "near_tie_rmsle": 0.001,
+  "near_tie_rule": "Within the RMSLE margin and with a paired interval containing zero, favor lower measured inference cost. Report tail errors and inspect material deterioration before locking a model.",
+  "bootstrap": {"unit": "calendar_week", "seed": 42, "resamples": 1000},
+  "held_out_development": "2022",
+  "protected_targets": ["2023", "2024"]
+}

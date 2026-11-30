@@ -36,6 +36,8 @@ def parse_args():
             "eda",
             "preprocess-study",
             "target-study",
+            "baseline",
+            "evaluate",
         ],
         help="Command to execute",
     )
@@ -237,6 +239,10 @@ def main():
         sys.exit(cmd_verify_phase(args))
     elif args.command == "verify-all":
         sys.exit(cmd_test(args))
+    elif args.command in {"baseline", "evaluate"}:
+        if not args.dry_run:
+            from src.phase06_baseline import evaluate, run_baseline
+            (run_baseline if args.command == "baseline" else evaluate)()
     elif args.command in {"preprocess-study", "target-study"}:
         if not args.dry_run:
             from src.phase05_study import run

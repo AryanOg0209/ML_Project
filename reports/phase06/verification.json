@@ -1,0 +1,51 @@
+{
+  "prediction_cohorts": {
+    "comparables": {
+      "independent_2022": 22393,
+      "oof": 34201
+    },
+    "core_ols": {
+      "independent_2022": 22393,
+      "oof": 34201
+    },
+    "full_ridge": {
+      "independent_2022": 22393,
+      "oof": 34201
+    },
+    "global_mean": {
+      "independent_2022": 22393,
+      "oof": 34201
+    },
+    "global_median": {
+      "independent_2022": 22393,
+      "oof": 34201
+    },
+    "local_median": {
+      "independent_2022": 22393,
+      "oof": 34201
+    }
+  },
+  "reports": {
+    "reports\\baseline_benchmark.csv": "28ee7bb9b9617a7dac1429da2e69b6d01ac5dff63321bfcdca1da550245f92b5",
+    "reports\\phase06\\fold_metrics.csv": "ae36da6cd54afda5421a7787d1bbc701004948cc77f1c36b70a317284348175d",
+    "reports\\phase06\\fold_summary.csv": "c5c216505c18e650ca6a30e242dcb0dcdf2bce6fdd070e0c0c8cde57914a464b",
+    "reports\\phase06\\historical_fallbacks.csv": "d1d38d219b0ebca79e6ea32ff127c83b4a925aa71d2baa473c1f5ac3a2759567",
+    "reports\\phase06\\paired_intervals.csv": "6e8f8248129b777fb2237a284c77eb7bcdc5adae26f98ad772eb6851e0dd3854",
+    "reports\\phase06\\runtime.csv": "afcc8c2615c2761223a57820c96835cc1a72b973015d51e7d4de887cd3f41ff2",
+    "reports\\phase06\\segment_errors.csv": "e909c6552898124f9ca99aa904959010a903e71f1e37ed4fc6434baa91288cb3",
+    "reports\\phase06\\inverse_risk.csv": "d596d915343daaea1c45dd489cd258926b5b1332ef065da277c7ef1bc44a8f10",
+    "reports\\phase06\\resources.json": "16fbebf0b5e0b989ae4c6dd981f37ac1aa762819aed2e6f85dcb2da791f4ff27"
+  },
+  "protected_targets_opened": false,
+  "run_id": "b894bcc29cfff87f",
+  "prediction_sha256": {
+    "b894bcc29cfff87f_independent_2022_2022.parquet": "b7fe32fbffef35fe9e1c2131fc7844fbff01940da9d3809cbd260712f89c61c5",
+    "b894bcc29cfff87f_oof_1.parquet": "552422b86d8298c237b584af79e40951dc180aaf5e46bb915326e1a5edc2ad67",
+    "b894bcc29cfff87f_oof_2.parquet": "a76cfa5ccffa801014625205a69a996ca4df2eda0a1cf62aa6793164524c4ee5",
+    "b894bcc29cfff87f_oof_3.parquet": "dcd33ac8556b7451e22703a9d2754356fd95b09c97479137d9e406e97929cf3d",
+    "b894bcc29cfff87f_oof_4.parquet": "b05bb116f66b5d4aaa90f84dd2bfa2be63611a43dc14264160d880263a913bd4",
+    "b894bcc29cfff87f_oof_5.parquet": "bf13493a942beef2df1a9874268ea70794c672ee1db682c6979d9035c4f8eb7b"
+  },
+  "active_split_records": 101049,
+  "feature_count": 59
+}
