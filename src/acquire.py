@@ -14,6 +14,7 @@ import logging
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 import urllib.request
 
@@ -61,7 +62,7 @@ def download_file(
         sha = compute_sha256(dest_path)
         return {
             "status": "CACHED",
-            "file_path": str(dest_path.relative_to(ROOT)),
+            "file_path": dest_path.relative_to(ROOT).as_posix(),
             "file_size_bytes": dest_path.stat().st_size,
             "sha256": sha,
             "url": url,
@@ -75,7 +76,7 @@ def download_file(
             logger.info(f"Downloading {url} to {dest_path} (Attempt {attempt}/{retries})")
             if use_curl:
                 cmd = [
-                    "curl.exe",
+                    "curl.exe" if sys.platform == "win32" else "curl",
                     "-s",
                     "-S",
                     "-L",
@@ -100,7 +101,7 @@ def download_file(
             logger.info(f"Successfully downloaded {dest_path.name} ({dest_path.stat().st_size} bytes, sha256={sha[:8]}...)")
             return {
                 "status": "DOWNLOADED",
-                "file_path": str(dest_path.relative_to(ROOT)),
+                "file_path": dest_path.relative_to(ROOT).as_posix(),
                 "file_size_bytes": dest_path.stat().st_size,
                 "sha256": sha,
                 "url": url,

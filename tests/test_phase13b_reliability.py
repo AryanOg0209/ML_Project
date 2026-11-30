@@ -247,3 +247,55 @@ def test_saved_ensemble_opens_windows_model_paths_and_still_checks_hashes(monkey
     spec.model_sha256s["ridge"] = "0" * 64
     with pytest.raises(RuntimeError, match="SHA mismatch"):
         phase08_ensemble.EnsembleSpec.predict_raw(spec, frame)
+
+
+def test_source_download_uses_a_curl_command_that_exists_on_this_platform(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    from src import acquire
+
+    commands = []
+
+    def fake_run(command, **_):
+        commands.append(command)
+        Path(command[command.index("-o") + 1]).write_bytes(b"data")
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(acquire, "ROOT", tmp_path)
+    monkeypatch.setattr(acquire.subprocess, "run", fake_run)
+    for platform, executable in (("darwin", "curl"), ("linux", "curl"), ("win32", "curl.exe")):
+        monkeypatch.setattr("sys.platform", platform)
+        destination = tmp_path / "raw" / f"{platform}.csv"
+        result = acquire.download_file("https://example.invalid/x", destination, use_curl=True)
+        assert commands[-1][0] == executable
+        assert result["file_path"] == f"raw/{platform}.csv"
+
+
+def test_phase07_verifier_reads_windows_registry_paths(monkeypatch):
+    """Stops at the first absent prediction cache, after every candidate model is checked."""
+    from src import phase07_verify
+
+    class Reached(Exception):
+        pass
+
+    loaded = []
+    real_load = joblib.load
+    monkeypatch.setattr(phase07_verify, "tuned_trials", lambda: (None, None))
+    monkeypatch.setattr(phase07_verify.joblib, "load", lambda path: loaded.append(path) or real_load(path))
+
+    def stop_at_cache(path):
+        if Path(path).name == "oof.parquet":
+            assert "\\" not in str(path)
+            raise Reached
+        return digest(path)
+
+    monkeypatch.setattr(phase07_verify, "digest", stop_at_cache)
+    with pytest.raises(Reached):
+        phase07_verify.run()
+    assert len(loaded) == 9
+
+
+def test_browser_icon_request_is_not_an_error(client):
+    response = client.get("/favicon.ico")
+    assert response.status_code == 204
+    assert response.content == b""

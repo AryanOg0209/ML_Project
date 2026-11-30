@@ -9,13 +9,14 @@ Environment: macOS, Python 3.14.5 and pinned packages. The full suite also ran o
 | Original 24 new tests before fixes | 3 passed, 21 failed ([log](regressions_before_fix.txt)) |
 | Full suite after fixes, no data | 240 passed, 17 failed ([log](final_full_suite.txt)) |
 | Full suite with 10 runtime files | 251 passed, 6 failed ([log](full_suite_with_runtime_data.txt)) |
-| **Final full suite, Python 3.14.5** | **258 passed, 0 failed, 15 subtests passed** ([summary](full_suite_complete.txt)) |
-| **Final full suite, Python 3.12.4** | **258 passed, 0 failed, 15 subtests passed** ([summary](full_suite_python312.txt)) |
+| **Final full suite, Python 3.14.5** | **261 passed, 0 failed, 15 subtests passed** ([summary](full_suite_complete.txt)) |
+| **Final full suite, Python 3.12.4** | **261 passed, 0 failed, 15 subtests passed** ([summary](full_suite_python312.txt)) |
 | **Production HTTP checks** | **51 passed, 0 failed** ([log](production_http_e2e.txt)) |
+| **Chrome browser checks** | **10 passed, 0 failed** ([log](browser_e2e.txt)) |
 | Streamlit | Automated form test passed. Live server health returned `ok` |
 | `python -m src.phase13b_audit` | 43 of 45 files match recorded hashes. The other two have no recorded file hash and were checked as described below |
 
-There are 27 new tests. Two have no pre-fix result. The saved-model path test failed before its fix and passed after it. No tests were skipped.
+There are 30 new tests. Two have no pre-fix result. The saved-model path test failed before its fix and passed after it. No tests were skipped.
 
 ## Production checks
 
@@ -33,4 +34,12 @@ With those files in place, the test found a real defect: saved ensembles contain
 
 The Phase 02 dataset is provisional and contains later property facts and 2024 sale prices. It was used only for the Phase 02 regression tests and aggregate checks. **Do not use it for modelling, calibration or serving.** The one-off restoration scripts are not in the repository.
 
-**NOT RUN:** browser interaction, the full historical PLUTO, Census and ACRIS replay, full leakage replay, retraining, new model or interval experiments, and a full security audit.
+## Final error check
+
+Tests reproduced and then verified fixes for three more defects: the macOS/Linux download command, Windows paths and line endings in the Phase 07 verifier, and the browser icon 404. The Phase 07 test checks all nine saved models, then stops at the first missing prediction cache. It is not a full Phase 07 replay. The smoke, split-validation, inference, API, UI and batch commands passed in a separate copy.
+
+Development checks passed: no parcel is in more than one active role, no exact parcel/date/price duplicates, no price or assessment columns by name, and no held-out price groups. All 36,717 comparables are active training sales with matching prices, and each was published after its sale. These one-off checks used local data and are not a saved audit command.
+
+The Phase 09 error-analysis command stopped because a Phase 07 prediction cache is missing.
+
+**NOT RUN:** the full historical PLUTO, Census and ACRIS replay, full leakage replay, retraining, new model or interval experiments, and a full security audit.

@@ -12,6 +12,9 @@ The first code checkpoint is `0b2f3e4`, based on `241ecd3`. Locked source, model
 | 13B-07 | Made test manifest checks work across platforms | Windows paths and line endings hid the checks' real results |
 | 13B-08 | Added `requirements-dev.txt` | Test setup was incomplete |
 | 13B-18 | Convert Windows paths in saved ensembles before opening models | The Phase 08 replay failed on macOS. The model hash check is unchanged |
+| 13B-19 | Use `curl` on macOS/Linux and portable paths in new source records | The download command worked only on Windows |
+| 13B-20 | Read Windows paths and line endings in the Phase 07 verifier | Verification failed on macOS/Linux |
+| 13B-21 | Return an empty response for `/favicon.ico` | The browser logged a 404. The design is unchanged |
 
 The floor warning is in the shared API, batch and Streamlit adapter. Direct calls to the hash-bound Phase 11 serving code keep their original warnings. Moving the warning there would require a new support binding.
 

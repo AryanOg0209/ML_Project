@@ -89,4 +89,4 @@ Local serving requires the verified development Parquets and dated ACRIS referen
 
 ## Phase 13B: test-data blockers resolved
 
-All test-data blockers are **RESOLVED**: 258 tests pass on Python 3.12 and 3.14. The full historical-data and leakage replay remains open. The rebuilt Phase 02 dataset is for regression tests only. [Test report](../reports/phase13b/END_TO_END_TEST_REPORT.md)
+All test-data blockers are **RESOLVED**: 261 tests pass on Python 3.12 and 3.14. The full historical-data and leakage replay remains open. The rebuilt Phase 02 dataset is for regression tests only. [Test report](../reports/phase13b/END_TO_END_TEST_REPORT.md)

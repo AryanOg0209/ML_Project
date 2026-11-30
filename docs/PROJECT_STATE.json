@@ -900,13 +900,13 @@
           "id": "T13B_REGRESSION",
           "command": "python -m pytest -q tests/test_phase13b_reliability.py",
           "status": "PASS",
-          "summary": "27 passed within the full suite"
+          "summary": "30 passed within the full suite"
         },
         {
           "id": "REGRESSION",
           "command": "python -m pytest -q",
           "status": "PASS",
-          "summary": "258 passed, 0 failed, 15 subtests passed on Python 3.12 and 3.14",
+          "summary": "261 passed, 0 failed, 15 subtests passed on Python 3.12 and 3.14",
           "evidence": "reports/phase13b/full_suite_complete.txt"
         },
         {
@@ -914,6 +914,12 @@
           "status": "PASS",
           "summary": "51 passed, 0 failed",
           "evidence": "reports/phase13b/production_http_e2e.txt"
+        },
+        {
+          "id": "BROWSER",
+          "status": "PASS",
+          "summary": "10 Chrome checks passed",
+          "evidence": "reports/phase13b/browser_e2e.txt"
         }
       ],
       "artifacts": [
@@ -940,7 +946,8 @@
         "reports/phase13b/full_suite_with_runtime_data.txt",
         "reports/phase13b/full_suite_python312.txt",
         "reports/phase13b/production_http_e2e.txt",
-        "reports/phase13b/full_suite_complete.txt"
+        "reports/phase13b/full_suite_complete.txt",
+        "reports/phase13b/browser_e2e.txt"
       ],
       "blockers": []
     }

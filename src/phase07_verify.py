@@ -16,6 +16,7 @@ from src.phase07_models import NAMES, SEEDS, THREADS, TRIALS
 from src.phase07_execution import WORKERS
 from src.phase07_tuning import CACHE, REPORTS, cache_fingerprint
 from src.plotting import plt
+from src.portability import artifact_path, matches_digest
 
 
 def pooled(frame, keys):
@@ -36,11 +37,11 @@ def run():
         raise ValueError("Incomplete development model registry")
     if registry["data_manifest_sha256"]!=digest(SPLITS/"manifest.parquet"):
         raise ValueError("Development model registry lost its split anchor")
-    if registry["feature_schema_sha256"] != digest(ROOT/"canonical_schema.csv"):
+    if not matches_digest(ROOT/"canonical_schema.csv", registry["feature_schema_sha256"]):
         raise ValueError("Development model registry lost its feature roster anchor")
     sample=X.iloc[::500].iloc[:80]
     for name,item in registry["candidate_models"].items():
-        model=Path(item["path"])
+        model=artifact_path(item["path"])
         if digest(model)!=item["sha256"] or not item["roundtrip_verified"]:
             raise ValueError(f"Invalid registered pipeline: {name}")
         value=joblib.load(model).predict(sample)
@@ -49,7 +50,7 @@ def run():
     cols=["transaction_id","model","actual","predicted","partition","sale_date"]
     observations=[]
     for partition,expected in (("oof",34201),("independent_2022",22393)):
-        file=Path(registry["prediction_directory"])/f"{partition}.parquet"
+        file=artifact_path(registry["prediction_directory"])/f"{partition}.parquet"
         if digest(file)!=registry["prediction_sha256"][partition]:
             raise ValueError("Candidate cohort artifact fingerprint changed")
         frame=pd.read_parquet(file,columns=cols)

@@ -213,4 +213,9 @@ async def batch(file: UploadFile = File(...), output: Literal["json", "csv"] = "
     return {"rows": rows, "csv": csv_results(rows), "successful": sum(r["status"] == "ok" for r in rows)}
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def browser_icon():
+    return Response(status_code=204)
+
+
 app.mount("/", StaticFiles(directory=STATIC, html=True), name="frontend")

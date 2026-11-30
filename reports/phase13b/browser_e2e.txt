@@ -1,0 +1,11 @@
+PASS Load example -> Estimate property value ESTIMATED PROPERTY VALUE $687,066 Historical valuation date 2023-10-01 80% nominal prediction interval $502,850 – $938,770 Input mode Limited inputs An interval is not a guaranteed
+PASS Market and Apply filters 77,935 Eligible sales in selection $760,000 Median recorded sale Quarterly median prices Recorded sale price i
+PASS Research and figures broken images 0
+PASS What-if using the valued property SCENARIO RESULTS Building area Limited inputs Scenario Estimated value 80% nominal interval Warnings 1,084.8 ·
+PASS Batch upload RESULTS PREVIEW 1 of 1 rows valued The download includes the full response for each row. Download results Inpu
+PASS Methods
+PASS Phone width has no sideways scroll page width 390px in 390px
+PASS no browser console or script errors []
+PASS no failed requests []
+PASS app error banner hidden
+failures 0
