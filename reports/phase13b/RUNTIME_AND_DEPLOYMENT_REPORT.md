@@ -6,6 +6,8 @@ All 10 runtime files are restored and verified. The normal server reported `read
 
 On macOS or Linux, use this remediation branch until its line-ending fix is merged. In a clean copy of `main` at `241ecd3` on this Mac, the required evidence check failed before any external data was needed.
 
+The full test suite also needs the Phase 02 and Phase 04 files described in the [test report](END_TO_END_TEST_REPORT.md). They are not needed to run the app.
+
 ## Earlier measurements without comparable data
 
 These Python 3.14 results come from one Mac and one short run. They use real models but **exclude comparable lookup, HTTP and full production startup**. They are not directly comparable with Phase 13's 9.73-second result. [Raw results](runtime.json)

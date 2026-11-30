@@ -260,3 +260,4 @@ Chronological unseen-parcel evaluation remains primary. Reserve later parcel pro
 - Add the floor-range warning in the shared adapter, using the saved development range. Keep hash-bound Phase 11 code, estimates and intervals unchanged.
 - Keep the global intervals. Existing Q4 2023 comparisons are exploratory, and any replacement needs unused evaluation data. [Reliability report](../reports/phase13b/MODEL_RELIABILITY_REPORT.md)
 - Keep startup blocked when the comparable reference is missing. The offline model setup is for tests only.
+- Rebuild missing test inputs in temporary locations. Install files only after checking recorded hashes or, where no file hash exists, saved aggregate tables. Use the provisional Phase 02 dataset only for its regression tests and aggregate checks.

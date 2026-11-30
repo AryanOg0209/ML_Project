@@ -1,9 +1,9 @@
 # Phase 13B remaining limitations
 
-## Blocked by missing files
+## Scientific replay still open
 
-- Five Phase 02 tests and one Phase 08 test. See the files marked `MISSING` in [restoration_manifest.csv](restoration_manifest.csv). Phase 08 may need more files.
-- Replay of source checksums, joins, deduplication, historical availability and leakage checks.
+- Full replay of historical PLUTO, Census and ACRIS inputs, deduplication, historical availability and leakage checks. It needs more archived inputs than the test suite.
+- `integrated_sales.parquet` matches saved aggregate tables, but it has no original file hash. It is for Phase 02 tests only.
 - Rebuilding the comparable reference from its source.
 
 ## Need new independent data
@@ -25,4 +25,4 @@
 
 - New development experiments, full training reproduction, browser behavior or a full security audit.
 
-**Next step:** restore the remaining files, then rerun the audit and full test suite. Do not mark Phase 13B complete or start Phase 14 automatically.
+**Next step:** restore the archived inputs, then run the historical-data and leakage replay. Do not mark Phase 13B complete or start Phase 14 automatically.

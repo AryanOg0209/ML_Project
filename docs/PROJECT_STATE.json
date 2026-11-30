@@ -881,32 +881,33 @@
     },
     "13B": {
       "name": "End-to-End Reliability Audit",
-      "status": "BLOCKED",
+      "status": "IN_PROGRESS",
       "completed_tasks": [
         "Verified the available locked artifacts and Phase 12 receipts",
         "Fixed and tested identified adapter and portability defects",
         "Recorded issues, limitations and required external files",
         "Restored and hash-verified 10 runtime files",
-        "Passed 51 production HTTP checks"
+        "Passed 51 production HTTP checks",
+        "Verified 33 source files and reproduced saved Phase 02 tables",
+        "Rebuilt Phase 04 folds with exact recorded hashes",
+        "Fixed saved ensemble paths and passed the full test suite"
       ],
       "remaining_tasks": [
-        "Restore the remaining Phase 02 and Phase 08 files",
-        "Replay source joins, deduplication and leakage checks",
-        "Pass the full suite"
+        "Replay historical PLUTO, Census, ACRIS, deduplication and leakage checks"
       ],
       "tests": [
         {
           "id": "T13B_REGRESSION",
           "command": "python -m pytest -q tests/test_phase13b_reliability.py",
           "status": "PASS",
-          "summary": "26 passed within the full suite"
+          "summary": "27 passed within the full suite"
         },
         {
           "id": "REGRESSION",
           "command": "python -m pytest -q",
-          "status": "FAIL",
-          "summary": "251 passed, 6 failed at missing inputs, 15 subtests passed",
-          "evidence": "reports/phase13b/full_suite_with_runtime_data.txt"
+          "status": "PASS",
+          "summary": "258 passed, 0 failed, 15 subtests passed on Python 3.12 and 3.14",
+          "evidence": "reports/phase13b/full_suite_complete.txt"
         },
         {
           "id": "PRODUCTION_HTTP",
@@ -938,11 +939,10 @@
         "requirements-dev.txt",
         "reports/phase13b/full_suite_with_runtime_data.txt",
         "reports/phase13b/full_suite_python312.txt",
-        "reports/phase13b/production_http_e2e.txt"
+        "reports/phase13b/production_http_e2e.txt",
+        "reports/phase13b/full_suite_complete.txt"
       ],
-      "blockers": [
-        "Remaining Phase 02, Phase 08 and source-replay inputs are missing; see reports/phase13b/restoration_manifest.csv"
-      ]
+      "blockers": []
     }
   },
   "dataset_id": "NYC_DOF_SALES_2019_2024_PLUTO_PRIMARY",
@@ -953,7 +953,7 @@
   "locked_config_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
   "final_test_status": "EVALUATED",
   "last_verified_commit": "b79fd74",
-  "next_action": "Restore the remaining files, then replay the source checks and rerun the full suite. Do not start Phase 14 automatically.",
+  "next_action": "Run the remaining historical-data and leakage replay when its archived inputs are available. Do not start Phase 14 automatically.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts. Phase 11 opened only authorized 2023 targets after freezing the predictor. Phase 12 opened 2024 targets once after hashing forecasts and completed frozen evaluation.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

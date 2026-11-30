@@ -1,6 +1,6 @@
 # Phase 13B end-to-end audit
 
-**Status: the production app is verified; the full audit is BLOCKED.** All 10 runtime files match their recorded hashes. The remaining six tests and the row-level scientific replay need more files. Runtime data stays outside Git.
+**Status: all tests pass; the scientific audit is still in progress.** The 10 runtime files, 33 source files and Phase 04 fold files match their recorded hashes. The historical PLUTO, Census, ACRIS and leakage replay is not complete. Data stays outside Git.
 
 ## Result
 
@@ -8,7 +8,7 @@
 - All 23 Phase 12 aggregate files and both figures match their receipts. No 2024 row-level outcomes were opened and no model was tuned.
 - Of 35 Phase 10 artifacts, 24 differ only in line endings. None differ in content.
 - The locked models reproduced the saved Phase 13 example estimates and intervals on macOS within a relative tolerance of 1e-9. [Tests](../../tests/test_phase13b_reliability.py)
-- The full suite went from 208 passed and 23 failed to 251 passed and 6 failed, including 26 new tests. The six failures stop at missing files. Python 3.12 and 3.14 have the same totals. [Test report](END_TO_END_TEST_REPORT.md)
+- The full suite went from 208 passed and 23 failed to 258 passed and 0 failed, including 27 new tests. Python 3.12 and 3.14 have the same totals. [Test report](END_TO_END_TEST_REPORT.md)
 
 ## Coverage of the requested audit
 
@@ -16,8 +16,9 @@
 |---|---|
 | Lock, models and Phase 12 evidence | Hashes checked; all match |
 | Row and feature totals | Recalculated from saved aggregates only |
-| Source files, joins, deduplication and leakage | BLOCKED: row-level replay needs external data |
-| Training, splits, tuning, stacking and PCA | Existing tests run. No retraining or full replay |
+| Source files and Phase 02 join | All 33 source hashes match. The rebuilt join matches three saved report tables |
+| Deduplication, historical features and leakage | Existing tests pass. Full row-level replay not run |
+| Training, splits, tuning, stacking and PCA | Phase 04 folds rebuilt with exact hashes. The saved Phase 08 forecast was replayed on 2022 data. No retraining |
 | Inference, API validation and CSV batch | Tested through the production app |
 | Python, API, Streamlit and batch agreement | Limited and full mode pass |
 | Live HTTP | 51 production checks passed with verified data. An earlier 32 checks covered the missing-file state and a test-only server |

@@ -1,7 +1,1 @@
-FAILED tests/test_phase02_integration.py::test_source_manifest_integrity - As...
-FAILED tests/test_phase02_integration.py::test_point_in_time_join_cardinality
-FAILED tests/test_phase02_integration.py::test_provisional_macro_observation_precedence
-FAILED tests/test_phase02_integration.py::test_condo_vs_residential_living_area_isolation
-FAILED tests/test_phase02_integration.py::test_duckdb_memory_bounds - _duckdb...
-FAILED tests/test_phase08.py::test_phase08_persisted_deliverables_hashes_and_roundtrip
-6 failed, 251 passed, 4 warnings, 15 subtests passed in 10.83s
+258 passed, 5 warnings, 15 subtests passed in 13.11s

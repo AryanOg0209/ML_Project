@@ -8,13 +8,14 @@ Environment: macOS, Python 3.14.5 and pinned packages. The full suite also ran o
 | Full suite before changes, no data | 208 passed, 23 failed ([log](baseline_full_suite.txt)) |
 | Original 24 new tests before fixes | 3 passed, 21 failed ([log](regressions_before_fix.txt)) |
 | Full suite after fixes, no data | 240 passed, 17 failed ([log](final_full_suite.txt)) |
-| **Full suite with runtime data** | **251 passed, 6 failed, 15 subtests passed** ([log](full_suite_with_runtime_data.txt)) |
-| Same suite on Python 3.12.4 | 251 passed, 6 failed ([summary](full_suite_python312.txt)) |
+| Full suite with 10 runtime files | 251 passed, 6 failed ([log](full_suite_with_runtime_data.txt)) |
+| **Final full suite, Python 3.14.5** | **258 passed, 0 failed, 15 subtests passed** ([summary](full_suite_complete.txt)) |
+| **Final full suite, Python 3.12.4** | **258 passed, 0 failed, 15 subtests passed** ([summary](full_suite_python312.txt)) |
 | **Production HTTP checks** | **51 passed, 0 failed** ([log](production_http_e2e.txt)) |
 | Streamlit | Automated form test passed. Live server health returned `ok` |
-| `python -m src.phase13b_audit` | 10 runtime files verified, 35 other files missing |
+| `python -m src.phase13b_audit` | 43 of 45 files match recorded hashes. The other two have no recorded file hash and were checked as described below |
 
-Two later tests were added after the fixes, for 26 new tests in total. They have no pre-fix result.
+There are 27 new tests. Two have no pre-fix result. The saved-model path test failed before its fix and passed after it. No tests were skipped.
 
 ## Production checks
 
@@ -22,13 +23,14 @@ The normal `src.cli serve` command ran on port 8010 with all startup checks enab
 
 An earlier attempt on port 8000 reached an older app already running from another folder. Those results were discarded. An [earlier 32-check log](live_http_e2e.txt) covers the missing-file state and a test-only server. It is separate from the production result.
 
-## Remaining failures
+## How the last six failures were resolved
 
-| Tests | Failed | First missing input |
-|---|---:|---|
-| Phase 02 | 5 | Raw source files or `integrated_sales.parquet` |
-| Phase 08 | 1 | `data/splits/phase04/verified/summary.json` |
+**Phase 08 (1 test).** `generate_folds()` rebuilt the Phase 04 fold files from the verified `manifest.parquet`. `folds.parquet` and `fold_purges.parquet` match their recorded hashes exactly. `summary.json` is a copy of the tracked `split_summary.json`. The official Phase 04 verifier returned the saved receipt. No 2023–2024 prices were used. The canonical schema is the tracked copy and matches the predictor lock.
 
-These are recorded as failures, not skips. Restoring files may reveal later failures.
+With those files in place, the test found a real defect: saved ensembles contained Windows paths. `src/phase08_ensemble.py` now converts the separators before its unchanged model hash check. The same conversion was made in `src/phase09_viz_errors.py`, but that error-analysis command was not rerun. The Phase 08 replay now matches the published 2022 metrics.
 
-**NOT RUN:** browser interaction, full source-data replay, leakage replay, retraining, new model or interval experiments, and a full security audit.
+**Phase 02 (5 tests).** All 33 public source files were downloaded again and match `source_manifest.csv`. The integrated dataset was rebuilt in a separate copy with report writing off. It has 499,775 sales and used 858,312 PLUTO lots. Recalculated coverage, eligibility and reconciliation tables match the saved CSVs within a relative tolerance of 1e-9. `integrated_sales.parquet` has no original file hash, so the match is based on these tables, not its bytes. The rebuilt file's SHA-256 is `780bbd85895be2b2c385a4f21a0486676d6a9e9835d9eb7e23cbf71708f9c7d2`.
+
+The Phase 02 dataset is provisional and contains later property facts and 2024 sale prices. It was used only for the Phase 02 regression tests and aggregate checks. **Do not use it for modelling, calibration or serving.** The one-off restoration scripts are not in the repository.
+
+**NOT RUN:** browser interaction, the full historical PLUTO, Census and ACRIS replay, full leakage replay, retraining, new model or interval experiments, and a full security audit.

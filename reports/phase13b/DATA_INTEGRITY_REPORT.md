@@ -1,6 +1,6 @@
 # Phase 13B data integrity
 
-The 10 runtime files match their recorded hashes. The production app and tests read the development and comparable data they need. The audit script checks file hashes and uses saved aggregates for its totals. No 2024 target file was opened. Source checksums, joins, duplicate handling, publication dates and leakage controls were **not replayed** in this phase.
+The 10 runtime files match their recorded hashes. The production app and tests read the development and comparable data they need. The audit script checks file hashes and uses saved aggregates for its totals. All 33 Phase 02 source files also match, and the rebuilt Phase 02 join matches three saved tables. Those sources and the provisional dataset include 2024 sale prices. They were used only for regression tests and aggregate checks. The Phase 12 target files were not opened, and no 2024 outcome was used for modelling or calibration. The full historical, duplicate-handling and leakage replay was **not run**.
 
 | Year | Retained rows | Retained from the final cleaning stage |
 |---|---:|---:|

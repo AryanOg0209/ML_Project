@@ -1,4 +1,4 @@
-PASS health ready 0.0s {"status":"ready","run_id":"2ed5ee8d82b8e2863a30a224fdbb30d3
+PASS health ready 2.1s {"status":"ready","run_id":"2ed5ee8d82b8e2863a30a224fdbb30d3
 PASS GET / 200
 PASS GET /app.js 200
 PASS GET /charts.js 200
@@ -18,35 +18,35 @@ PASS Load example preset -> estimate (687066, [502850, 938770])
 PASS limited 867049
 PASS full 908043
 PASS comparables found, published before valuation date 15
-PASS comparables do not change estimate
-PASS Staten Island: no comparables
-PASS no coordinates: no comparables, warned
+PASS comparables do not change estimate 
+PASS Staten Island: no comparables 
+PASS no coordinates: no comparables, warned 
 PASS observed 25000 leaves estimate and interval unchanged review_required
 PASS observed 900000 leaves estimate and interval unchanged within_estimated_range
 PASS observed 3900000 leaves estimate and interval unchanged review_required
-PASS 2024 warned
-PASS 1M floors warned
-PASS reject date2026
-PASS reject city
-PASS reject type
-PASS reject full_no_date
-PASS reject bbl
-PASS reject eur
-PASS reject bldgarea=0
-PASS reject lotarea=-1
-PASS reject bldgarea=1e+308
-PASS reject latitude=30
-PASS reject sale_price=5
-PASS reject yearbuilt=2024
-PASS reject raw NaN
-PASS reject raw Infinity
-PASS reject raw 10000000
-PASS 16 concurrent = serial
-PASS what-if, both modes
-PASS market by publication date: no Staten Island, groups >= 20
-PASS downloaded template uploads cleanly
-PASS mixed batch, formula escaping
-PASS 100 full-input rows 4.61s
-PASS CSV export
-PASS 101 rows, empty, path, header, oversize rejected
+PASS 2024 warned 
+PASS 1M floors warned 
+PASS reject date2026 
+PASS reject city 
+PASS reject type 
+PASS reject full_no_date 
+PASS reject bbl 
+PASS reject eur 
+PASS reject bldgarea=0 
+PASS reject lotarea=-1 
+PASS reject bldgarea=1e+308 
+PASS reject latitude=30 
+PASS reject sale_price=5 
+PASS reject yearbuilt=2024 
+PASS reject raw NaN 
+PASS reject raw Infinity 
+PASS reject raw 10000000 
+PASS 16 concurrent = serial 
+PASS what-if, both modes 
+PASS market by publication date: no Staten Island, groups >= 20 
+PASS downloaded template uploads cleanly 
+PASS mixed batch, formula escaping 
+PASS 100 full-input rows 4.49s
+PASS CSV export 
+PASS 101 rows, empty, path, header, oversize rejected 
 failures 0
