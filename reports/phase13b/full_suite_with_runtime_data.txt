@@ -1,0 +1,28 @@
+E   AssertionError: Source file does not exist on disk: <repo>/data/raw/nyc/macro/MORTGAGE30US.csv
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('<repo>/data/raw/nyc/macro/MORTGAGE30US.csv').exists
+E   AssertionError: Missing integrated dataset: <repo>/data/processed/nyc/integrated_sales.parquet
+E   assert False
+E    +  where False = exists()
+E    +    where exists = PosixPath('<repo>/data/processed/nyc/integrated_sales.parquet').exists
+E   _duckdb.IOException: IO Error: No files found that match the pattern "<repo>/data/processed/nyc/integrated_sales.parquet"
+E
+E   LINE 3:         FROM read_parquet('<repo>/...
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   _duckdb.IOException: IO Error: No files found that match the pattern "<repo>/data/processed/nyc/integrated_sales.parquet"
+E
+E   LINE 3:         FROM read_parquet('<repo>/...
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   _duckdb.IOException: IO Error: No files found that match the pattern "<repo>/data/processed/nyc/integrated_sales.parquet"
+E
+E   LINE 3:         FROM read_parquet('<repo>/...
+E                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'data/splits/phase04/verified/summary.json'
+FAILED tests/test_phase02_integration.py::test_source_manifest_integrity - As...
+FAILED tests/test_phase02_integration.py::test_point_in_time_join_cardinality
+FAILED tests/test_phase02_integration.py::test_provisional_macro_observation_precedence
+FAILED tests/test_phase02_integration.py::test_condo_vs_residential_living_area_isolation
+FAILED tests/test_phase02_integration.py::test_duckdb_memory_bounds - _duckdb...
+FAILED tests/test_phase08.py::test_phase08_persisted_deliverables_hashes_and_roundtrip
+6 failed, 251 passed, 4 warnings, 15 subtests passed in 12.92s

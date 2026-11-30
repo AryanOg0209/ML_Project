@@ -1,6 +1,6 @@
 # Phase 13B data integrity
 
-This audit used saved aggregates and manifests. It did not open row-level NYC data. Source checksums, joins, duplicate handling, publication dates and leakage controls were **not replayed** in this phase.
+The 10 runtime files match their recorded hashes. The production app and tests read the development and comparable data they need. The audit script checks file hashes and uses saved aggregates for its totals. No 2024 target file was opened. Source checksums, joins, duplicate handling, publication dates and leakage controls were **not replayed** in this phase.
 
 | Year | Retained rows | Retained from the final cleaning stage |
 |---|---:|---:|

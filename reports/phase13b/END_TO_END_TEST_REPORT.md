@@ -1,38 +1,34 @@
+
 # Phase 13B test report
 
-Environment: macOS, Python 3.14.5 and the pinned packages in `requirements.txt`.
+Environment: macOS, Python 3.14.5 and pinned packages. The full suite also ran on Python 3.12.4.
 
 | Check | Result |
 |---|---|
-| `python -m pytest -q` before changes | 208 passed, 23 failed ([log](baseline_full_suite.txt)) |
+| Full suite before changes, no data | 208 passed, 23 failed ([log](baseline_full_suite.txt)) |
 | Original 24 new tests before fixes | 3 passed, 21 failed ([log](regressions_before_fix.txt)) |
-| `python -m pytest -q` after changes | 240 passed, 17 failed, 15 subtests passed ([log](final_full_suite.txt)) |
-| `python -m src.phase13b_audit` | Completed. All 45 files in the restoration manifest are missing |
+| Full suite after fixes, no data | 240 passed, 17 failed ([log](final_full_suite.txt)) |
+| **Full suite with runtime data** | **251 passed, 6 failed, 15 subtests passed** ([log](full_suite_with_runtime_data.txt)) |
+| Same suite on Python 3.12.4 | 251 passed, 6 failed ([summary](full_suite_python312.txt)) |
+| **Production HTTP checks** | **51 passed, 0 failed** ([log](production_http_e2e.txt)) |
+| Streamlit | Automated form test passed. Live server health returned `ok` |
+| `python -m src.phase13b_audit` | 10 runtime files verified, 35 other files missing |
 
-The two later tests for what-if warnings and the Streamlit startup error were added after the fixes, so they have no pre-fix result.
+Two later tests were added after the fixes, for 26 new tests in total. They have no pre-fix result.
 
-## Live HTTP checks
+## Production checks
 
-All 32 checks passed using two Uvicorn servers. [Log](live_http_e2e.txt)
+The normal `src.cli serve` command ran on port 8010 with all startup checks enabled. The tests covered pages, the example valuation, both input modes, comparable sales and dates, observed-price independence, warnings, invalid input, concurrent requests, what-if, market filters, batch limits and CSV export. The temporary HTTP client is not in the repository.
 
-- **Production app, reference missing (9):** research pages worked, and data-dependent routes returned 503.
-- **Test-only server (23):** real, verified models handled predictions, invalid inputs, what-if, batch limits and concurrent requests. This server had **no comparable lookup** and bypassed production bundle startup, so it does not verify production predictions.
-
-The temporary client and server scripts were not added to the repository. The log records the results but is not a reusable test runner.
+An earlier attempt on port 8000 reached an older app already running from another folder. Those results were discarded. An [earlier 32-check log](live_http_e2e.txt) covers the missing-file state and a test-only server. It is separate from the production result.
 
 ## Remaining failures
 
-| Tests | Failed | Missing input |
+| Tests | Failed | First missing input |
 |---|---:|---|
 | Phase 02 | 5 | Raw source files or `integrated_sales.parquet` |
-| Phase 08 | 1 | `data/splits/phase04/verified/summary.json`, the first missing file reached |
-| Phase 11 and 11 review | 3 | `comparable_reference.parquet` |
-| Phase 13 | 8 | `comparable_reference.parquet`. Some tests also need market data |
+| Phase 08 | 1 | `data/splits/phase04/verified/summary.json` |
 
-These are recorded as failures, not skips. Restoring the first missing file may reveal later failures.
+These are recorded as failures, not skips. Restoring files may reveal later failures.
 
-## New test coverage
-
-The 26 new tests cover invalid numbers, cache isolation, floor warnings, observed-price independence, saved-response reproduction, limited-mode Python/API/batch agreement, evidence checks, 503 responses, what-if floor warnings, the Streamlit startup error and the required comparable reference. Model tests use real, checksum-verified models and no comparable lookup. This setup is test-only and does not bypass production startup checks.
-
-**NOT RUN:** real-data comparable lookup, full data replay, retraining, production predictions on a live server, a browser test, and production Streamlit with complete data.
+**NOT RUN:** browser interaction, full source-data replay, leakage replay, retraining, new model or interval experiments, and a full security audit.

@@ -18,7 +18,7 @@
     "models/nyc/phase11/geometry_catboost.joblib": "VERIFIED",
     "models/nyc/phase11/limited_gbm.joblib": "VERIFIED",
     "models/nyc/phase11/fitted_policy.json": "VERIFIED",
-    "data/processed/nyc/phase11/comparable_reference.parquet": "MISSING"
+    "data/processed/nyc/phase11/comparable_reference.parquet": "VERIFIED"
   },
   "phase12_aggregates": 23,
   "phase12_aggregate_mismatches": [],

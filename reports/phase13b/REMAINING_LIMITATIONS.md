@@ -2,9 +2,9 @@
 
 ## Blocked by missing files
 
-- Production predictions and full API, batch, Streamlit and comparable tests. Restore the files in [restoration_manifest.csv](restoration_manifest.csv).
+- Five Phase 02 tests and one Phase 08 test. See the files marked `MISSING` in [restoration_manifest.csv](restoration_manifest.csv). Phase 08 may need more files.
 - Replay of source checksums, joins, deduplication, historical availability and leakage checks.
-- New development experiments on error causes, models and intervals.
+- Rebuilding the comparable reference from its source.
 
 ## Need new independent data
 
@@ -23,6 +23,6 @@
 
 ## Not verified in Phase 13B
 
-- Python 3.12 setup, full training reproduction, live production predictions, browser behavior or a full security audit.
+- New development experiments, full training reproduction, browser behavior or a full security audit.
 
-**Next step:** restore the verified files and rerun the audit and full test suite. Do not mark Phase 13B complete or start Phase 14 automatically.
+**Next step:** restore the remaining files, then rerun the audit and full test suite. Do not mark Phase 13B complete or start Phase 14 automatically.

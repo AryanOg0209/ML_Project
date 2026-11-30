@@ -1,14 +1,14 @@
 path,expected_sha256,needed_for,status
-data/processed/nyc/phase11/comparable_reference.parquet,e5a0583bae72fac61cd343192bcf80744dc2be81e553708a4284cf34d071911c,All predictions: startup fails without it,MISSING
-data/processed/nyc/phase03/verified_v1/train/2019_features.parquet,b6035b735c84eee3fb962695dba242663b43cf05d7756776a42bda92bc5f75c7,"Metadata, template and market views",MISSING
-data/processed/nyc/phase03/verified_v1/train/2019_targets.parquet,82e24bc49267e8aa38c06dfed1a610f39fe9837d3394a49f2b0132fb33c1a8ac,"Metadata, template and market views",MISSING
-data/processed/nyc/phase03/verified_v1/train/2020_features.parquet,f9e154c5c753a84797b73d29698e3c5142df2e0858d5777bbbfe17a5b609afe8,"Metadata, template and market views",MISSING
-data/processed/nyc/phase03/verified_v1/train/2020_targets.parquet,32a258924cb738c04c1ebdce2433976f5b796de80bcc1ef8bae71b63c5d3a5cc,"Metadata, template and market views",MISSING
-data/processed/nyc/phase03/verified_v1/train/2021_features.parquet,dc3e8efb5c5d53a97aaceeabc3617295f7ec37c81522dcf5f4daf8cbffd3c5cb,"Metadata, template and market views",MISSING
-data/processed/nyc/phase03/verified_v1/train/2021_targets.parquet,96fcf5b05070e8ca9479d2b0ae33d18f958798d138f1cd49ffb040d62a04ce71,"Metadata, template and market views",MISSING
-data/processed/nyc/phase03/verified_v1/validation/2022_features.parquet,0a9d6d75610ef5bfb1a1675974d33d72e180f7f492b45a0efbca2a3b635005ff,"Metadata, template and market views",MISSING
-data/processed/nyc/phase03/verified_v1/validation/2022_targets.parquet,4e6fb28ae65adf6143a20a162381e392dfe2ca6d6f6d2b2acb9f14e84fbb30d4,"Metadata, template and market views",MISSING
-data/splits/phase04/verified/manifest.parquet,4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150,"Metadata, template and market views",MISSING
+data/processed/nyc/phase11/comparable_reference.parquet,e5a0583bae72fac61cd343192bcf80744dc2be81e553708a4284cf34d071911c,All predictions: startup fails without it,VERIFIED
+data/processed/nyc/phase03/verified_v1/train/2019_features.parquet,b6035b735c84eee3fb962695dba242663b43cf05d7756776a42bda92bc5f75c7,"Metadata, template and market views",VERIFIED
+data/processed/nyc/phase03/verified_v1/train/2019_targets.parquet,82e24bc49267e8aa38c06dfed1a610f39fe9837d3394a49f2b0132fb33c1a8ac,"Metadata, template and market views",VERIFIED
+data/processed/nyc/phase03/verified_v1/train/2020_features.parquet,f9e154c5c753a84797b73d29698e3c5142df2e0858d5777bbbfe17a5b609afe8,"Metadata, template and market views",VERIFIED
+data/processed/nyc/phase03/verified_v1/train/2020_targets.parquet,32a258924cb738c04c1ebdce2433976f5b796de80bcc1ef8bae71b63c5d3a5cc,"Metadata, template and market views",VERIFIED
+data/processed/nyc/phase03/verified_v1/train/2021_features.parquet,dc3e8efb5c5d53a97aaceeabc3617295f7ec37c81522dcf5f4daf8cbffd3c5cb,"Metadata, template and market views",VERIFIED
+data/processed/nyc/phase03/verified_v1/train/2021_targets.parquet,96fcf5b05070e8ca9479d2b0ae33d18f958798d138f1cd49ffb040d62a04ce71,"Metadata, template and market views",VERIFIED
+data/processed/nyc/phase03/verified_v1/validation/2022_features.parquet,0a9d6d75610ef5bfb1a1675974d33d72e180f7f492b45a0efbca2a3b635005ff,"Metadata, template and market views",VERIFIED
+data/processed/nyc/phase03/verified_v1/validation/2022_targets.parquet,4e6fb28ae65adf6143a20a162381e392dfe2ca6d6f6d2b2acb9f14e84fbb30d4,"Metadata, template and market views",VERIFIED
+data/splits/phase04/verified/manifest.parquet,4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150,"Metadata, template and market views",VERIFIED
 data/splits/phase04/verified/summary.json,NOT RECORDED,Phase 08 regression replay,MISSING
 data/processed/nyc/integrated_sales.parquet,NOT RECORDED,Phase 02 integration tests,MISSING
 data/raw/nyc/macro/MORTGAGE30US.csv,8a730e8c57d36088f47bd71070fba6dc036d4ae359f7627886c339eb40f08123,Phase 02 source-integrity test,MISSING

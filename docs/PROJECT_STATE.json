@@ -885,12 +885,14 @@
       "completed_tasks": [
         "Verified the available locked artifacts and Phase 12 receipts",
         "Fixed and tested identified adapter and portability defects",
-        "Recorded issues, limitations and required external files"
+        "Recorded issues, limitations and required external files",
+        "Restored and hash-verified 10 runtime files",
+        "Passed 51 production HTTP checks"
       ],
       "remaining_tasks": [
-        "Restore external data",
-        "Replay row-level data and comparable checks",
-        "Pass the full suite and verify production startup"
+        "Restore the remaining Phase 02 and Phase 08 files",
+        "Replay source joins, deduplication and leakage checks",
+        "Pass the full suite"
       ],
       "tests": [
         {
@@ -903,8 +905,14 @@
           "id": "REGRESSION",
           "command": "python -m pytest -q",
           "status": "FAIL",
-          "summary": "240 passed, 17 failed at missing external inputs, 15 subtests passed",
-          "evidence": "reports/phase13b/final_full_suite.txt"
+          "summary": "251 passed, 6 failed at missing inputs, 15 subtests passed",
+          "evidence": "reports/phase13b/full_suite_with_runtime_data.txt"
+        },
+        {
+          "id": "PRODUCTION_HTTP",
+          "status": "PASS",
+          "summary": "51 passed, 0 failed",
+          "evidence": "reports/phase13b/production_http_e2e.txt"
         }
       ],
       "artifacts": [
@@ -927,10 +935,13 @@
         "src/portability.py",
         "src/phase13b_audit.py",
         "tests/test_phase13b_reliability.py",
-        "requirements-dev.txt"
+        "requirements-dev.txt",
+        "reports/phase13b/full_suite_with_runtime_data.txt",
+        "reports/phase13b/full_suite_python312.txt",
+        "reports/phase13b/production_http_e2e.txt"
       ],
       "blockers": [
-        "Verified external data is missing; see reports/phase13b/restoration_manifest.csv"
+        "Remaining Phase 02, Phase 08 and source-replay inputs are missing; see reports/phase13b/restoration_manifest.csv"
       ]
     }
   },
@@ -942,7 +953,7 @@
   "locked_config_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
   "final_test_status": "EVALUATED",
   "last_verified_commit": "b79fd74",
-  "next_action": "Restore the external files in reports/phase13b/restoration_manifest.csv, then rerun the Phase 13B audit and full suite. Do not start Phase 14 automatically.",
+  "next_action": "Restore the remaining files, then replay the source checks and rerun the full suite. Do not start Phase 14 automatically.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts. Phase 11 opened only authorized 2023 targets after freezing the predictor. Phase 12 opened 2024 targets once after hashing forecasts and completed frozen evaluation.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }
