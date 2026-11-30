@@ -252,3 +252,11 @@ Chronological unseen-parcel evaluation remains primary. Reserve later parcel pro
 - Show historical 2023–2024 dates and observed coverage beside valuation results. Use past-only comparables where eligible. Present Phase 10 explanation as development evidence for the provisional predecessor and keep it out of individual valuations.
 - Use five-borough development-only NYC DOF aggregates for retrospective market exploration and the dated ACRIS reference for publication-cutoff queries. Suppress price cells with fewer than 20 sales. Keep all geography and chart assets local. [UI verification](../reports/ui_test_report.md)
 - Bound interactive CSV uploads to 100 rows and 256 KiB. Distinct full-input requests completed in 9.73 seconds at that limit on the verification machine. Use one local serving worker and serialize model execution for reproducible concurrent requests. [Latency samples](../reports/phase13/latency.json)
+
+## Phase 13B reliability decisions
+
+- Keep historical receipts unchanged. The Phase 10 startup check accepts exact bytes or LF/CRLF-equivalent text. Binary files still require an exact match.
+- Reject non-finite fields before caching. Report unavailable or changed local artifacts as 503.
+- Add the floor-range warning in the shared adapter, using the saved development range. Keep hash-bound Phase 11 code, estimates and intervals unchanged.
+- Keep the global intervals. Existing Q4 2023 comparisons are exploratory, and any replacement needs unused evaluation data. [Reliability report](../reports/phase13b/MODEL_RELIABILITY_REPORT.md)
+- Keep startup blocked when the comparable reference is missing. The offline model setup is for tests only.

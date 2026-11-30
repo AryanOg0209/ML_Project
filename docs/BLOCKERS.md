@@ -86,3 +86,7 @@ Phase 12 opened the final targets after committing the frozen prediction receipt
 ## Phase 13 operating scope
 
 Local serving requires the verified development Parquets and dated ACRIS reference, which live outside Git. Both modes use historical 2023–2024 inputs. Comparable retrieval depends on dated evidence and parcel identity, with no coverage for Staten Island in the reference. Phase 14 awaits authorization. [Web API](API_CONTRACT.md) · [UI verification](../reports/ui_test_report.md)
+
+## Phase 13B: external data required
+
+**Status: BLOCKED.** This checkout lacks `comparable_reference.parquet`, so predictions cannot start. Seventeen tests fail at missing external inputs. Restore the files from the verified project machine, check their hashes, then rerun the full suite. [Restoration manifest](../reports/phase13b/restoration_manifest.csv) · [Test report](../reports/phase13b/END_TO_END_TEST_REPORT.md)
