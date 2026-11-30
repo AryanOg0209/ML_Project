@@ -1,6 +1,8 @@
 # Predicting Real Estate Prices — CasaCast
 
-<p class="authors"><b>Submitted by:</b><br>Hemant Jagnani — BT2024226<br>Surya Karthik — BT2024230<br>Aryan Malik — BT2024006<br>Aangir Doshi — BT2024078</p>
+<p class="authors"><b>Problem ID:</b> PID 7 (Real Estate Price Prediction) &nbsp;|&nbsp; <b>Team:</b> Nexus<br><b>GitHub:</b> <a href="https://github.com/AryanOg0209/ML_Project">https://github.com/AryanOg0209/ML_Project</a></p>
+
+<p class="authors"><b>Submitted by:</b><br>Hemant Jagnani — BT2024226 &nbsp;|&nbsp; Surya Karthik — BT2024230<br>Aryan Malik — BT2024006 &nbsp;|&nbsp; Aangir Doshi — BT2024078</p>
 
 ## Abstract
 
@@ -22,11 +24,11 @@ Root mean squared logarithmic error (RMSLE) is the main selection measure becaus
 
 Our first prototype used the Ames Housing data [2]. With 2,930 sales, it was far below the required 100,000 records, and the project brief does not allow it as the main dataset. We also considered England and Wales, but the price data had few property features and the matching energy certificates had access restrictions. NYC was a better choice because its sales and property records share the ten-digit Borough-Block-Lot (BBL) parcel number. All Ames work is kept separate and is not used in the results below.
 
-NYC Department of Finance sales files [3] for 2019–2024 contain {{raw}} records. We matched them to nine archived releases of the city's PLUTO land-use data [4]. For each sale, we used a release already public by that date, not the latest one. Tract-level features came from American Community Survey (ACS) five-year editions [5], also matched by publication date. Deed records from ACRIS [6] provided publication dates for comparable sales. We examined mortgage rates but did not use them because their full release history could not be verified. Distances to amenities and interior condition were not available in the final data.
+NYC Department of Finance sales files [3] for 2019–2024 contain {{raw}} records. We matched them to nine archived releases of the city's PLUTO land-use data [4]. For each sale, we used a release already public by that date, not the latest one. Tract-level features came from American Community Survey (ACS) five-year editions [5], also matched by publication date. Deed records from ACRIS [6] provided publication dates for comparable sales. We examined mortgage rates but did not use them because their full release history could not be verified. Distances to amenities and interior condition were not available in the final data. These government sources are public, and the project records their terms. Dates, missing fields and later corrections still limit their quality. Links are listed after the references.
 
 ### 2.2 Cleaning and final population
 
-Restricting the data to one- to three-family homes left {{scope}} records. We removed {{price_drop}} records below $10,000 because many appeared to be nominal transfers. This rule does not prove that a sale was at arm's length, and it uses the sale price itself. It was applied to every year, including {{price_drop24}} records from 2024. The results therefore apply only to sales of at least $10,000. We checked for duplicates, unmatched parcels and invalid areas, unit counts, construction years and zoning codes. We did not remove expensive homes simply for being expensive. The final {{features}} features comprise {{n_pluto}} PLUTO, {{n_acs}} ACS, {{n_engineered}} engineered and {{n_calendar}} calendar feature. No random sampling was used; all eligible records were kept.
+Restricting the data to one- to three-family homes left {{scope}} records. We removed {{price_drop}} records below $10,000 because many appeared to be nominal transfers. This rule does not prove that a sale was at arm's length, and it uses the sale price itself. It was applied to every year, including {{price_drop24}} records from 2024. The results therefore apply only to sales of at least $10,000. We checked for duplicates, unmatched parcels and invalid areas, unit counts, construction years and zoning codes. We did not remove expensive homes simply for being expensive. The final {{features}} features comprise {{n_pluto}} PLUTO, {{n_acs}} ACS, {{n_engineered}} engineered and {{n_calendar}} calendar feature. Areas are in square feet, lengths in feet and coordinates in degrees. Among the other features, {{n_share}} are shares and {{n_cat}} are categories. No random sampling was used; all eligible records were kept.
 
 <p class="caption"><b>Table 1.</b> Cleaned sales and the active data after separating repeated properties.</p>
 
@@ -34,15 +36,15 @@ Restricting the data to one- to three-family homes left {{scope}} records. We re
 
 A property sold in more than one period could reveal its earlier price to a later test. We therefore removed {{purged}} earlier records whose parcel appeared in a later period. This left {{active}} active records, while all {{clean}} cleaned records remain documented. Repeat sales within the same period were kept.
 
-Data retention was uneven. After the eligibility, duplicate and match checks, the final cleaning stage kept {{keep2019}} of 2019 sales and {{keep2024}} of 2024 sales, compared with {{keep_lo}}–{{keep_hi}} in other years. Missing or outdated core property data removed {{stale2019}} records from 2019 and {{stale2024}} from 2024. We did not relax the rule to gain records, but selection bias cannot be ruled out. Only {{q3}} test sales are from the third quarter of 2024.
+Data retention was uneven. After the eligibility, duplicate and match checks, the final cleaning stage kept {{keep2019}} of 2019 sales and {{keep2024}} of 2024 sales, compared with {{keep_lo}}–{{keep_hi}} in other years. Missing or outdated core property data removed {{stale2019}} records from 2019 and {{stale2024}} from 2024. We did not relax the rule to gain records, but selection bias cannot be ruled out. Cleaned sales numbered {{rows2019}} in 2019, {{rows2020}} in 2020, {{rows2021}} in 2021, {{rows2022}} in 2022, {{rows2023}} in 2023 and {{rows2024}} in 2024. Only {{q3}} test sales are from the third quarter of 2024.
 
 ### 2.3 Price distribution and market change
 
-Prices from 2019–2022 were strongly right-skewed: the median was {{median_price}}, the mean {{mean_price}} and the maximum {{max_price}}. Skewness fell from {{skew_raw}} in dollars to {{skew_log}} after a log transformation and {{skew_bc}} after a Box-Cox transformation. The median rose from {{med19}} in 2019 to {{med22}} in 2022 (Figure 1). Models trained on earlier sales can therefore underestimate later prices. Price levels also differ greatly by borough, with few but expensive sales in Manhattan.
+Prices from 2019–2022 were strongly right-skewed: the median was {{median_price}}, the mean {{mean_price}} and the maximum {{max_price}}. Skewness fell from {{skew_raw}} in dollars to {{skew_log}} after a log transformation and {{skew_bc}} after a Box-Cox transformation. The median rose from {{med19}} in 2019 to {{med22}} in 2022 (Figure 1). Models trained on earlier sales can therefore underestimate later prices. We did not adjust prices with an index because its release history would also need checking. Sale month is a feature, but it captures only seasonality, not long-term price growth. Across 2020–2022, {{busy_month}} had the most cleaned sales ({{busy_rows}}) and {{quiet_month}} the fewest ({{quiet_rows}}). This period includes the pandemic, so it may not show a normal seasonal pattern. Manhattan has few sales but by far the highest median price.
 
 ![](figures/eda.png)
 
-<p class="caption"><b>Figure 1.</b> Price distribution and market trend. Panel (a) uses cleaned 2019–2022 sales; panel (b) uses candidate sales before the final data-freshness check. Prices are not adjusted for inflation.</p>
+<p class="caption"><b>Figure 1.</b> Price distribution and market trend. Panels (a) and (c) use cleaned 2019–2022 sales; panel (b) uses candidate sales before the final data-freshness check. Prices are not adjusted for inflation.</p>
 
 ## 3. Preprocessing and Leakage Prevention
 
@@ -163,15 +165,17 @@ Figure 1 shows why the target needed transformation and why time matters. Figure
 
 We changed the 2022 inputs without retraining the models. With 30% of values randomly missing, RMSLE changed by {{rb_miss_stack}} for the five-model stack, {{rb_miss_gbm}} for Gradient Boosting, {{rb_miss_cat}} for CatBoost and {{rb_miss_ridge}} for Ridge. With 20% numeric noise, the changes were {{rb_noise_stack}}, {{rb_noise_gbm}}, {{rb_noise_cat}} and {{rb_noise_ridge}}, respectively. Ridge RMSLE reached {{rb_ridge_noise}}. Small changes on its transformed scale can become very large in dollars (Figure 4). When building area was missing, the stack's RMSLE changed by {{rb_area}}. Hiding ACS data from the trained stack changed it by {{rb_acs}}. This does not contradict the ablation result: a model trained to use a feature may fail when it disappears, while a model trained without it can learn another pattern.
 
+LightGBM's mean RMSLE was {{geo_spatial_block_groupkfold}} on held-out blocks, but {{geo_leave_borough_out}} when a whole borough was held out. For unseen boroughs in 2022, it was {{geo_man}} in Manhattan and {{geo_bk}} in Brooklyn. The model works much better near areas it has seen, so it cannot be assumed to work in another city. Gradient Boosting improved from {{lc_gbm_small}} with {{lc_small_n}} training sales to {{dev_gbm}} with all training sales. However, training on only the newest 25% of sales improved LightGBM from {{dev_lightgbm}} to {{lc_lgb}} and Ridge from {{dev_ridge}} to {{lc_ridge}}. More data can help, but older data may no longer reflect the market.
+
 ![](figures/robustness.png)
 
 <p class="caption"><b>Figure 4.</b> Effect of missing values and numeric noise on 2022 RMSLE. Panel (b) uses a log scale. The stack is the earlier five-model version.</p>
 
-LightGBM's mean RMSLE was {{geo_spatial_block_groupkfold}} on held-out blocks, but {{geo_leave_borough_out}} when a whole borough was held out. For unseen boroughs in 2022, it was {{geo_man}} in Manhattan and {{geo_bk}} in Brooklyn. The model works much better near areas it has seen, so it cannot be assumed to work in another city. Gradient Boosting improved from {{lc_gbm_small}} with {{lc_small_n}} training sales to {{dev_gbm}} with all training sales. However, training on only the newest 25% of sales improved LightGBM from {{dev_lightgbm}} to {{lc_lgb}} and Ridge from {{dev_ridge}} to {{lc_ridge}}. More data can help, but older data may no longer reflect the market.
-
 ### 7.2 Error analysis
 
 Table 6 reports the final model's 2024 errors. Actual price groups are used only for diagnosis, since the actual price would not be known at prediction time. RMSLE was {{tail_lo}} for the lowest-priced 1% and {{tail_hi}} for the highest-priced 1%; MdAPE for the latter was {{tail_hi_mdape}}. Very low recorded prices may be unusual transfers, but the data cannot confirm this. For luxury homes, missing condition details, few similar sales and tree averaging are plausible causes of underestimation. They were not tested separately.
+
+The weaknesses also differ by model. For 2024 sales above $2 million, RMSLE was {{lux_top5}} for the five-model stack, {{lux_boost4}} for the four-booster stack, {{lux_final}} for the final model, {{lux_gbm}} for Gradient Boosting and {{lux_ada}} for AdaBoost. The final model was therefore not the best for luxury homes. For sales at or below $25,000, every model had a very high error: RMSLE was {{low_ada}} for AdaBoost, {{low_comp}} for comparable sales and {{low_final}} for the final model. The data does not identify distressed sales, so these groups cannot be used to measure distressed-sale accuracy.
 
 <p class="caption"><b>Table 6.</b> Final-model errors and nominal 80% interval coverage in 2024. Limited coverage is for the limited-input model.</p>
 
@@ -181,13 +185,13 @@ Queens and Staten Island had the highest coverage, while Brooklyn and especially
 
 ### 7.3 Efficiency and interpretability
 
-<p class="caption"><b>Table 7.</b> Development computing costs, measured on one Windows computer with two threads. Prediction is the median time for one home.</p>
+Table 7 compares development costs. LightGBM trained fastest among the boosting models, while Gradient Boosting was the most accurate single model. Replacing the five-model stack with four boosters reduced its size by {{size_cut}} and increased RMSLE by {{size_cost}}. These costs are for the development models, not the final model. The choice depends on whether accuracy, speed or storage matters most.
+
+<p class="caption"><b>Table 7.</b> Development computing costs, measured on one Windows computer with two threads. Prediction is the median per home.</p>
 
 {{table:efficiency}}
 
-LightGBM trained fastest among the boosting models, while Gradient Boosting was the most accurate single model. Replacing the five-model stack with four boosters reduced its size by {{size_cut}} and increased RMSLE by {{size_cost}}. These costs are for the development models, not the final model. The choice depends on whether accuracy, speed or storage matters most.
-
-Feature importance was measured by shuffling feature groups in the earlier five-model stack. The resulting increases in RMSLE were {{im_size}} for size, {{im_acs}} for ACS data and {{im_loc}} for coordinates. We also checked SHAP values [16] and how predictions changed with building area, land area, age and location. Estimates generally rose with building area, as expected, but the effects of location and age were not simple straight lines. These results describe patterns learned by an earlier model. They do not show cause and effect or explain individual predictions from the final model. Together, the feature, visualisation, efficiency, robustness, error and interpretability studies address all six optional analyses; at least three were required.
+Feature importance was measured by shuffling feature groups in the earlier five-model stack. The resulting increases in RMSLE were {{im_size}} for size, {{im_acs}} for ACS data and {{im_loc}} for coordinates. We also checked SHAP values [16] and how predictions changed with building area, land area, age and location. As building area increased from {{pdp_from}} to {{pdp_to}} square feet, the partial-dependence estimate for the median price rose from {{pdp_low}} to {{pdp_high}}. This agrees with the expected value of extra space, although the effects of location and age were not simple straight lines. These results describe patterns learned by an earlier model. They do not show cause and effect or explain individual predictions from the final model. Together, the feature, visualisation, efficiency, robustness, error and interpretability studies address all six optional analyses; at least three were required.
 
 ## 8. Final Evaluation, Uncertainty and Application
 
@@ -213,7 +217,11 @@ Without the application's warning rules, the full-input test placed {{an_above}}
 
 ### 8.3 Application
 
-The working web application uses the saved final models through a FastAPI service; a Streamlit interface uses the same prediction code. Users can enter basic or detailed property information and see an estimate, price range and warnings. If location and BBL are provided, it searches for similar sales published before the valuation date. It can also compare an entered price without changing the estimate, show past sales and a borough map, compare model results, test what-if changes and process up to 100 homes from a CSV file. Dates outside 2023–2024, unsupported property types and invalid values are rejected. Comparable-sales data excludes Staten Island and includes sales only up to December 2021, so there are fewer matches for later dates.
+The working web application uses the saved final models through a FastAPI service; a Streamlit interface uses the same prediction code. Users can enter basic or detailed property information and see an estimate, price range and warnings. If location and BBL are provided, it searches for similar sales published before the valuation date. It can also compare an entered price without changing the estimate, show past sales and a borough map, compare model results, test what-if changes and process up to 100 homes from a CSV file. Dates outside 2023–2024, unsupported property types and invalid values are rejected. Comparable-sales data excludes Staten Island and includes sales only up to December 2021, so there are fewer matches for later dates. The app runs locally; the repository contains the code, and its data must be restored separately.
+
+![](figures/app.png)
+
+<p class="caption"><b>Figure 5.</b> Estimate page in the CasaCast application, shown in greyscale.</p>
 
 ## 9. Discussion, Limitations and Conclusion
 
@@ -244,5 +252,17 @@ In conclusion, CasaCast met the dataset, modelling, analysis and application req
 15. D. Wolpert, "Stacked generalization," *Neural Networks*, 5(2), 241–259, 1992.
 16. S. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," *NeurIPS*, 30, 2017.
 17. J. Lei et al., "Distribution-free predictive inference for regression," *Journal of the American Statistical Association*, 113(523), 1094–1111, 2018.
+
+</div>
+
+## Project and Data Links
+
+<div class="refs">
+
+- **Project code:** <https://github.com/AryanOg0209/ML_Project>
+- **NYC property sales:** <https://www.nyc.gov/site/finance/property/property-annualized-sales-update.page>
+- **NYC PLUTO:** <https://data.cityofnewyork.us/d/64uk-42ks>
+- **ACRIS Master and Legals:** <https://data.cityofnewyork.us/d/bnx9-e6tj> and <https://data.cityofnewyork.us/d/8h5j-fqxa>
+- **American Community Survey:** <https://www.census.gov/programs-surveys/acs>
 
 </div>

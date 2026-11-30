@@ -134,7 +134,7 @@ def values():
     c = csv("phase11/candidate_comparison.csv")
     c = c[c["mode"].eq("full")].set_index(["candidate", "period"])
     final = "geometry_acs_reduced_no_lightgbm"
-    rows = [["Final four-model stack (Phase 11)", f"{c.rmsle[final, 'nested_oof']:.4f}", f"{c.rmsle[final, '2022_context']:.4f}",
+    rows = [["Final four-model stack", f"{c.rmsle[final, 'nested_oof']:.4f}", f"{c.rmsle[final, '2022_context']:.4f}",
              k(c.mae[final, "2022_context"]), f"{c.r2[final, '2022_context']:.3f}"]]
     rows += [[label, f"{e.nested_oof_rmsle[x]:.4f}", f"{e.v22_rmsle[x]:.4f}", k(e.v22_mae[x]), f"{e.v22_r2[x]:.3f}"]
              for x, label in labels.items()]
@@ -247,6 +247,26 @@ def values():
     iv = json.loads((ROOT / "models/nyc/phase11/interval_parameters.json").read_text())
     v["q_full"], v["q_lim"], v["n_cal"] = f"{iv['full']['global']:.3f}", f"{iv['limited']['global']:.3f}", f"{iv['full']['rows']:,}"
     v["cal_man"] = iv["full"]["borough_rows"]["manhattan"]
+    for year in range(2019, 2025):
+        v[f"rows{year}"] = f"{kept[year]:,}"
+    month = csv("phase09/temporal_monthly_stats.csv")
+    month = month[month.ym.str[:4].isin(["2020", "2021", "2022"])]
+    by_month = month.groupby(month.ym.str[5:])["count"].sum()
+    names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+             "November", "December"]
+    for key, label in (("busy", by_month.idxmax()), ("quiet", by_month.idxmin())):
+        v[key + "_month"], v[key + "_rows"] = names[int(label) - 1], f"{by_month[label]:,}"
+    units = feats.units.value_counts()
+    v["n_share"], v["n_cat"] = int(units["share"]), int(units["category"])
+    allseg = csv("final_segment_errors.csv").set_index(["model", "segment"]).rmsle
+    for key, m in (("final", "locked_ensemble"), ("top5", "stack_top5"), ("boost4", "stack_boost4"), ("gbm", "gbm"),
+                   ("ada", "adaboost"), ("comp", "comparables")):
+        v["lux_" + key], v["low_" + key] = f"{allseg[m, 'above_2m']:.3f}", f"{allseg[m, 'at_or_below_25k']:.3f}"
+    pdp = csv("phase10/pdp_ice_ale.csv").query("model == 'huber_log_stack_top5' and feature == 'bldgarea'")
+    pdp = pdp.sort_values("grid_index")
+    first, last = pdp.iloc[0], pdp.iloc[-1]
+    v["pdp_from"], v["pdp_to"] = f"{first.grid_value:,.0f}", f"{last.grid_value:,.0f}"
+    v["pdp_low"], v["pdp_high"] = usd(first.pdp_median_usd), usd(last.pdp_median_usd)
     an = csv("final_anomalies.csv").query("mode == 'full' and group == 'overall'").iloc[0]
     v["an_above"], v["an_below"] = f"{an.diagnostic_above:,}", f"{an.diagnostic_below:,}"
     return v, t
@@ -258,7 +278,7 @@ def figures():
                          "axes.spines.right": False, "hatch.linewidth": 0.6, "axes.prop_cycle": plt.cycler(color=["black"])})
 
     def save(fig, name):
-        fig.tight_layout()
+        fig.tight_layout(pad=0.3, w_pad=1)
         fig.savefig(FIG / f"{name}.png", dpi=300, facecolor="white")
         plt.close(fig)
         Image.open(FIG / f"{name}.png").convert("L").save(FIG / f"{name}.png", dpi=(300, 300))
@@ -267,19 +287,29 @@ def figures():
     prices = pd.concat([pd.read_parquet(base / ("train" if y < 2022 else "validation") / f"{y}_targets.parquet",
                                         columns=["sale_price"]) for y in range(2019, 2023)]).sale_price
     q = csv("phase03/quarterly_market.csv")
-    fig, ax = plt.subplots(1, 2, figsize=(6.7, 2.05))
+    facts = pd.concat([pd.read_parquet(base / ("train" if y < 2022 else "validation") / f"{y}_targets.parquet")
+                       for y in range(2019, 2023)])
+    roles = pd.read_parquet(ROOT / "data/splits/phase04/verified/manifest.parquet",
+                            columns=["transaction_id", "borough_name"], filters=[("sale_year", "<=", 2022)])
+    boro = facts.merge(roles, on="transaction_id", validate="one_to_one").groupby("borough_name").sale_price.median() / 1e6
+    boro = boro.sort_values()
+    fig, ax = plt.subplots(1, 3, figsize=(6.9, 1.7), gridspec_kw={"width_ratios": [1, 1.1, 1]})
     ax[0].hist(np.log10(prices), bins=70, color="0.6", edgecolor="0.3", linewidth=0.2)
     ax[0].axvline(np.log10(prices.median()), color="black", ls="--", lw=1)
-    ax[0].set(xlabel="log10 sale price (USD)", ylabel="Sales", title="(a) Price distribution, 2019–2022")
+    ax[0].set(xlabel="log10 sale price (USD)", ylabel="Sales", title="(a) Sale prices")
     ax[1].plot(range(len(q)), q["median"] / 1000, "k-o", ms=3, lw=1)
-    ax[1].set_xticks(range(0, len(q), 4), [f"{a}Q{b}" for a, b in zip(q.sale_year[::4], q.quarter[::4])])
-    ax[1].set(ylabel="Median price ($ thousands)", title="(b) Quarterly median price")
+    ax[1].set_xticks(range(0, len(q), 4), [str(a) for a in q.sale_year[::4]])
+    ax[1].set(ylabel="Median price ($ thousands)", title="(b) Median by quarter")
+    ax[2].barh([x.replace("_", " ").title() for x in boro.index], boro, color="0.6", edgecolor="black", lw=.5)
+    for i, value in enumerate(boro):
+        ax[2].text(value + .08, i, f"{value:.2f}", va="center", fontsize=8)
+    ax[2].set(xlabel="Median ($ millions)", title="(c) Median by borough", xlim=(0, boro.max() * 1.2))
     save(fig, "eda")
 
     a = csv("ablation_groups.csv").query("partition == 'independent_2022'").set_index(["model", "condition"]).rmsle
     conds = {"minus_size_and_units": "Size", "minus_location_coords": "Location", "minus_acs_tract_context": "Census",
              "minus_location_and_acs": "Location\n+ Census", "minus_zoning": "Zoning", "minus_engineered_ratios": "Area\nratios"}
-    fig, ax = plt.subplots(1, 2, figsize=(6.7, 2.3), gridspec_kw={"width_ratios": [1.5, 1]})
+    fig, ax = plt.subplots(1, 2, figsize=(6.7, 1.9), gridspec_kw={"width_ratios": [1.5, 1]})
     for i, (m, hatch, shade) in enumerate((("ridge", "///", "white"), ("lightgbm", "", "0.65"), ("gbm", "", "0.15"))):
         ax[0].bar(np.arange(len(conds)) + (i - 1) * .27, [a[m, c] - a[m, "full_59"] for c in conds], .27,
                   hatch=hatch, color=shade, edgecolor="black", lw=.5, label=NAMES[m])
@@ -297,7 +327,7 @@ def figures():
     save(fig, "ablation")
 
     ro = csv("robustness.csv").astype({"perturbation_level": str})
-    fig, ax = plt.subplots(1, 2, figsize=(6.7, 2.05))
+    fig, ax = plt.subplots(1, 2, figsize=(6.7, 1.7))
     style = (("huber_log_stack_top5", "Five-model stack", "-", "o"), ("gbm", "Gradient Boosting", "--", "^"),
              ("catboost", "CatBoost", "-.", "D"), ("ridge", "Ridge", ":", "s"))
     for j, (kind, title) in enumerate((("random_missingness", "(a) Random missing values"), ("numeric_noise", "(b) Numeric noise"))):

@@ -22,27 +22,29 @@ import evidence
 
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent / "final_report"
-NAME = "CasaCast_Final_Report"
+NAME = "PID7_Nexus"  # <Problem ID>_<Team Name>
 MAX_PAGES = 9
 CSS = """
-@page { size: A4; margin: 17mm 18mm 17mm 18mm; }
-body { font-family: 'Times New Roman', serif; font-size: 11pt; line-height: 1.14; color: #000; margin: 0; }
+@page { size: A4; margin: 14mm 17mm 15mm 17mm; }
+body { font-family: 'Times New Roman', serif; font-size: 10.8pt; line-height: 1.1; color: #000; margin: 0; }
 h1 { font-size: 16pt; text-align: center; margin: 0 0 4pt; }
-h2 { font-size: 12.5pt; margin: 8pt 0 3pt; break-after: avoid; }
-h3 { font-size: 11pt; margin: 6pt 0 2pt; break-after: avoid; }
-p { margin: 0 0 4.5pt; text-align: justify; hyphens: auto; orphans: 2; widows: 2; }
-p.authors { text-align: center; line-height: 1.15; margin-bottom: 5pt; }
+h2 { font-size: 12.3pt; margin: 6pt 0 2pt; break-after: avoid; }
+h3 { font-size: 10.8pt; margin: 4pt 0 1.5pt; break-after: avoid; }
+p { margin: 0 0 3.6pt; text-align: justify; hyphens: auto; orphans: 2; widows: 2; }
+p.authors { text-align: center; line-height: 1.15; margin-bottom: 3pt; }
+a { color: #000; overflow-wrap: anywhere; }
+img[src$="app.png"] { width: 92mm; border: .5pt solid #777; }
 p.caption { font-size: 9.3pt; text-align: center; margin: 3pt 0 4pt; line-height: 1.08; }
 p.caption:has(+ table) { break-after: avoid; }
 p:has(> img) { text-align: center; margin: 2pt 0 0; break-after: avoid; }
 p.equation { text-align: center; font-size: 10pt; margin: 3pt 0 5pt; }
 img { max-width: 100%; }
 .pair { display: flex; justify-content: center; align-items: center; gap: 4mm; break-after: avoid; }
-.pair img { height: 60mm; }
-table { border-collapse: collapse; width: 100%; margin: 0 0 6pt; font-size: 9pt; line-height: 1.07; break-inside: avoid;
+.pair img { height: 50mm; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 4pt; font-size: 9pt; line-height: 1.04; break-inside: avoid;
   border-top: 1pt solid #000; border-bottom: 1pt solid #000; }
-th { border-bottom: .6pt solid #000; } th, td { padding: 1pt 3.5pt; } th:first-child { text-align: left; }
-.refs ol { margin: 0; padding-left: 18pt; font-size: 9.2pt; line-height: 1.07; } .refs li { margin: 0 0 1pt; }
+th { border-bottom: .6pt solid #000; } th, td { padding: .6pt 3.5pt; } th:first-child { text-align: left; }
+.refs ol, .refs ul { margin: 0; padding-left: 18pt; font-size: 9.2pt; line-height: 1.07; } .refs li { margin: 0 0 1pt; }
 """
 
 
@@ -88,7 +90,7 @@ def docx(page_html):
     s.page_width, s.page_height = Mm(210), Mm(297)
     s.left_margin = s.right_margin = Mm(18)
     s.top_margin = s.bottom_margin = Mm(16)
-    for style, size in (("Normal", 11), ("Title", 16), ("Heading 1", 12.5), ("Heading 2", 11), ("List Number", 9.2)):
+    for style, size in (("Normal", 10.8), ("Title", 16), ("Heading 1", 12.5), ("Heading 2", 11), ("List Number", 9.2), ("List Bullet", 9.2)):
         st = doc.styles[style]
         st.font.name, st.font.size, st.font.color.rgb = "Times New Roman", Pt(size), RGBColor(0, 0, 0)
         fonts = st.element.get_or_add_rPr().get_or_add_rFonts()
@@ -98,7 +100,7 @@ def docx(page_html):
         for key in ("w:ascii", "w:hAnsi", "w:eastAsia", "w:cs"):
             fonts.set(qn(key), "Times New Roman")
         st.paragraph_format.space_after, st.paragraph_format.space_before = Pt(3), Pt(5 if "Heading" in style else 0)
-        st.font.bold = style not in {"Normal", "List Number"}
+        st.font.bold = style not in {"Normal", "List Number", "List Bullet"}
     for border in doc.styles["Title"].element.iter(qn("w:pBdr")):
         border.getparent().remove(border)
         break
@@ -142,12 +144,12 @@ def docx(page_html):
                 par = doc.add_paragraph()
                 par.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 for img in el.find_all("img"):
-                    par.add_run().add_picture(str(SRC / img["src"]), height=Mm(58))
+                    par.add_run().add_picture(str(SRC / img["src"]), height=Mm(50))
                     par.add_run("  ")
             elif el.name == "div":
                 walk(el)
             elif el.name == "p" and el.find("img"):
-                doc.add_picture(str(SRC / el.img["src"]), width=Mm(170))
+                doc.add_picture(str(SRC / el.img["src"]), width=Mm(92 if el.img["src"].endswith("app.png") else 170))
                 doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
                 doc.paragraphs[-1].paragraph_format.keep_with_next = True
             elif el.name == "p":
@@ -157,9 +159,9 @@ def docx(page_html):
                 par.alignment = WD_ALIGN_PARAGRAPH.CENTER if kind else WD_ALIGN_PARAGRAPH.JUSTIFY
                 following = el.find_next_sibling()
                 par.paragraph_format.keep_with_next = bool(kind == "caption" and following and following.name == "table")
-            elif el.name == "ol":
+            elif el.name in ("ol", "ul"):
                 for item in el.find_all("li"):
-                    runs(doc.add_paragraph(style="List Number"), item)
+                    runs(doc.add_paragraph(style="List Number" if el.name == "ol" else "List Bullet"), item)
             elif el.name == "table":
                 rows = el.find_all("tr")
                 grid = doc.add_table(len(rows), len(rows[0].find_all(["th", "td"])))
