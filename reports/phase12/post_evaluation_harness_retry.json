@@ -1,0 +1,7 @@
+{
+  "initial_result": "1 failed, 221 passed, 4 warnings, 15 subtests passed in 17.77s",
+  "failed_assertion": "Phase 00's state schema test admitted only the two pre-evaluation states",
+  "resolution": "Validate the masterplan OPENED and EVALUATED transitions against the protocol and pre-target prediction receipt",
+  "prediction_or_result_changed": false,
+  "target_store_reopened": false
+}

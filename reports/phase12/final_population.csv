@@ -1,0 +1,16 @@
+borough_name,property_type,rows
+bronx,single_family,387
+bronx,three_family,216
+bronx,two_family,511
+brooklyn,single_family,969
+brooklyn,three_family,489
+brooklyn,two_family,1490
+manhattan,single_family,52
+manhattan,three_family,21
+manhattan,two_family,43
+queens,single_family,2573
+queens,three_family,269
+queens,two_family,1415
+staten_island,single_family,1376
+staten_island,three_family,19
+staten_island,two_family,543

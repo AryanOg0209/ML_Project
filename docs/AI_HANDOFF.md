@@ -4,7 +4,7 @@
 
 Use the phase ledger for the current checkpoint and authorization boundary. [Phase ledger](PROJECT_STATE.json) · [Implementation masterplan](IMPLEMENTATION_MASTERPLAN.md) · [Prediction contract](PREDICTION_CONTRACT.md) · [Decisions](DECISIONS.md) · [Blockers](BLOCKERS.md)
 
-Phase 11 froze a four-model stack with inconsistent lot dimensions masked and a dedicated limited-input GBM. The 2023 Q4 forward check measured 80.85% full-mode and 80.49% limited-mode coverage against an 80% nominal level. Full-mode coverage for sales over $2 million was 51.71%. Phase 12 requires explicit authorization. The 2024 final-test targets remain sealed. [Phase 11 verification](../reports/phases/phase_11.md) · [Predictor lock](../reports/selection_lock.json) · [Inference contract](INFERENCE_CONTRACT.md)
+Phase 12 evaluated the locked predictor and 18 comparators on 10,373 frozen 2024 transactions. The full predictor measured 0.46605 RMSLE and $263,626 MAE. At an 80% nominal level, coverage was 77.72% for full inputs and 76.63% for limited inputs. The original predictor and interval parameters remain locked. The 2024 target set has been evaluated and is unavailable for further tuning. Phase 13 requires explicit authorization. [Final evaluation](../reports/final_evaluation.md) · [Predictor lock](../reports/selection_lock.json) · [Inference contract](INFERENCE_CONTRACT.md)
 
 ## Historical Phase 02B handoff
 

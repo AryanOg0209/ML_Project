@@ -42,9 +42,21 @@ class Phase00HarnessTests(unittest.TestCase):
         
         self.assertEqual(state.get("plan_version"), "1.0")
         self.assertIn("active_phase", state)
-        self.assertIn(state.get("final_test_status"), {"SEALED", "RESERVED_OPERATIONAL_ACCESS_RECORDED"})
-        if state["final_test_status"] == "RESERVED_OPERATIONAL_ACCESS_RECORDED":
+        final_status = state.get("final_test_status")
+        self.assertIn(final_status, {"SEALED", "RESERVED_OPERATIONAL_ACCESS_RECORDED", "OPENED", "EVALUATED"})
+        if final_status == "RESERVED_OPERATIONAL_ACCESS_RECORDED":
             self.assertTrue(state.get("final_test_access_audit"))
+        if final_status in {"OPENED", "EVALUATED"}:
+            ledger = ROOT / "reports" / "phase12"
+            access = json.loads((ledger / "target_access.json").read_text(encoding="utf-8"))
+            receipt = json.loads((ledger / "prediction_lock.json").read_text(encoding="utf-8"))
+            self.assertEqual(access["status"], final_status)
+            self.assertEqual(access["protocol_sha256"], receipt["protocol_sha256"])
+            self.assertEqual(access["prediction_sha256"], receipt["sha256"])
+            self.assertLess(receipt["created_at_utc"], access["at_utc"])
+            self.assertFalse(receipt["targets_opened"])
+            if final_status == "EVALUATED":
+                self.assertRegex(access["joined_sha256"], r"^[0-9a-f]{64}$")
         
         phases = state.get("phases", {})
         for i in range(15):

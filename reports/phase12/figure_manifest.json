@@ -1,0 +1,16 @@
+[
+  {
+    "path": "reports/phase12/figures/observed_vs_predicted.png",
+    "sha256": "5241331921261abe3328a82a835b2551bcc629484e1e2a1311908ddeea0e82c7",
+    "input_rows": 10373,
+    "displayed_rows": 10152,
+    "method": "24\u00d724 log-price bins, count \u22655"
+  },
+  {
+    "path": "reports/phase12/figures/quarterly_residuals.png",
+    "sha256": "26d20ba73845b3d107422cf6a5da2820a851863dc0a46a3353257b874cd8cb79",
+    "input_rows": 10373,
+    "method": "Quarter-level median residual",
+    "backing_table": "reports/final_segment_errors.csv"
+  }
+]

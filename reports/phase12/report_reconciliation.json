@@ -1,0 +1,19 @@
+{
+  "prediction_sha256": "939d2caff005cb3d443399cbaaa580338a858d27c7ca7c3fd85ca9797fffea5f",
+  "joined_private_sha256": "747abbae0f2812e203022ead131aff62634727ad2c68f916e534adac10d4430e",
+  "report_hashes": {
+    "final_anomalies.csv": "703a89ee94310bcd69a2754120cee544a93dd8b680af14b85079cdfafd3c2632",
+    "final_benchmark.csv": "2d632f79a55de4ac21835278cb474766e3e9f4309930850577998d7ae27d5dc1",
+    "final_interval_coverage.csv": "78e75a7ec9c2a1b74dcf0c568af455347efa0a51d0d1802cee3570d80bb32efb",
+    "final_segment_errors.csv": "c1cd256f8c8d8ef706563df28c68f51a9dfde60c0507186c7b45f8425e88c1f1",
+    "phase12/comparable_support.csv": "96cb07134cc5bfa544927b6372321204779d1fa3c5e05bab19d04e54dc9f24cd",
+    "phase12/final_population.csv": "e3e40bd4c4d4d38d2d40fcf3e0c4cc6a97909724be2a585a940573785e06b15a",
+    "phase12/paired_comparisons.csv": "03a0db9a50dd856f7431ed620e3a599d0084a0c92be4fc626562aed77c691b50",
+    "phase12/temporal_comparison.csv": "d52ba4eb0586abfdf1ed1b7bc9934e2dc0268a7fb742f4397e717674a6b290cd",
+    "phase12/warning_counts.csv": "8c3111b61a9884999d5800f90bf20c0d135275ffa87e0b43eab949776db688a7",
+    "phase12/figures/observed_vs_predicted.png": "5241331921261abe3328a82a835b2551bcc629484e1e2a1311908ddeea0e82c7",
+    "phase12/figures/quarterly_residuals.png": "26d20ba73845b3d107422cf6a5da2820a851863dc0a46a3353257b874cd8cb79"
+  },
+  "all_generated_tables_and_figures_match": true,
+  "target_store_reopened": false
+}
