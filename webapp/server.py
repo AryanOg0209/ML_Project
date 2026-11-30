@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from webapp.nyc_service import (
-    ArtifactUnavailable, BATCH_MAX_BYTES, BOROUGHS, FIGURES, REPORTS, ROOT, TYPES, SweepInput, ValuationInput, WebValuation,
+    ArtifactUnavailable, BATCH_MAX_BYTES, BOROUGHS, FIGURES, MARKET_YEARS, REPORTS, ROOT, TYPES, SweepInput, ValuationInput, WebValuation,
     csv_results, evidence, format_error, get_product, records, report_table, template,
 )
 
@@ -38,7 +38,7 @@ def product():
     try:
         return get_product()
     except Exception as exc:
-        raise HTTPException(503, "Verified valuation artifacts are unavailable in this checkout.") from exc
+        raise HTTPException(503, "Required app files are missing or have changed.") from exc
 
 
 @app.exception_handler(RequestValidationError)
@@ -51,7 +51,7 @@ async def request_error(_: Request, exc: RequestValidationError):
 @app.exception_handler(FileNotFoundError)
 async def artifact_error(_: Request, exc: Exception):
     log.error("A required local artifact is unavailable", exc_info=exc)
-    return JSONResponse({"detail": "Verified research artifacts are unavailable in this checkout."}, status_code=503)
+    return JSONResponse({"detail": "Required result files are missing or have changed."}, status_code=503)
 
 
 @app.middleware("http")
@@ -126,7 +126,7 @@ def sweep(payload: SweepInput):
 
 
 @app.get("/api/market")
-def market(year: int | None = Query(None, ge=2019, le=2022), borough: str | None = None,
+def market(year: int | None = Query(None, ge=MARKET_YEARS[0], le=MARKET_YEARS[1]), borough: str | None = None,
            property_type: str | None = None, published_by: date | None = None):
     if borough is not None and borough not in BOROUGHS:
         raise HTTPException(422, "Choose one of the five NYC boroughs.")
@@ -141,8 +141,11 @@ def market(year: int | None = Query(None, ge=2019, le=2022), borough: str | None
 @app.get("/api/benchmark")
 def benchmark(view: Literal["final", "development"] = "final", segment: str | None = None):
     if view == "development":
-        rows = records(report_table("temporal"))
-        return {"period": "2022 development comparison", "rows": rows, "currency": "USD"}
+        table = report_table("temporal")
+        year = min(column[-4:] for column in table if column.startswith("rmsle_"))
+        rows = records(table.rename(columns={
+            f"rows_{year}": "rows", f"rmsle_{year}": "rmsle", f"mae_{year}_usd": "mae"}))
+        return {"period": f"{year} validation sales", "rows": rows, "currency": "USD"}
     if segment:
         items = report_table("segments")
         chosen = items[items.segment.eq(segment)]

@@ -36,6 +36,12 @@ FIELDS = {"lotarea": "Lot area", "bldgarea": "Building area", "yearbuilt": "Year
           "residential_floor_share": "Residential floor share", "comarea": "Commercial floor area"}
 SWEEPS = {"bldgarea": ("Building area", 200, 20000), "lotarea": ("Lot area", 250, 50000),
           "numfloors": ("Floors", 1, 6), "unitsres": ("Residential units", 1, 3)}
+# Input limits shown by the form. The locked predictor enforces its own checks.
+FIELD_LIMITS = {"latitude": (40.4, 41.0), "longitude": (-74.3, -73.65), "yearbuilt": (1600, None),
+                "unitsres": (1, 3), "residential_floor_share": (0, 1)}
+WHOLE_NUMBERS = {"yearbuilt", "unitsres", "numbldgs"}
+MARKET_YEARS = (2019, 2022)
+MARKET_CUTOFFS = (date(2019, 1, 1), date(2024, 12, 31))
 BATCH_MAX_ROWS = 100
 BATCH_MAX_BYTES = 262144
 REPORT_FILES = {
@@ -46,8 +52,8 @@ REPORT_FILES = {
     "definitions": "phase03/canonical_schema.csv",
 }
 FIGURES = {
-    "prices": ("phase12/figures/observed_vs_predicted.png", "2024 observed prices versus locked estimates"),
-    "residuals": ("phase12/figures/quarterly_residuals.png", "Median signed error by 2024 quarter"),
+    "prices": ("phase12/figures/observed_vs_predicted.png", "Real sale prices compared with estimates"),
+    "residuals": ("phase12/figures/quarterly_residuals.png", "Typical difference between estimates and sale prices, by quarter"),
 }
 CSV_HEAD = ("input_id", "valuation_date", "borough", "property_type", "mode", "source_available_on",
             "bbl", "observed_price_usd", "observed_price_kind", "currency", "area_unit")
@@ -213,9 +219,9 @@ class Product:
         if obj.run_id and obj.run_id != self.lock["lock_sha256"]:
             raise ValueError("The requested model version is unavailable")
         if not date(2023, 1, 1) <= obj.valuation_date <= date.fromisoformat(self.bundle.rules["maximum_valuation_date"]):
-            raise ValueError("Unsupported valuation date. Choose a historical date from 2023 or 2024.")
+            raise ValueError(f"Choose a date from 2023-01-01 to {self.bundle.rules['maximum_valuation_date']}.")
         if obj.mode == "full" and set(obj.fields) - set(self.input_fields):
-            raise ValueError("Full mode accepts documented source fields only")
+            raise ValueError("One or more details are not supported")
         fields = {}
         for key, value in obj.fields.items():
             if value is None:
@@ -225,7 +231,7 @@ class Product:
                 raise ValueError(f"{key} must be a number or documented code")
             if key in self.options:
                 if str(value) not in self.options[key]:
-                    raise ValueError(f"{FIELDS.get(key, key)} uses an unknown code. Leave it blank if unknown.")
+                    raise ValueError(f"{FIELDS.get(key, key)} has an option we do not recognize. Leave it blank if you are not sure.")
                 fields[key] = str(value)
             elif key in self.input_fields:
                 if not isinstance(value, (int, float)) or not math.isfinite(value):
@@ -299,32 +305,47 @@ class Product:
             "mode": "limited", "fields": typical,
         }
         coverage = report_table("coverage")
+        quarters = coverage.loc[coverage.group.eq("quarter"), "segment"]
+        reference = self.bundle.comparables.reference
         return {
+            "evaluation_year": int(quarters.str[:4].max()), "validation_year": int(market.sale_year.max()),
+            "market_years": sorted(int(year) for year in market.sale_year.unique()),
+            "market_cutoffs": [day.isoformat() for day in MARKET_CUTOFFS],
+            "support": self.bundle.support_policy,
+            "comparables": {"last_sale": reference.sale_date.max().date().isoformat(),
+                            "boroughs": sorted(reference.borough_name.unique()),
+                            "max_age_days": self.bundle.rules["comparable_max_age_days"],
+                            "minimum": self.bundle.rules["minimum_comparables"]},
             "run_id": self.lock["lock_sha256"], "version": self.bundle.rules["version"], "currency": "USD",
             "area_unit": "ft2", "coverage_nominal": self.bundle.rules["coverage"], "modes": self.lock["interval_modes"],
             "start": "2023-01-01", "end": self.bundle.rules["maximum_valuation_date"],
             "boroughs": BOROUGHS, "property_types": TYPES, "preset": profile, "preset_rows": len(sample),
             "fields": [{"id": k, "label": FIELDS.get(k, schema.loc[k, "meaning"]), "unit": str(schema.loc[k, "units"]),
                         "description": str(schema.loc[k, "meaning"]), "categories": self.options.get(k),
-                        "limited": k in fields, "required": k in {"lotarea", "bldgarea"}}
+                        "limited": k in fields, "required": k in {"lotarea", "bldgarea"},
+                        "min": FIELD_LIMITS.get(k, (None, None))[0], "max": FIELD_LIMITS.get(k, (None, None))[1],
+                        "whole": k in WHOLE_NUMBERS}
                        for k in self.input_fields],
             "sweeps": SWEEPS, "batch_max_rows": BATCH_MAX_ROWS, "batch_max_bytes": BATCH_MAX_BYTES,
             "coverage": records(coverage.loc[coverage.group.eq("overall") |
-                                              coverage.segment.isin(["above_2m", "at_or_below_25k", "manhattan"])]),
+                                              coverage.segment.isin(
+                                                  ["above_2m", "at_or_below_25k", *self.bundle.support_policy["low_support_boroughs"]])]),
         }
 
     @lru_cache(maxsize=64)
     def market(self, year=None, borough=None, property_type=None, published_by=None):
-        if published_by and not date(2019, 1, 1) <= published_by <= date(2024, 12, 31):
-            raise ValueError("Choose a historical publication cutoff between 2019 and 2024.")
+        if published_by and not MARKET_CUTOFFS[0] <= published_by <= MARKET_CUTOFFS[1]:
+            raise ValueError(f"Choose a date from {MARKET_CUTOFFS[0]} to {MARKET_CUTOFFS[1]}.")
         if published_by:
             frame = self.bundle.comparables.reference.copy()
             frame["sale_year"] = frame.sale_date.dt.year
             frame = frame.loc[frame.available_at.lt(pd.Timestamp(published_by))]
-            source = "ACRIS dated reference, four covered boroughs. Availability must strictly precede the selected date."
+            source = (f"NYC deed records (ACRIS) from {frame.borough_name.nunique()} boroughs, published before {published_by}."
+                      if len(frame) else f"No NYC deed records (ACRIS) were published before {published_by}.")
         else:
             frame = development_market()
-            source = "NYC DOF cleaned development sales, 2019–2022. Retrospective sale dates, across all five boroughs."
+            source = (f"NYC Department of Finance sales, {frame.sale_year.min()}–{frame.sale_year.max()}, "
+                      f"from {frame.borough_name.nunique()} boroughs.")
         if year:
             frame = frame.loc[frame.sale_year.eq(year)]
         if property_type:

@@ -122,8 +122,22 @@ export function drawMap(canvas, geo, records) {
   const bounds=coords.reduce(([a,b,c,d],[x,y])=>[Math.min(a,x),Math.min(b,y),Math.max(c,x),Math.max(d,y)],
     [Infinity,Infinity,-Infinity,-Infinity]);
   const sorted=[...records].sort((a,b)=>a.median_usd-b.median_usd);
-  const labels=[["Staten Island",-74.15,40.56],["Brooklyn",-73.95,40.65],
-    ["Manhattan",-73.98,40.76],["Queens",-73.80,40.71],["Bronx",-73.87,40.86]];
+  // Place each name at the centre of that borough's largest shape.
+  const shape=ring=>{
+    let area=0,x=0,y=0;
+    const [ox,oy]=ring[0];
+    ring.forEach(([px,py],i)=>{
+      const [qx,qy]=ring[(i+1)%ring.length];
+      const ax=px-ox,ay=py-oy,bx=qx-ox,by=qy-oy,cross=ax*by-bx*ay;
+      area+=cross;x+=(ax+bx)*cross;y+=(ay+by)*cross;
+    });
+    return {area:Math.abs(area),x:ox+x/(3*area),y:oy+y/(3*area)};
+  };
+  const labels=geo.features.map(f=>{
+    const parts=f.geometry.type==="Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates;
+    const main=parts.map(rings=>shape(rings[0])).sort((a,b)=>b.area-a.area)[0];
+    return [f.properties.BoroName,main.x,main.y];
+  });
   common(canvas,(ctx,w,h)=>{
     const [x1,y1,x2,y2]=bounds, cos=.76;
     const factor=Math.min((w-30)/(x2-x1)/cos,(h-18)/(y2-y1));
