@@ -1,0 +1,8 @@
+stage,model,space,n_rows,expected_value,max_abs_additivity_error,passed_1e_4
+base_boxcox_model,gbm,boxcox_target,1000,19.05310174782155,3.197442310920451e-14,True
+base_boxcox_model,xgboost,boxcox_target,1000,18.953506469726562,1.33514404296875e-05,True
+base_boxcox_model,lightgbm,boxcox_target,1000,18.949634359796452,3.197442310920451e-14,True
+base_boxcox_model,catboost,boxcox_target,1000,18.94964232012134,3.552713678800501e-15,True
+base_boxcox_model,ridge,boxcox_target,1000,18.860074996948242,1.9073486328125e-06,True
+served_stacker_constituent_shap,huber_log_stack_top5,log1p_usd,22393,13.700211434217394,3.552713678800501e-15,True
+end_to_end_raw_feature_shap,huber_log_stack_top5,log1p_usd,120,13.471044297177759,8.881784197001252e-15,True

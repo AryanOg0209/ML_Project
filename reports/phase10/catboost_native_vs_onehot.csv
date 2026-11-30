@@ -1,0 +1,3 @@
+encoding,val22_rmsle,val22_mae,val22_r2,fit_seconds,inf_22393_seconds,top5_features
+onehot_phase07,0.4427723667437623,269699.0224725585,0.6052283368221127,4.174595999997109,0.1554934500163654,bldgarea:0.221;longitude:0.171;tract_owner_mortgage_share:0.140;latitude:0.107;tract_median_gross_rent:0.103
+native_categoricals,0.4437355666949475,270321.00100543245,0.5993562750626007,12.957626099989284,0.08989870001096278,bldgarea:16.76;longitude:14.59;tract_owner_mortgage_share:9.24;latitude:8.71;tract_median_gross_rent:7.95

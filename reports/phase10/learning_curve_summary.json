@@ -1,0 +1,13 @@
+{
+  "phase": "10",
+  "analysis": "C_learning_curve_and_local_pooling",
+  "profile": "full",
+  "protected_targets_opened": false,
+  "max_legal_train_rows": 50906,
+  "unavailable_grid_points": [
+    100000,
+    200000
+  ],
+  "cross_city_available": false,
+  "peak_working_set_bytes": 1760616448
+}

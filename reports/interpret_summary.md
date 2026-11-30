@@ -1,10 +1,16 @@
-# Analysis F — Interpretability findings
+# Analysis F — Interpretability & Economic Plausibility Summary (`REQ-ANA-06`)
 
-- **F1 Permutation importance:** the top features by average rank are `QualxArea`, `TotalSF`, `HouseAge`, `LotArea`, `OverallCond`, `YearBuilt`. Average Spearman agreement of importance rankings between models: 0.57.
-- **F2 SHAP:** top feature per model (share of total |SHAP|): Ridge (baseline): `OverallQual` (8%); Decision Tree: `QualxArea` (50%); Random Forest: `QualxArea` (16%); Gradient Boosting: `TotalSF` (7%); XGBoost: `QualxArea` (22%); LightGBM: `QualxArea` (19%); CatBoost: `QualxArea` (14%). Top-5 features hold 20% to 68% of total attribution, depending on the model. The single Decision Tree concentrates the most on one feature. Ensembles and Ridge spread attribution more widely.
-- **F4 Partial dependence** (average predicted price from the lowest to the highest grid value, CatBoost):
-  - `OverallQual` 1→10: $109,440 → $247,327 (+126%); Decision Tree +500%
-  - `GrLivArea` 600→3500: $170,884 → $261,909 (+53%); Decision Tree +130%
-  - `YearBuilt` 1880→2010: $187,058 → $228,949 (+22%); Decision Tree +5%
-  - `GarageCars` 0→4: $208,746 → $219,037 (+5%); Decision Tree +1%
-  - Quality and living area move the price the most. Changing `GarageCars` alone barely matters because `GarageArea` (held fixed) already carries that information, which shows correlated features sharing credit. The Decision Tree curves are coarse step functions and, for quality and area, react much more strongly than the smoother ensembles.
+*Canonical NYC Dataset (`2019–2021` train / `50,906` rows -> frozen `2022` validation / `22,393` rows; `protected_targets_opened = false`). Full quantitative tables, case audits, ethics tables & figures live in [`reports/phase10/analysis_f_interpretability.md`](phase10/analysis_f_interpretability.md).*
+
+1. **Global Permutation & Coherent Domain Importance ([`reports/importance.csv`](importance.csv)):**
+   - Top domain blocks on provisional `huber_log_stack_top5`: `size_and_units` (`+0.0927 ΔRMSLE`), `acs_tract_context` (`+0.0758`), `location_coords` (`+0.0524`), `structure_and_age` (`+0.0043`), `zoning` (`+0.0014`), `sale_time` (`+0.0003`).
+   - Recomputing dependent ratios (`building_area_per_unit`, `building_area_per_floor`, `land_area_per_unit`) increases parent `bldgarea` importance from `+0.0487` (raw) to `+0.0629` (`parent_with_descendants_recomputed`). Contrast: `ridge` leans `46x` harder on correlated ACS tract density/rent (`+0.1314`) than raw coordinates (`+0.0028`).
+2. **Exact Multi-Stage SHAP ([`shap_stacker_additivity.csv`](phase10/shap_stacker_additivity.csv), [`shap_global.csv`](phase10/shap_global.csv), [`shap_local_cases.csv`](phase10/shap_local_cases.csv)):**
+   - Verified exact `< 1e-4` additivity across all three layers: base `TreeExplainer`/`LinearExplainer` in `boxcox_target` (`n = 1,000`, max err `3.55e-15..1.34e-05`), served meta-stacker constituent SHAP in `log1p_usd` (`n = 22,393`, max err `3.55e-15`), and end-to-end `PermutationExplainer` on `log1p(huber_log_stack_top5)` (`n = 120`, max err `8.88e-15`).
+   - Attributions are reported strictly on additive `log1p(USD)` and exact multiplicative `exp(phi)` factors (never fabricated additive USD). Top global `|SHAP|` features: `bldgarea` (`0.1030`), `longitude` (`0.0851`), `tract_owner_mortgage_share` (`0.0610`), `latitude` (`0.0552`), `tract_median_gross_rent` (`0.0320`), accounting for `52.6%` of stacker attribution (`r = 0.7316` Spearman agreement with permutation importance).
+   - Local audit of anomalous `lotfront = 9170.17` (`a76deff7...`, actual `$975k`, pred `$828k`) confirms tree thresholding excludes `lotfront` from even the top-10 SHAP drivers, whereas `ridge` exploded (`$36.5M`).
+3. **Feasible PDP / ICE / Centered ALE ([`pdp_ice_ale.csv`](phase10/pdp_ice_ale.csv), [`pdp_ice_ale.png`](phase10/figures/pdp_ice_ale.png)):**
+   - Recomputing dependent ratios over `[q05, q95]` confirms economically sound responses on `huber_log_stack_top5`: `bldgarea` `992 -> 3,621 ft²` raises median prediction `$672k -> $1.097M` (`+63.2%`), `lotarea` `1,424 -> 6,000 ft²` adds `+11.6%`, `yearbuilt` captures pre-war plateau + post-`1990` jump (`+3.7%`), and `latitude` recovers NYC's Midtown/Queens core peak (`40.748` `$970k`, ALE `+0.143`) vs North Bronx drop (`ALE -0.146`), while `ridge` mis-specifies a flat monotonic slope (`-10.2%`).
+4. **CatBoost Encoding Trade-Off & Ethics Audit ([`catboost_native_vs_onehot.csv`](phase10/catboost_native_vs_onehot.csv), [`socioeconomic_ethics_audit.csv`](phase10/socioeconomic_ethics_audit.csv)):**
+   - One-hot CatBoost (`0.4428` RMSLE, `4.17s` fit) slightly outperforms native categoricals (`0.4437`, `12.96s` fit due to ordered target stats, though `0.090s` faster batch inference).
+   - Lower-rent census tracts (`Q1–Q2`) suffer higher relative RMSLE (`0.433–0.451` vs `Q4 0.410`), higher underprediction (`60–63%`), and extreme linear Ridge breakdown (`Q1 R² = -3.18`). Usage restricted to academic research; zero causal renovation or lending suitability claims.

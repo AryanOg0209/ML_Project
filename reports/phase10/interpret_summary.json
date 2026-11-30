@@ -1,0 +1,12 @@
+{
+  "phase": "10",
+  "analysis": "F_interpretability_and_xai",
+  "profile": "full",
+  "protected_targets_opened": false,
+  "perm_sample_rows": 4000,
+  "tree_shap_rows": 1000,
+  "end2end_shap_rows": 120,
+  "e2e_shap_max_additivity_error": 8.881784197001252e-15,
+  "meta_shap_max_additivity_error": 3.552713678800501e-15,
+  "peak_working_set_bytes": 1846476800
+}

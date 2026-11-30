@@ -46,6 +46,10 @@ def parse_args():
             "analysis-ablation",
             "analysis-viz",
             "analysis-errors",
+            "analysis-efficiency",
+            "learning-curve",
+            "analysis-robustness",
+            "analysis-interpret",
         ],
         help="Command to execute",
     )
@@ -286,6 +290,25 @@ def main():
             else:
                 from src.phase09_viz_errors import run_error_analysis
                 res = run_error_analysis(args.profile)
+        print(json.dumps(res, indent=2))
+    elif args.command in {"analysis-efficiency", "learning-curve", "analysis-robustness", "analysis-interpret"}:
+        if args.dry_run:
+            print(json.dumps({"command": args.command, "profile": args.profile, "dry_run": True}, indent=2))
+            return
+        from threadpoolctl import threadpool_limits
+        with threadpool_limits(limits=2):
+            if args.command == "analysis-efficiency":
+                from src.phase10_efficiency import run_efficiency_analysis
+                res = run_efficiency_analysis(args.profile)
+            elif args.command == "learning-curve":
+                from src.phase10_efficiency import run_learning_curve
+                res = run_learning_curve(args.profile)
+            elif args.command == "analysis-robustness":
+                from src.phase10_robustness import run_robustness_and_ood
+                res = run_robustness_and_ood(args.profile)
+            else:
+                from src.phase10_interpret import run_interpretability_analysis
+                res = run_interpretability_analysis(args.profile)
         print(json.dumps(res, indent=2))
     elif args.command in {"baseline", "evaluate"}:
         if not args.dry_run:

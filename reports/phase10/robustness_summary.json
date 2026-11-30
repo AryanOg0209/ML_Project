@@ -1,0 +1,10 @@
+{
+  "phase": "10",
+  "analysis": "D_robustness_and_ood",
+  "profile": "full",
+  "protected_targets_opened": false,
+  "perturbation_runs": 85,
+  "ood_warned_pct_2022": 4.84,
+  "oof_boost4_p95_spread": 0.10172677897474819,
+  "peak_working_set_bytes": 1745043456
+}

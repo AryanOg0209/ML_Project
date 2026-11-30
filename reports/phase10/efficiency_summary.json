@@ -1,0 +1,23 @@
+{
+  "phase": "10",
+  "analysis": "C_efficiency_and_pareto",
+  "profile": "full",
+  "protected_targets_opened": false,
+  "models_benchmarked": 13,
+  "pareto_latency_models": [
+    "huber_log_stack_top5",
+    "huber_log_stack_boost4",
+    "gbm",
+    "lightgbm",
+    "tree"
+  ],
+  "pareto_size_models": [
+    "huber_log_stack_top5",
+    "huber_log_stack_boost4",
+    "gbm",
+    "lightgbm",
+    "catboost",
+    "ridge"
+  ],
+  "peak_working_set_bytes": 1887617024
+}

@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "10",
+  "active_phase": "11",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -552,11 +552,52 @@
     },
     "10": {
       "name": "Analyses C/D/F: efficiency, robustness, explanations",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
-      "blockers": []
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Benchmarked 13 candidates, baselines, boost4 and provisional huber_log_stack_top5 for fit time, cold load, warm single-row p50/p95, batch 100-22393 throughput, peak RSS and estimator vs full serving bytes",
+        "Derived programmatic latency, artifact-size and training-time Pareto frontiers (reports/efficiency.csv, reports/phase10/pareto_frontier.csv)",
+        "Constructed 3k-50906 nested stratified and chronological recency learning curves with explicit N/A markers at 100k/200k and intra-NYC borough pooled vs local comparisons (reports/learning_curve.csv)",
+        "Ran 85 seeded missingness, key-field, unseen-category and multiplicative noise perturbations with transitive ratio recomputation plus geographic shift and heuristic OOD screening (reports/robustness.csv, reports/ood_validation.csv)",
+        "Computed permutation importance (raw, parent-recomputed, domain-block), 3-stage exact SHAP (<1e-4 additivity, e2e 8.88e-15), feasible PDP/ICE/ALE, CatBoost native vs OHE and census-rent/owner-cost ethics audit (reports/interpret_summary.md)"
+      ],
+      "tests": [
+        {
+          "id": "T16_T17_T18_PHASE10",
+          "command": ".venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider",
+          "status": "PASS",
+          "timestamp": "2026-11-30T20:41:00+05:30",
+          "summary": "206 passed, 3 warnings, 15 subtests passed in 16.14s (including test_phase10.py T16-T18 and SHA-256 verification.json checks)"
+        }
+      ],
+      "artifacts": [
+        "configs/phase10_analysis.json",
+        "src/phase10_efficiency.py",
+        "src/phase10_robustness.py",
+        "src/phase10_interpret.py",
+        "tests/test_phase10.py",
+        "reports/efficiency.csv",
+        "reports/learning_curve.csv",
+        "reports/robustness.csv",
+        "reports/ood_validation.csv",
+        "reports/importance.csv",
+        "reports/interpret_summary.md",
+        "reports/phases/phase_10.md",
+        "reports/phase10/pareto_frontier.csv",
+        "reports/phase10/borough_pooled_vs_local.csv",
+        "reports/phase10/geographic_shift_summary.csv",
+        "reports/phase10/shap_global.csv",
+        "reports/phase10/shap_local_cases.csv",
+        "reports/phase10/shap_stacker_additivity.csv",
+        "reports/phase10/pdp_ice_ale.csv",
+        "reports/phase10/catboost_native_vs_onehot.csv",
+        "reports/phase10/socioeconomic_ethics_audit.csv",
+        "reports/phase10/analysis_c_efficiency.md",
+        "reports/phase10/analysis_d_robustness.md",
+        "reports/phase10/analysis_f_interpretability.md",
+        "reports/phase10/verification.json"
+      ],
+      "blockers": [],
+      "completed_at": "2026-11-30T20:42:00+05:30"
     },
     "11": {
       "name": "Calibration, anomaly detection and inference contract",
@@ -765,8 +806,8 @@
   "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "c8bc91a",
-  "next_action": "Execute Phase 10 (Analyses C/D/F: efficiency & learning curves, robustness & OOD validation, SHAP/PDP/ICE & interpretability) on frozen development partitions while keeping 2023 calibration and 2024 final-test labels sealed until Phase 11.",
+  "last_verified_commit": "50ea1b2",
+  "next_action": "Await explicit user authorization before starting Phase 11 (conformal interval calibration, anomalous valuation flagging, and final predictor lock) using reserved 2023 calibration data while keeping 2024 final-test labels sealed until Phase 12.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }
