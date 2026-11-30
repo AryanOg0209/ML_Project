@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "07",
+  "active_phase": "08",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -359,11 +359,88 @@
     },
     "07": {
       "name": "Nine models, tuning and PCA",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
-      "blockers": []
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Verified Phase 06 checkpoint 739e682 and completed all 675/675 temporal tuning trials (9 models x 15 trials x 5 expanding folds; 0 failures).",
+        "Evaluated common-input 9-model benchmark vs Phase 06 baselines on pooled OOF (n=34,201) and frozen 2022 (n=22,393), selecting gbm (0.393850 / 0.435374 RMSLE).",
+        "Verified training-only PCA sweep (60 assessments; no-PCA outperformed across ridge, tree and lightgbm), seed stability (7, 42, 123), Phase 04 alternative validation diagnostics (70 fits) and pipeline sensitivities (25 runs).",
+        "Verified all 9 saved .joblib candidate pipelines round-trip identically and completed Box-Cox linear numerical-instability root-cause and covariate-bounding audit (src/phase07_instability.py)."
+      ],
+      "tests": [
+        {
+          "command": "python -m src.cli benchmark --dry-run",
+          "status": "PASS",
+          "exit_code": 0
+        },
+        {
+          "command": "python -m src.phase07_instability",
+          "status": "PASS",
+          "exit_code": 0,
+          "evidence": "reports/phase07/numerical_instability.csv"
+        },
+        {
+          "command": "python -m src.phase07_verify",
+          "status": "PASS",
+          "exit_code": 0,
+          "evidence": "reports/phase07/verification.json"
+        },
+        {
+          "command": "python -m pytest tests/test_phase07.py -v -p no:cacheprovider",
+          "status": "PASS",
+          "exit_code": 0,
+          "passed": 25,
+          "seconds": 2.84
+        },
+        {
+          "command": "python -m pytest -q -p no:cacheprovider",
+          "status": "PASS",
+          "exit_code": 0,
+          "passed": 191,
+          "subtests_passed": 15,
+          "seconds": 8.45
+        }
+      ],
+      "artifacts": [
+        "configs/phase07_search.json",
+        "reports/phases/phase_07.md",
+        "reports/model_selection.md",
+        "reports/cv_benchmark.csv",
+        "reports/pca_sweep.csv",
+        "reports/search_trials.csv",
+        "reports/phase07/pilot.csv",
+        "reports/phase07/progress.json",
+        "reports/phase07/resources.json",
+        "reports/phase07/model_registry.json",
+        "reports/phase07/fold_benchmark.csv",
+        "reports/phase07/train_validation_gap.csv",
+        "reports/phase07/search_budget_curve.csv",
+        "reports/phase07/paired_comparisons.csv",
+        "reports/phase07/pca_pooled.csv",
+        "reports/phase07/pca_scree.csv",
+        "reports/phase07/seed_pooled.csv",
+        "reports/phase07/seed_stability.csv",
+        "reports/phase07/alternative_validation.csv",
+        "reports/phase07/validation_summary.csv",
+        "reports/phase07/pipeline_sensitivities.csv",
+        "reports/phase07/sensitivity_pooled.csv",
+        "reports/phase07/numerical_instability.csv",
+        "reports/phase07/instability_mitigations.csv",
+        "reports/phase07/segment_errors.csv",
+        "reports/phase07/training_2019_paired.csv",
+        "reports/phase07/training_2019_groups.csv",
+        "reports/phase07/verification.json",
+        "models/nyc/phase07/0287fb804d7ca304_ridge.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_pca_ridge.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_tree.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_forest.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_adaboost.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_gbm.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_xgboost.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_lightgbm.joblib",
+        "models/nyc/phase07/0287fb804d7ca304_catboost.joblib"
+      ],
+      "blockers": [],
+      "completed_at": "2026-11-30T18:36:59+05:30"
     },
     "08": {
       "name": "Cross-model ensembles and optimality study",
@@ -596,8 +673,8 @@
   "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "d3c2b49",
-  "next_action": "Pilot, tune and benchmark nine models on frozen development folds, compare PCA and diagnostic splits, and verify fitted candidate artifacts.",
+  "last_verified_commit": "739e682",
+  "next_action": "Execute Phase 08 cross-model ensemble search (subsets, stacking, and observable Mixture-of-Experts), compare against single-model leader gbm and baselines, and finalize Phase 08 selection before calibration.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

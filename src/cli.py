@@ -38,6 +38,10 @@ def parse_args():
             "target-study",
             "baseline",
             "evaluate",
+            "train",
+            "tuning-study",
+            "pca-study",
+            "benchmark",
         ],
         help="Command to execute",
     )
@@ -75,6 +79,7 @@ def parse_args():
     parser.add_argument("--repeat", type=Path)
     parser.add_argument("--split-config", type=Path, default=ROOT / "configs/phase04_splits.json")
     parser.add_argument("--reports", type=Path, default=ROOT / "reports/phase04")
+    parser.add_argument("--all", action="store_true", help="Train every registered model")
     parser.add_argument("--partition", choices=["development"], default="development")
     return parser.parse_args()
 
@@ -239,6 +244,20 @@ def main():
         sys.exit(cmd_verify_phase(args))
     elif args.command == "verify-all":
         sys.exit(cmd_test(args))
+    elif args.command in {"train", "tuning-study", "pca-study", "benchmark"}:
+        if args.dry_run:
+            return
+        if args.command in {"train", "tuning-study"}:
+            from src.phase07_execution import study
+            study()
+        elif args.command == "pca-study":
+            from src.phase07_diagnostics import run
+            run("pca")
+        else:
+            from src.phase07_benchmark import benchmark, load_data
+            from threadpoolctl import threadpool_limits
+            with threadpool_limits(limits=2):
+                benchmark(*load_data())
     elif args.command in {"baseline", "evaluate"}:
         if not args.dry_run:
             from src.phase06_baseline import evaluate, run_baseline

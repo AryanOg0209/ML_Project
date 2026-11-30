@@ -56,3 +56,7 @@ The record and feature minimums passed. Remaining data limitations include nonun
 ## Phase 04 status
 
 The split gate passed. Data limitations include conservative BBL grouping, incomplete lineage for renamed parcels, sparse Manhattan evaluation and nonuniform 2019 source coverage. Historical price references need verified publication timestamps before implementation. Phase 05 awaits explicit authorization.
+
+## Phase 07 status
+
+Phase 07 passed its mandatory gate with zero unresolved blockers (`675/675` tuning trials, `0` failed trials, `protected_targets_opened = false`). Tracked risks carried into Phase 08: (1) systematic negative median dollar bias (`67.3%` underprediction for `gbm` on 2022) attributable to temporal market drift prior to Phase 09 calibration; (2) unclipped linear Box-Cox sensitivity to anomalous PLUTO covariates in `ridge`/`pca_ridge` unless bounded or diluted in log-space combinations; (3) `forest` train-to-validation RMSLE gap (`+0.123`) and `8.44 MB` artifact size.

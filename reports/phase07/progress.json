@@ -1,0 +1,19 @@
+{
+  "completed_trials": 675,
+  "planned_trials": 675,
+  "completed_by_fold": {
+    "1": 135,
+    "2": 135,
+    "3": 135,
+    "4": 135,
+    "5": 135
+  },
+  "worker_limit": 3,
+  "candidate_and_diagnostic_jobs": "VERIFIED",
+  "protected_targets_opened": false,
+  "cache": "data\\processed\\nyc\\phase07\\0287fb804d7ca304\\tuning",
+  "search_completed": true,
+  "pca_assessments": 60,
+  "seed_assessments": 70,
+  "alternative_assessments": 70
+}

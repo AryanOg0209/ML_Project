@@ -198,3 +198,11 @@ Apply the frozen DOF candidate screen and source-group freshness policy. Preserv
 ## Phase 04 validation decisions
 
 Chronological unseen-parcel evaluation remains primary. Reserve later parcel properties and purge earlier overlap without moving calendar roles. Use the five expanding windows for tuning and keep the 2022 block for model selection. Reserve random, price-stratified, spatial block and borough splits for explicitly named diagnostics. Preserve 2024 test membership. The 2019 source-coverage break and known-property scenario have separate registered development sensitivities. Compare predictive results only in the authorized modelling phases.
+
+## Phase 07 nine-model, PCA and numerical-stability decisions
+
+- Keep all nine models on the frozen Phase 05 common-input preprocessing contract (`pca = off`) as the primary Stage 1 benchmark. PCA projection (`0.90`, `0.95`, `0.99`) degraded pooled OOF RMSLE across every tested family (`ridge`, `tree`, `lightgbm`).
+- Select `gbm` (`loss='absolute_error'`, trial 11) as the Phase 07 single-model benchmark leader (`0.393850` OOF RMSLE, `0.435374` independent 2022 RMSLE), leading all nine models and all six Phase 06 baselines with 95% week-block bootstrap intervals strictly below `0`.
+- Record the mathematical root cause of Box-Cox linear explosion: extreme unclipped PLUTO continuous inputs (e.g., `lotfront = 9170.17` vs `472.08` train max) amplify through `(1 + lambda * z)^(1 / lambda)` (`$119.86B` uncapped / `$75.13B` LSQR). Bounding continuous inputs strictly to training extrema (`[train_min, train_max]`) prior to linear prediction eliminates `>$100M` blowups without arbitrary output capping, whereas tree learners are structurally immune via axis-aligned split thresholds.
+- Carry all nine registered candidates forward unchanged to Phase 08 to evaluate cross-model ensembles, subset search, regularized/constrained stacking, and observable Mixture-of-Experts routing (motivated by Q1 vs Q5 regime reversals between `gbm` and `adaboost`/`xgboost`/`forest`).
+- Keep `2023` calibration and `2024` final-test targets strictly sealed until their authorized phases.

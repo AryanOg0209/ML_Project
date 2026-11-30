@@ -1,0 +1,217 @@
+{
+  "data_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+  "fold_manifest_sha256": "4f00b24fd4e39c3c9d70153663e74f75e61d6948591f94162bc526613757e4ea",
+  "feature_schema_sha256": "161638034692f3d9720ceb77060e348f56bec72feb5ac1253520fbfd6426ae9f",
+  "model_feature_order_sha256": "33948526389f72714a5fce526b381f3c41aa59244c19649ad4a14e079149ff03",
+  "final_fit_train_ids_sha256": "47da5be3821d2a6f4a69da0d2a4758c696834b8e626186c82e7c3aedbbbcaaf3",
+  "independent_validation_ids_sha256": "246c0fcfacdfbc09568cbb3ceb725db72ef100c25ffbca6418ef2ef27ce70c65",
+  "prediction_directory": "data\\processed\\nyc\\phase07\\0287fb804d7ca304\\benchmark",
+  "prediction_sha256": {
+    "oof": "e94ecfcf89db7cbd11cafb08605fe49d431c41a41c588b7ae587164b20328712",
+    "independent_2022": "292e7966688514088bd2d47fb4f6e414d7f45035c8175a0cb16eb7cd44a506d6"
+  },
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0"
+  },
+  "candidate_models": {
+    "ridge": {
+      "trial": 3,
+      "params": {
+        "alpha": 17.0680345500915
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_ridge.joblib",
+      "sha256": "96ade924eb78c27f0a23fa2b88c94d0594632d32d3e8d1ac0d04f164ca6e247f",
+      "size_bytes": 5992,
+      "fit_seconds": 0.5639621999871451,
+      "inference_seconds": 0.14259449997916818,
+      "complexity_kind": "coefficients",
+      "complexity": 172,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "424e249564ab556378d6938c080b7b956550214a401345af6fa25af724306ece"
+    },
+    "pca_ridge": {
+      "trial": 14,
+      "params": {
+        "alpha": 21.03636838381871,
+        "variance": 0.99
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_pca_ridge.joblib",
+      "sha256": "7e3a38bb864c73396fdbce21389f0c4c61f5f842ef1279fe2c0b93aaef06607a",
+      "size_bytes": 118526,
+      "fit_seconds": 0.09759359998861328,
+      "inference_seconds": 0.16595840000081807,
+      "complexity_kind": "coefficients",
+      "complexity": 78,
+      "components": 78,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "22b84354f16e5125de5cf9351872ef6573cc6cb3ea6a86e2b4e0ccd31b82e3fb"
+    },
+    "tree": {
+      "trial": 4,
+      "params": {
+        "min_samples_split": 50,
+        "min_samples_leaf": 30,
+        "max_features": 1.0,
+        "max_depth": 10,
+        "ccp_alpha": 1e-05
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_tree.joblib",
+      "sha256": "afe6d663d999773fa404967eb96f870dc08c60425f3df61f55230a951fbb70d6",
+      "size_bytes": 24036,
+      "fit_seconds": 1.5361250000132713,
+      "inference_seconds": 0.1496272000076715,
+      "complexity_kind": "tree_nodes",
+      "complexity": 667,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "e0b7f83f03591e1105a902913d456424e588e12a2402012c13d0355b6d76b2f5"
+    },
+    "forest": {
+      "trial": 12,
+      "params": {
+        "n_estimators": 40,
+        "min_samples_leaf": 5,
+        "max_features": 0.35,
+        "max_depth": 18,
+        "bootstrap": false
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_forest.joblib",
+      "sha256": "4a221ad05d7733de968ddc45e07c0bdcbb869b8bf67a96b03cc01d3e16fa9df9",
+      "size_bytes": 8436803,
+      "fit_seconds": 16.294291400001384,
+      "inference_seconds": 0.24183449998963624,
+      "complexity_kind": "tree_nodes",
+      "complexity": 353742,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "4fe4adb9a224f2b96485d1ab8da02cf8144672d030ed93232bd32eea836aa7f4"
+    },
+    "adaboost": {
+      "trial": 7,
+      "params": {
+        "n_estimators": 60,
+        "loss": "exponential",
+        "learning_rate": 0.08,
+        "base_depth": 5
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_adaboost.joblib",
+      "sha256": "2b2688ce91aeac1edbfba393f2712f94304cb88e650170cecfac2fe1b7fdf430",
+      "size_bytes": 104832,
+      "fit_seconds": 53.06372370000463,
+      "inference_seconds": 0.3076731000037398,
+      "complexity_kind": "tree_nodes",
+      "complexity": 3634,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "6535525eb37dca3c0ecdea8e8d4d0836b9889e10180145148acb2ce0ef1420d3"
+    },
+    "gbm": {
+      "trial": 11,
+      "params": {
+        "subsample": 0.85,
+        "n_estimators": 95,
+        "min_samples_leaf": 8,
+        "max_depth": 5,
+        "loss": "absolute_error",
+        "learning_rate": 0.14
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_gbm.joblib",
+      "sha256": "3f83e4e3e83a1f05b98df64a26463783c014e898513c731c8edba8bc18c5fa04",
+      "size_bytes": 156815,
+      "fit_seconds": 73.05292469999404,
+      "inference_seconds": 0.1798177000018768,
+      "complexity_kind": "tree_nodes",
+      "complexity": 5409,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "2fb8d4a4358580855b6c0f7161720a3ccedce9979e90ab61c9d4d7c7081d7d61"
+    },
+    "xgboost": {
+      "trial": 13,
+      "params": {
+        "subsample": 0.65,
+        "reg_lambda": 4.0,
+        "reg_alpha": 0.01,
+        "n_estimators": 60,
+        "min_child_weight": 2,
+        "max_depth": 7,
+        "learning_rate": 0.08,
+        "colsample_bytree": 0.8
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_xgboost.joblib",
+      "sha256": "e32f858299cc511b2aeda9f6ced95cfe56110fc218ce76fbb71c84bc1952a637",
+      "size_bytes": 172799,
+      "fit_seconds": 1.3072296000027563,
+      "inference_seconds": 0.15392539999447763,
+      "complexity_kind": "trees",
+      "complexity": 60,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "9627721986e0bf472343b875be5c0bbd8c35f038b72c72ddb0a3e6b945db4f8e"
+    },
+    "lightgbm": {
+      "trial": 3,
+      "params": {
+        "subsample": 1.0,
+        "shape": [
+          7,
+          48
+        ],
+        "reg_lambda": 4.0,
+        "reg_alpha": 0.1,
+        "n_estimators": 60,
+        "min_child_samples": 50,
+        "learning_rate": 0.08,
+        "colsample_bytree": 1.0
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_lightgbm.joblib",
+      "sha256": "84bfb4a529454227bb1f53689b9fb1221670e7ce0903fd8cee334a9a3e4d20a9",
+      "size_bytes": 112995,
+      "fit_seconds": 0.714761199982604,
+      "inference_seconds": 0.19324260001303628,
+      "complexity_kind": "trees",
+      "complexity": 60,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "0c4678469e45ac40383624c0c2c33c0eb220b0b0dc2cae0dc78c624c83d042c2"
+    },
+    "catboost": {
+      "trial": 14,
+      "params": {
+        "learning_rate": 0.15,
+        "l2_leaf_reg": 6.0,
+        "iterations": 75,
+        "depth": 8
+      },
+      "path": "models\\nyc\\phase07\\0287fb804d7ca304_catboost.joblib",
+      "sha256": "bc0cc453a2d57f4c2863a44c3c7995644c04f43322456a23a613fe2bf81187a1",
+      "size_bytes": 109721,
+      "fit_seconds": 4.174595999997109,
+      "inference_seconds": 0.15885680000064895,
+      "complexity_kind": "trees",
+      "complexity": 75,
+      "components": 0,
+      "roundtrip_verified": true,
+      "rows": 50906,
+      "holdout_sha256": "8152eae75e22da7c9ef65aa60d851ab4a514c0ec384741b135e932a0a2ddc597"
+    }
+  },
+  "protected_targets_opened": false,
+  "peak_working_set_bytes": 1756897280
+}

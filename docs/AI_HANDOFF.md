@@ -57,3 +57,7 @@ Phase 05 passed its gate. Start with [Phase 05 evidence](../reports/phases/phase
 ## Latest handoff - Phase 06
 
 Phase 06 passed all six required baselines on five expanding folds and the separate frozen 2022 development holdout. [Evidence](../reports/phases/phase_06.md) and [metric policy](../reports/metrics_definition.md) document paired uncertainty and the rare inverse-domain forecast issue addressed by a train-only high bound. Resumable row-level predictions are local under data/processed/nyc/phase06. Keep final and calibration labels sealed.
+
+## Latest handoff - Phase 07
+
+Phase 07 passed its mandatory benchmark, PCA, diagnostic, and numerical-stability gates across all nine prescribed models (`675/675` temporal tuning trials, zero failures). `gbm` leads both pooled OOF (`0.393850` RMSLE) and frozen 2022 (`0.435374` RMSLE) over every single model and Phase 06 baseline; PCA degraded all three tested model families (`pca = off` retained). Box-Cox linear instability was traced to unbounded continuous covariates (`lotfront`) and eliminated by training-only pre-prediction covariate bounds. Cached `0287fb804d7ca304` OOF (`34,201 × 9`) and `2022` (`22,393 × 9`) predictions and nine verified `.joblib` candidates feed directly into Phase 08; keep `2023` calibration and `2024` final labels sealed.

@@ -1,0 +1,18 @@
+{
+  "seed": 42,
+  "stochastic_repeat_seeds": [7, 123],
+  "trials_per_model": 15,
+  "time_folds": 5,
+  "parallel_jobs": 3,
+  "threads_per_estimator": 2,
+  "numeric_precision": "float32 encoded matrices",
+  "preprocessing_fit_scope": "fold training only",
+  "target": "training-only Box-Cox",
+  "prediction_upper_bound": "maximum original training sale price",
+  "pca_variance_thresholds": [0.90, 0.95, 0.99],
+  "pilot_training_rows": 4020,
+  "pilot_validation_rows": 2399,
+  "fit_timeout_policy": "No per-trial truncation. Completed fold trials are checksummed immediately. Investigate failed fits before retrying.",
+  "validation_diagnostics": ["ridge", "lightgbm"],
+  "protected_targets": ["2023", "2024"]
+}

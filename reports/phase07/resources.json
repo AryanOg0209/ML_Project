@@ -1,0 +1,10 @@
+{
+  "first_to_last_checkpoint_seconds": 2034.164932012558,
+  "search_fits": 675,
+  "search_seconds": 5156.471881699952,
+  "worker_peak_bytes": 1960411136,
+  "verification_peak_bytes": 1803767808,
+  "cache_bytes": 124872084,
+  "parallel_jobs_maximum": 3,
+  "threads_per_fit": 2
+}
