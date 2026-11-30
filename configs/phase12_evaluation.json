@@ -1,0 +1,27 @@
+{
+  "version": "nyc-phase12-v1",
+  "approved_checkpoint": "5080c89",
+  "year": 2024,
+  "rows": 10373,
+  "primary": "locked_ensemble",
+  "models": [
+    "locked_ensemble", "limited_gbm", "stack_top5", "stack_boost4",
+    "ridge", "pca_ridge", "tree", "forest", "adaboost", "gbm", "xgboost", "lightgbm", "catboost",
+    "global_mean", "global_median", "local_median", "comparables", "core_ols", "full_ridge"
+  ],
+  "primary_metric": "rmsle",
+  "metrics": ["rmsle", "rmse", "mae", "mdape_pct", "mape_pct", "r2", "bias", "median_bias", "absolute_error_p90", "absolute_error_p95"],
+  "nominal_coverage": 0.8,
+  "interval_modes": {"full": "locked_ensemble", "limited": "limited_gbm"},
+  "subgroups": ["borough", "property_type", "quarter", "historical_price_band", "actual_tail", "intrinsic_ood"],
+  "price_bands": [25000, 530000, 670000, 828000, 1100000, 2000000],
+  "tail_percentiles": [0.01, 0.10, 0.90, 0.99],
+  "tail_method": "linear empirical quantiles, inclusive ties, diagnostic only",
+  "resamples": 2000,
+  "bootstrap_seed": 42,
+  "bootstrap_unit": "calendar week ending Sunday",
+  "reference_model": "locked_ensemble",
+  "minimum_published_group": 5,
+  "small_group_caution": 30,
+  "reporting": "Aggregate figures and tables. Predictions and joined targets stay in ignored paths. Compare 2022 and 2024 descriptively and never select using final outcomes."
+}

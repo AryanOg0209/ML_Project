@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2026-11-30T16:43:41.359586+00:00",
+  "protocol_sha256": "f7577bd392c9a8f3610e9784a3b2ba093745d34e8158c1b76abc4fbc091367b4",
+  "sha256": "939d2caff005cb3d443399cbaaa580338a858d27c7ca7c3fd85ca9797fffea5f",
+  "rows": 10373,
+  "final_ids_sha256": "f5d16b1448b7545ec7b064de9e9ee6e0bc667c4bbe931311fd83eaa67ad44c4c",
+  "feature_dimensions": {
+    "ridge": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "pca_ridge": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 78
+    },
+    "tree": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "forest": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "adaboost": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "gbm": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "xgboost": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "lightgbm": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "catboost": {
+      "raw": 59,
+      "encoded": 184,
+      "estimator": 184
+    },
+    "locked_ensemble": {
+      "raw": 30,
+      "encoded": 155,
+      "estimator": 155
+    },
+    "limited_gbm": {
+      "raw": 11,
+      "encoded": 22,
+      "estimator": 22
+    }
+  },
+  "inference_parity_rows_per_mode": 5,
+  "targets_opened": false
+}
