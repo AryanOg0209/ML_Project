@@ -1,7 +1,9 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW_CSV = ROOT / "data" / "raw" / "AmesHousing.csv"
+DATA_DIR = ROOT / "data"
+PROCESSED_DATA_DIR = DATA_DIR / "processed"
+RAW_CSV = DATA_DIR / "raw" / "AmesHousing.csv"
 MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
 FIG_DIR = REPORTS_DIR / "figures"

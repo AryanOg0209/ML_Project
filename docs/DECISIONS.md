@@ -89,3 +89,62 @@ This log records every architectural, statistical, and operational decision made
 - **Consequences:**
   Phase 02 will acquire NYC DOF annualized sales (2019–2024) across all five boroughs, NYC DCP PLUTO parcel records, and FRED 30-year mortgage rates.
 
+---
+
+### DEC-007: Standardized 10-Digit BBL Construction & Invariant Validation
+- **Date:** 2026-11-30
+- **Status:** APPROVED & IMPLEMENTED (Phase 02)
+- **Context:**
+  NYC municipal parcels are identified by Borough (1 digit), Block (up to 5 digits), and Lot (up to 4 digits). In raw DOF sales files, Block and Lot are integers without leading zeros. In PLUTO, BBL is formatted as a 10-digit bigint or string. Joining requires strict standardisation.
+- **Decision:**
+  Construct BBL via `f"{int(borough)}{int(block):05d}{int(lot):04d}"`. Enforce validation: Borough $\in \{1..5\}$, Block $\in [1, 99999]$, Lot $\in [1, 9999]$. Reject or flag malformed identifiers.
+- **Rationale:**
+  Ensures zero missing-zero mismatch errors (e.g. Block 12, Lot 5 becomes `1000120005`, not `1125`).
+- **Consequences:**
+  Eliminates join key drift across all 499,775 transactions and 858,312 PLUTO parcels.
+
+---
+
+### DEC-008: Condominium Living Area Isolation Policy
+- **Date:** 2026-11-30
+- **Status:** APPROVED & IMPLEMENTED (Phase 02)
+- **Context:**
+  Condominium units in NYC have unit billing lots (`LOT >= 1001`) that map to multi-unit buildings. In PLUTO, `bldgarea` and `lotarea` represent the *entire building* (e.g. 250,000 sq ft for a 40-story tower). Directly assigning PLUTO `bldgarea` to an individual apartment sale creates massive error (a 750 sq ft 1-bedroom condo receiving a 250,000 sq ft area).
+- **Decision:**
+  For all condominium units (`is_condo == True`):
+  1. `effective_living_area` is derived strictly from the DOF transaction record's `gross_square_feet` (unit interior area).
+  2. `effective_lot_area` is set to `NULL` (condo owners hold undivided fractional interests in common elements).
+  3. Report condo join coverage separately from 1–3 family properties.
+- **Rationale:**
+  Prevents severe structural area leakage and distortion of price-per-square-foot metrics.
+- **Consequences:**
+  Preserves econometric validity of unit-level hedonic pricing across high-density residential properties.
+
+---
+
+### DEC-009: Backward ASOF Point-in-Time Macro Join Window
+- **Date:** 2026-11-30
+- **Status:** APPROVED & IMPLEMENTED (Phase 02)
+- **Context:**
+  Freddie Mac PMMS 30-year fixed mortgage rates (`MORTGAGE30US`) are surveyed weekly (Monday–Wednesday) and published Thursdays at ~12:00 PM Eastern. Using contemporary or future rates violates point-in-time constraints.
+- **Decision:**
+  Join mortgage rates to transactions strictly via a backward ASOF window where `survey_date <= sale_date`, selecting the most recent observation prior to or on the transaction date.
+- **Rationale:**
+  Guarantees 0.0% macroeconomic lookahead leakage across the entire 2019–2024 horizon.
+- **Consequences:**
+  Verified by automated assertion in `tests/test_phase02_integration.py`.
+
+---
+
+### DEC-010: Core Residential Hedonic Scope (1–3 Family Parcels as Primary Baseline)
+- **Date:** 2026-11-30
+- **Status:** APPROVED & IMPLEMENTED (Phase 02)
+- **Context:**
+  Phase 02 empirical join analysis revealed that 1–3 family properties achieve 99.54% empirical PLUTO join coverage (228,985 matched out of 230,033), yielding 129,747 verified market sales ($>=\$10,000$). Condos have a 1.08% direct BBL match rate due to billing lot vs base lot distinctions.
+- **Decision:**
+  Authorize the **129,747 verified clean 1–3 family residential properties** as the core authoritative population for CasaCast hedonic modeling. Condominiums with valid unit living areas form a secondary evaluation cohort.
+- **Rationale:**
+  129,747 verified 1–3 family properties cleanly surpasses the 100,000-sample requirement with 99.54% parcel match precision, 1:1 parcel geometry, and zero area ambiguity.
+- **Consequences:**
+  Guarantees robust, uncompromised model training while fulfilling the project specification.
+

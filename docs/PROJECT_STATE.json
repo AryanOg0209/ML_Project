@@ -84,10 +84,59 @@
     },
     "02": {
       "name": "Source acquisition and point-in-time integration",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Acquired 30 NYC DOF Annualized Sales spreadsheets across all 5 boroughs for 2019–2024 (499,775 raw transactions)",
+        "Acquired NYC DCP PLUTO primary tax lot dataset (858,312 parcels, 108 columns) and PLUTO Change File (42,987 historical modifications)",
+        "Acquired FRED 30-year fixed rate mortgage average (MORTGAGE30US) with publication lag anchoring",
+        "Recorded full source manifest with SHA-256 checksums, licenses, row/col counts in reports/source_manifest.csv",
+        "Implemented standardized 10-digit BBL construction with boundary validation",
+        "Standardized sales into partitioned Parquet by year and borough (data/processed/nyc/sales/)",
+        "Executed point-in-time join via DuckDB enforcing 2GB memory ceiling (PRAGMA max_memory='2GB')",
+        "Verified join cardinality with zero Cartesian multiplication (499,775 rows preserved)",
+        "Enforced point-in-time invariant (mortgage_survey_date <= sale_date; PLUTO Change File rollback)",
+        "Investigated condominium complications: isolated unit living area and excluded whole-building lot area",
+        "Audited transaction eligibility and computed 11-point reconciliation report (reports/reconciliation_report.md)",
+        "Demonstrated 129,747 verified clean 1–3 family properties with market sales >= $10k, cleanly surpassing 100,000 threshold",
+        "Measured resource consumption: raw 375 MB, processed Parquet 112 MB, peak DuckDB RAM ~1.15 GB (reports/resource_consumption.md)",
+        "Registered 69 NYC candidate features in docs/FEATURE_REGISTRY.csv (158 total features)",
+        "Implemented automated Phase 02 integration test suite (tests/test_phase02_integration.py, 9 tests passing)",
+        "Configured pytest.ini directory isolation resolving recursive directory crawl"
+      ],
+      "tests": [
+        {
+          "id": "T02_INTEGRATION",
+          "command": ".venv\\Scripts\\python.exe -m pytest tests/test_phase02_integration.py -v",
+          "status": "PASS",
+          "timestamp": "2026-11-30T09:05:30+05:30",
+          "summary": "9 passed in 5.49s"
+        },
+        {
+          "id": "REGRESSION",
+          "command": ".venv\\Scripts\\python.exe -m pytest -q",
+          "status": "PASS",
+          "timestamp": "2026-11-30T09:11:34+05:30",
+          "summary": "26 passed, 15 subtests passed in 17.13s"
+        }
+      ],
+      "artifacts": [
+        "src/acquire.py",
+        "src/integrate.py",
+        "pytest.ini",
+        "reports/source_manifest.csv",
+        "reports/pluto_snapshot_manifest.csv",
+        "reports/join_coverage.md",
+        "reports/join_coverage.csv",
+        "reports/transaction_eligibility.md",
+        "reports/transaction_eligibility.csv",
+        "reports/reconciliation_report.md",
+        "reports/reconciliation_report.csv",
+        "reports/feature_availability.md",
+        "reports/resource_consumption.md",
+        "docs/FEATURE_REGISTRY.csv",
+        "tests/test_phase02_integration.py",
+        "reports/phases/phase_02.md"
+      ],
       "blockers": []
     },
     "03": {
@@ -187,12 +236,12 @@
       "blockers": []
     }
   },
-  "dataset_id": "ames_legacy (prototype only; non-compliant under Topic 7)",
-  "dataset_sha256": "FB12807019D0CA6F647F7668440FD03005B649C7C2A132B0A6FC5CF3F6D1A324",
-  "dataset_compliance": "PENDING (Ames isolated as legacy; primary dataset >=100k rows, 50+ features being investigated in Phase 01)",
+  "dataset_id": "NYC_DOF_SALES_2019_2024_PLUTO_PRIMARY",
+  "dataset_sha256": "913a447814b7e8011f074d2fe9ae8080f339cf018a3ef1c099d300eb0e2aeeb1",
+  "dataset_compliance": "PENDING (NYC DOF + PLUTO acquired with 129,747 clean 1-3 family residential market properties; final compliance gate to be verified in Phase 03 cleaning)",
   "split_manifest_sha256": null,
   "locked_config_sha256": null,
   "final_test_status": "SEALED",
-  "last_verified_commit": "5f160bf",
-  "next_action": "Awaiting user instruction 'Implement the next phase' to start Phase 02 (Source Acquisition and Point-in-Time Integration)"
+  "last_verified_commit": "0f72236",
+  "next_action": "Phase 02 COMPLETE. Awaiting explicit user instruction to proceed to Phase 03: Cleaning, feature registry, EDA and leakage audit."
 }

@@ -6,7 +6,45 @@ This registry records every external data source evaluated, piloted, or integrat
 
 ## 1. Active Datasets
 
-### 1.1 Legacy Prototype: Ames Housing Dataset
+### 1.1 Primary Ingested Dataset: NYC Department of Finance Annualized Sales (2019–2024)
+- **Provider:** New York City Department of Finance (DOF)
+- **Local Location:** `data/raw/nyc/sales/<year>/<year>_<borough>.xlsx` (30 files)
+- **Processed Parquet:** `data/processed/nyc/sales/year=<year>/borough=<borough>/data.parquet`
+- **Total Ingested Transactions:** 499,775 raw transactions across all 5 boroughs (2019–2024)
+- **Total File Size:** 53.62 MB raw, 14.67 MB compressed Parquet
+- **Checksums:** All 30 SHA-256 hashes recorded and verified in `reports/source_manifest.csv`
+- **Coverage:** Manhattan (88,487), Bronx (34,339), Brooklyn (135,625), Queens (150,037), Staten Island (41,287)
+- **Statutory Attributes:** Borough, Neighborhood, Building Class Category, Tax Class at Present, Block, Lot, Easement, Building Class at Present, Address, Apartment Number, Zip Code, Residential Units, Commercial Units, Total Units, Land Square Feet, Gross Square Feet, Year Built, Tax Class at Time of Sale, Building Class at Time of Sale, Sale Price, Sale Date.
+- **License:** NYC Open Data Terms of Use (Public Domain equivalent for NYC municipal data)
+- **Status:** ACQUIRED, STANDARDIZED, AND INTEGRATED (Phase 02)
+
+### 1.2 Primary Parcel Characteristics: NYC DCP PLUTO (`64uk-42ks`)
+- **Provider:** NYC Department of City Planning (DCP)
+- **Local Location:** `data/raw/nyc/pluto/pluto_latest.csv` (334.5 MB)
+- **Processed Parquet:** `data/processed/nyc/pluto/pluto_lots.parquet` (64.75 MB)
+- **Total Parcels:** 858,312 tax lots across NYC
+- **Total Raw Columns:** 108 columns (physical lot dimensions, building areas, zoning capacities, structural age, coordinates, administrative boundaries)
+- **SHA-256:** `913a447814b7e8011f074d2fe9ae8080f339cf018a3ef1c099d300eb0e2aeeb1`
+- **Join Key:** 10-digit statutory Borough-Block-Lot (BBL) identifier
+- **Status:** ACQUIRED, STANDARDIZED, AND INTEGRATED (Phase 02)
+
+### 1.3 Historical Parcel Modifications: NYC DCP PLUTO Change File (`qt5r-nqxp`)
+- **Provider:** NYC Department of City Planning (DCP)
+- **Local Location:** `data/raw/nyc/pluto/pluto_change_file.csv` (2.85 MB)
+- **Total Change Records:** 42,987 parcel modification logs
+- **Versions Tracked:** `19v2` through `26v3` (tracking historical modifications to lot area, building area, and zoning)
+- **Purpose:** Enforces point-in-time temporal invariance by rolling back parcel alterations certified post-transaction
+- **Status:** ACQUIRED AND VERIFIED (Phase 02)
+
+### 1.4 Macroeconomic Context: FRED 30-Year Fixed Mortgage Rate (`MORTGAGE30US`)
+- **Provider:** Federal Reserve Bank of St. Louis (FRED) / Freddie Mac PMMS
+- **Local Location:** `data/raw/nyc/macro/MORTGAGE30US.csv` (47 KB)
+- **Processed Parquet:** `data/processed/nyc/macro/mortgage_rates.parquet` (80 KB)
+- **Total Observations:** 2,905 weekly observations (1971 to present)
+- **Point-in-Time Join Rule:** Backward ASOF join (`survey_date <= sale_date`). Zero lookahead contamination.
+- **Status:** ACQUIRED, STANDARDIZED, AND INTEGRATED (Phase 02)
+
+### 1.5 Legacy Prototype: Ames Housing Dataset
 - **Provider:** Dean De Cock (Truman State University)
 - **Publication:** *Journal of Statistics Education*, Volume 19, Number 3 (2011)
 - **Local Path:** `data/raw/AmesHousing.csv`

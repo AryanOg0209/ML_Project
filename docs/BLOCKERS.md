@@ -13,8 +13,27 @@ This document tracks all active and resolved blockers across all project phases.
 - **Attempted Actions:**
   Audited full repository. Created legacy namespace (`configs/ames_legacy.yaml`, `models/ames_legacy/`, `reports/ames_legacy/`) to preserve the working Ames prototype for comparative analysis, baseline benchmarking, and test suite verification.
 - **Resolution Strategy:**
-  Phase 01 completed live feasibility and pilot joins on NYC DOF Sales (2024 Staten Island pilot: 7,664 sales, 6,089 1–3 family dwellings, $>\$10\text{k}$ arm's length) and NYC DCP PLUTO parcels (85 raw columns). Confirmed BBL 10-digit join execution with DuckDB 2.0.1. NYC route selected under DEC-006 to acquire ~180,000 cleaned 1–3 family sales across 2019–2024.
+  Phase 01 completed live feasibility and pilot joins on NYC DOF Sales and PLUTO. Phase 02 executed complete source acquisition and point-in-time integration across all 5 boroughs (2019–2024), acquiring 499,775 raw transactions and 858,312 PLUTO tax lots. Confirmed 129,747 verified clean 1–3 family residential properties with market prices >= $10,000 and 1:1 PLUTO parcel matches, exceeding the 100,000 requirement.
 - **Owner:** Implementation Agent
-- **Status:** IN_PROGRESS (Route approved, data acquisition scheduled for Phase 02)
+- **Status:** RESOLVED (Phase 02 Data Acquisition & Integration complete)
 - **Required User Action:**
-  None. Automated HTTP downloads of NYC DOF annualized spreadsheets and PLUTO CSV will execute in Phase 02. If any network timeout occurs, exact files and directories will be provided.
+  None. Full dataset is acquired, standardized, and stored on disk. Final dataset compliance gate verification scheduled for Phase 03 cleaning and feature engineering.
+
+---
+
+### BLK-002: Pytest Recursive Directory Crawl on Large Data Trees
+- **Detected Phase:** Phase 02
+- **Gate Impacted:** Automated regression test execution speed
+- **Severity:** MEDIUM
+- **Exact Cause:**
+  Lack of `pytest.ini` caused pytest to recursively traverse `data/raw/` and `data/processed/` (containing hundreds of thousands of files and 334 MB CSV) during test collection on Windows OneDrive storage, causing timeouts.
+- **Resolution Strategy:**
+  Created `pytest.ini` configured with `testpaths = tests`, `pythonpath = .`, and `norecursedirs = data models reports scratch configs docs .venv .git`. Full test collection and execution now completes in ~17 seconds across 26 tests and 15 subtests.
+- **Status:** RESOLVED
+- **Required User Action:** None.
+
+---
+
+### Active Blockers Summary
+- **Current Blockers:** 0 Active Blockers.
+- **Phase 02 Completion Gate:** CLEAR TO PROCEED TO PHASE 02 SIGN-OFF.
