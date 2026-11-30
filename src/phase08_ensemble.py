@@ -19,6 +19,7 @@ from src.model_resources import peak_working_set_bytes
 from src.phase03_clean import digest
 from src.phase05_study import development
 from src.phase07_pipeline import ValuationCandidate
+from src.portability import artifact_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "configs" / "phase08_ensemble.json"
@@ -209,8 +210,7 @@ class EnsembleSpec:
         base_cols: dict[str, np.ndarray] = {}
         needed = sorted(set(self.constituents) | ({self.anchor_model} if self.kind == "moe" else set()))
         for name in needed:
-            rel = self.model_paths[name]
-            path = Path(rel) if Path(rel).is_absolute() else (ROOT / rel)
+            path = ROOT / artifact_path(self.model_paths[name])
             expected_sha = self.model_sha256s[name]
             actual_sha = digest(path)
             if actual_sha != expected_sha:

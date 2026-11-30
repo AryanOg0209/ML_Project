@@ -243,7 +243,7 @@ def _restore_selected_forecast(spec, candidates, cache_dir):
         served = spec.predict_raw(raw)
         base_predictions = {}
         for name in spec.constituents:
-            path = ROOT / spec.model_paths[name]
+            path = ROOT / artifact_path(spec.model_paths[name])
             assert digest(path) == spec.model_sha256s[name]
             base_predictions[name] = joblib.load(path).predict(raw)
     base = pd.DataFrame(base_predictions, index=ids)

@@ -33,6 +33,7 @@ from src.phase07_models import estimator
 from src.phase07_tuning import CACHE, cache_fingerprint, prediction, transform_design
 from src.phase08_ensemble import EnsembleSpec, blend_predictions, fit_simplex_weights, load_benchmark_matrices, load_config as load_p08_cfg
 from src.phase09_ablation import load_config, load_phase07_params
+from src.portability import artifact_path
 
 ROOT = Path(__file__).resolve().parents[1]
 SUSPICIOUS_TX_ID = "a76deff757ac29d42779cf8e023e6b3c44bdcf4e4b73ae86d61e2ef0f8e2c2d5"
@@ -835,7 +836,7 @@ def run_error_analysis(profile: str = "full") -> dict[str, Any]:
     sample_1 = X.loc[va_22[:1]]
     gbm_cand = joblib.load(CANDIDATES / f"{cache_fingerprint()}_gbm.joblib")
     ens_spec = joblib.load(ROOT / "models" / "nyc" / "phase08" / "selected_ensemble.joblib")
-    ens_cands = {m: joblib.load(ROOT / ens_spec.model_paths[m]) for m in ens_spec.constituents}
+    ens_cands = {m: joblib.load(ROOT / artifact_path(ens_spec.model_paths[m])) for m in ens_spec.constituents}
     def _warm_ens_predict(df_in: pd.DataFrame) -> np.ndarray:
         base_f = pd.DataFrame({m: c.predict(df_in) for m, c in ens_cands.items()}, index=df_in.index)
         return ens_spec.predict_from_base(base_f)

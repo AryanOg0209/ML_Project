@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import joblib
+import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
@@ -227,3 +228,22 @@ def test_streamlit_handles_failed_artifact_check(monkeypatch):
     assert not page.exception
     assert page.error
     assert all("private" not in item.value for item in page.error)
+
+
+def test_saved_ensemble_opens_windows_model_paths_and_still_checks_hashes(monkeypatch):
+    from types import SimpleNamespace
+
+    from src import phase08_ensemble
+
+    registry = read(ROOT / "reports/phase07/model_registry.json")["candidate_models"]["ridge"]
+    windows_path = registry["path"].replace("/", "\\")
+    spec = SimpleNamespace(constituents=("ridge",), kind="blend", model_paths={"ridge": windows_path},
+                           model_sha256s={"ridge": registry["sha256"]}, gate_feature="",
+                           predict_from_base=lambda base, **_: base["ridge"].to_numpy())
+    monkeypatch.setattr(phase08_ensemble.joblib, "load",
+                        lambda _: SimpleNamespace(predict=lambda frame: [1.0] * len(frame)))
+    frame = pd.DataFrame({"x": [1, 2]})
+    assert list(phase08_ensemble.EnsembleSpec.predict_raw(spec, frame)) == [1.0, 1.0]
+    spec.model_sha256s["ridge"] = "0" * 64
+    with pytest.raises(RuntimeError, match="SHA mismatch"):
+        phase08_ensemble.EnsembleSpec.predict_raw(spec, frame)
