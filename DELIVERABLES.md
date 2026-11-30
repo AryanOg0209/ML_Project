@@ -2,7 +2,7 @@
 
 | File | Purpose | Status |
 |---|---|---|
-| [PID7_Nexus.pdf](deliverables/final_report/PID7_Nexus.pdf) | **Report to submit** | Nine A4 greyscale pages; every page checked |
+| [PID7_Nexus.pdf](deliverables/final_report/PID7_Nexus.pdf) | **Report to submit** | Eight A4 greyscale pages; every page checked |
 | [PID7_Nexus.docx](deliverables/final_report/PID7_Nexus.docx) | Editable report | Text and result values checked. Page layout not checked in Word |
 | [PID7_Nexus.md](deliverables/final_report/PID7_Nexus.md) | Text version of the report | Built from the same source |
 | [Report source](deliverables/source/README.md) | Files used to build the report | Build tested |

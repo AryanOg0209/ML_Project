@@ -2,7 +2,7 @@
 
 <p class="authors"><b>Problem ID:</b> PID 7 (Real Estate Price Prediction) &nbsp;|&nbsp; <b>Team:</b> Nexus<br><b>GitHub:</b> <a href="https://github.com/AryanOg0209/ML_Project">https://github.com/AryanOg0209/ML_Project</a></p>
 
-<p class="authors"><b>Submitted by:</b><br>Hemant Jagnani — BT2024226 &nbsp;|&nbsp; Surya Karthik — BT2024230<br>Aryan Malik — BT2024006 &nbsp;|&nbsp; Aangir Doshi — BT2024078</p>
+<p class="authors"><b>Team Details</b><br>Hemant Jagnani — BT2024226 &nbsp;|&nbsp; Surya Karthik — BT2024230<br>Aryan Malik — BT2024006 &nbsp;|&nbsp; Aangir Doshi — BT2024078</p>
 
 ## Abstract
 
@@ -10,11 +10,7 @@ This project estimates historical sale prices of one- to three-family homes in N
 
 ## 1. Introduction
 
-A useful valuation model must use only information that was available when a home was valued. This is difficult with public data. A current property register may describe changes made after a sale, assessed values may respond to market prices, and a past sale may not be published until weeks later. A model that uses such information can perform well in an experiment but could not have produced the same estimate at the time.
-
-We treat the task as hedonic regression, in which a home's price is related to its physical features, location and timing [1]. The target is the recorded sale price in US dollars, without inflation adjustment. It is not an independent appraisal. The model estimates the price at the sale date using property information already published by then. It covers single-, two- and three-family homes in the five NYC boroughs. The application accepts valuation dates from January 2023 to December 2024. It does not estimate current prices or support other cities.
-
-The project had four objectives: to build a dataset that meets the size and feature requirements without using future information; to compare the required models on the same data; to explain where and why they fail; and to provide a working application that shows uncertainty as well as an estimate. An observed price is compared with the estimate only after the prediction, so it cannot affect that prediction. A large difference calls for review. It does not prove that the home is overpriced or underpriced.
+We treat the task as hedonic regression, in which a home's price is related to its physical features, location and timing. The target is the recorded sale price in US dollars, without inflation adjustment. It is not an independent appraisal. The model estimates the price at the sale date using property information already published by then. It covers single-, two- and three-family homes in the five NYC boroughs. The application accepts valuation dates from January 2023 to December 2024. It does not estimate current prices or support other cities.
 
 Root mean squared logarithmic error (RMSLE) is the main selection measure because it compares relative errors across a wide range of prices. No single measure is sufficient, so we also report mean absolute error (MAE), root mean squared error (RMSE), median absolute percentage error (MdAPE) and R², all calculated in dollars or from dollar predictions. MdAPE describes a typical percentage error, whereas RMSE gives more weight to large dollar errors. Bias is the estimate minus the recorded price, so a negative value means underestimation.
 
@@ -22,9 +18,9 @@ Root mean squared logarithmic error (RMSLE) is the main selection measure becaus
 
 ### 2.1 Dataset selection and sources
 
-Our first prototype used the Ames Housing data [2]. With 2,930 sales, it was far below the required 100,000 records, and the project brief does not allow it as the main dataset. We also considered England and Wales, but the price data had few property features and the matching energy certificates had access restrictions. NYC was a better choice because its sales and property records share the ten-digit Borough-Block-Lot (BBL) parcel number. All Ames work is kept separate and is not used in the results below.
+Our first prototype used the Ames Housing data. With 2,930 sales, it was far below the required 100,000 records, and the project brief does not allow it as the main dataset. We also considered England and Wales, but the price data had few property features and the matching energy certificates had access restrictions. NYC was a better choice because its sales and property records share the ten-digit Borough-Block-Lot (BBL) parcel number. All Ames work is kept separate and is not used in the results below.
 
-NYC Department of Finance sales files [3] for 2019–2024 contain 499,775 records. We matched them to nine archived releases of the city's PLUTO land-use data [4]. For each sale, we used a release already public by that date, not the latest one. Tract-level features came from American Community Survey (ACS) five-year editions [5], also matched by publication date. Deed records from ACRIS [6] provided publication dates for comparable sales. We examined mortgage rates but did not use them because their full release history could not be verified. Distances to amenities and interior condition were not available in the final data. These government sources are public, and the project records their terms. Dates, missing fields and later corrections still limit their quality. Links are listed after the references.
+NYC Department of Finance sales files for 2019–2024 contain 499,775 records. We matched them to nine archived releases of the city's PLUTO land-use data. For each sale, we used a release already public by that date, not the latest one. Tract-level features came from American Community Survey (ACS) five-year editions, also matched by publication date. Deed records from ACRIS provided publication dates for comparable sales. We examined mortgage rates but did not use them because their full release history could not be verified. Distances to amenities and interior condition were not available in the final data. These government sources are public, and the project records their terms. Dates, missing fields and later corrections still limit their quality. Links are listed at the end.
 
 ### 2.2 Cleaning and final population
 
@@ -58,11 +54,11 @@ Prices from 2019–2022 were strongly right-skewed: the median was $760,000, the
 
 Missingness was examined by feature, borough, property type, year and data release. A true zero, such as no commercial area, is different from an unknown value, so unknown values stayed missing until processing within each training fold. With a log target, median and mean imputation performed almost the same: CatBoost scored 0.3975 and 0.3974, Ridge 0.4230 and 0.4229, and the Decision Tree 0.4374 and 0.4371. We chose the median because it is less affected by skewed values, not because it was more accurate. Group-median imputation was also tested with Ridge and made almost no difference. Missing-value indicators had little effect overall. KNN and iterative imputation were not run.
 
-Category codes such as zoning have no natural order. We used one-hot encoding, grouped categories with fewer than ten training records and ignored unseen categories. Frequency encoding increased Ridge RMSLE to 0.4292. A zoning price feature based only on published past sales also performed worse than one-hot encoding. Numeric features were scaled for the shared model pipeline. Scaling is important for Ridge and PCA but is not needed for tree splits. The engineered features are building area per unit, land area per unit and building area per floor. Property age was left out because it nearly duplicated construction year. Price per square foot was excluded because it contains the target.
+Category codes such as zoning have no natural order. We used one-hot encoding, grouped categories with fewer than ten training records and ignored unseen categories. Frequency encoding increased Ridge RMSLE to 0.4292. A zoning price feature based only on published past sales also performed worse than one-hot encoding. Numeric features were scaled for the shared model pipeline. The engineered features are building area per unit, land area per unit and building area per floor. Property age was left out because it nearly duplicated construction year. Price per square foot was excluded because it contains the target.
 
 ### 3.2 Target transformation, outliers and correlated features
 
-We compared targets in dollars, logs and Box-Cox units [7]. Pooled CatBoost RMSLE was 0.4182, 0.3975 and 0.3962, respectively. For Ridge, the scores were 1.1566, 0.4230 and 0.4225. We chose Box-Cox, estimated its parameter from training prices only and converted predictions back to dollars before evaluation. This conversion does not generally produce the expected dollar price.
+We compared targets in dollars, logs and Box-Cox units. Pooled CatBoost RMSLE was 0.4182, 0.3975 and 0.3962, respectively. For Ridge, the scores were 1.1566, 0.4230 and 0.4225. We chose Box-Cox, estimated its parameter from training prices only and converted predictions back to dollars before evaluation.
 
 In the first fold, the variance inflation factors for lot and building area were 23.1 and 18.5, showing strong overlap among features. This makes linear coefficients unstable. Ridge reduces this problem, while trees may divide importance between related features. One source error had a severe effect: a lot frontage recorded as 9,170.17 feet, later corrected to 63 feet, led an uncapped Ridge model to predict $75.1 billion for a home sold for $975,000. We kept the value published at the time rather than applying a future correction. Instead, the final design treats frontage and depth as missing when their product is inconsistent with lot area.
 
@@ -89,13 +85,13 @@ Training used 2019–2021, with five expanding time windows for tuning. We used 
 
 ### 4.1 Baselines and required models
 
-We used global mean and median prices, a neighbourhood median based on past sales, comparable sales, ordinary least squares (OLS) on core features, and Ridge regression [8]. The neighbourhood baseline matters most: a complex model that cannot beat nearby past prices has little value for this task.
+We used global mean and median prices, a neighbourhood median based on past sales, comparable sales, ordinary least squares (OLS) on core features, and Ridge regression. The neighbourhood baseline matters most: a complex model that cannot beat nearby past prices has little value for this task.
 
-A **Decision Tree** divides homes using simple rules and can capture interactions, but its predictions change in steps. **Random Forest** [9] averages many decorrelated trees to reduce variance. Boosting builds trees in sequence. **AdaBoost** for regression [10] gives more weight to cases with large errors. **Gradient Boosting** [11] adds trees that reduce a chosen loss; the selected model used absolute error, which limits the effect of extreme values. **XGBoost** [12] adds regularisation and uses second-order gradients. **LightGBM** [13] uses histogram-based, leaf-wise tree growth for efficiency. **CatBoost** [14] uses ordered methods designed to reduce prediction shift. The shared benchmark used one-hot categories for every model. A separate test of CatBoost's native categorical method did not improve its accuracy.
+A **Decision Tree** divides homes using simple rules and can capture interactions, but its predictions change in steps. **Random Forest** averages many decorrelated trees to reduce variance. Boosting builds trees in sequence. **AdaBoost** for regression gives more weight to cases with large errors. **Gradient Boosting** adds trees that reduce a chosen loss; the selected model used absolute error, which limits the effect of extreme values. **XGBoost** adds regularisation and uses second-order gradients. **LightGBM** uses histogram-based, leaf-wise tree growth for efficiency. **CatBoost** uses ordered methods designed to reduce prediction shift. The shared benchmark used one-hot categories for every model. A separate test of CatBoost's native categorical method did not improve its accuracy.
 
 ### 4.2 Training and tuning
 
-All nine models used the same 59 source features, target and data splits. We tested 15 settings per model in each of five time windows, for 675 fits. Settings were chosen by RMSLE on 34,201 out-of-fold (OOF) predictions, where each prediction was made for a later window not used to train that model. The selected settings were then refitted on 2019–2021 and tested on 22,393 sales from 2022. The equal trial budget makes the comparison consistent, but it does not guarantee the best possible settings for each model.
+All nine models used the same 59 source features, target and data splits. We tested 15 settings per model in each of five time windows, for 675 fits. Settings were chosen by RMSLE on 34,201 out-of-fold (OOF) predictions, where each prediction was made for a later window not used to train that model. The selected settings were then refitted on 2019–2021 and tested on 22,393 sales from 2022.
 
 ### 4.3 Principal component analysis
 
@@ -134,13 +130,13 @@ PCA increased the error in every comparison in Table 3. The components with the 
 | Global mean | 0.6010 | 0.6204 | $460k | $1,262k | 31.7% | −0.011 |
 | OLS (core features) | 0.8108 | 0.8836 | $421k | $974k | 29.9% | 0.397 |
 
-Gradient Boosting had the lowest OOF RMSLE (0.3939) and the lowest 2022 RMSLE of any single model (0.4354). In 2022, the five strongest tree ensembles also beat the comparable-sales baseline (0.4621), but Ridge, PCA with Ridge, the Decision Tree and AdaBoost did not. A complex method is therefore not automatically better than a well-designed local comparison. Random Forest had a much lower error on its training data than on later data, which suggests overfitting. AdaBoost underestimated many prices, but it did better than Gradient Boosting in the lowest price group. The best overall model is not best for every group.
+Gradient Boosting had the lowest OOF RMSLE (0.3939) and the lowest 2022 RMSLE of any single model (0.4354). In 2022, the five strongest tree ensembles also beat the comparable-sales baseline (0.4621), but Ridge, PCA with Ridge, the Decision Tree and AdaBoost did not. Random Forest had a much lower error on its training data than on later data, which suggests overfitting. AdaBoost underestimated many prices, but it did better than Gradient Boosting in the lowest price group. The best overall model is not best for every group.
 
 ### 5.2 Combining models
 
 Averaging models helps when their errors are not identical. For a weighted average, error variance depends on each model's variance and the covariance between their errors. The correlation between XGBoost and LightGBM log errors was 0.984, so combining them adds little diversity. Gradient Boosting's error correlation was 0.920 with Ridge and 0.906 with AdaBoost, but those models were less accurate. Both accuracy and diversity are needed.
 
-We compared 511 equal-weight subsets on both dollar and log scales, as well as constrained weights and stacking [15]. Each stack learned how to combine predictions using only predictions from earlier time windows. Nested OOF scores cover windows 2–5 and 24,608 sales, so they should not be compared directly with the five-window scores in Table 4. Huber regression was tested because it reduces the influence of very large residuals. Table 5 compares the main choices.
+We compared 511 equal-weight subsets on both dollar and log scales, as well as constrained weights and stacking. Each stack learned how to combine predictions using only predictions from earlier time windows. Nested OOF scores cover windows 2–5 and 24,608 sales, so they should not be compared directly with the five-window scores in Table 4. Huber regression was tested because it reduces the influence of very large residuals. Table 5 compares the main choices.
 
 The first stack selected used five models and all 59 features. Later analysis led to three changes. Removing ACS features reduced nested RMSLE from 0.3778 to 0.3767. LightGBM's weight was close to zero and changed sign between samples because the base predictions were highly correlated, with variance inflation factors of 23.4–55.3 (53.0 for LightGBM). Removing it gave 0.3766. Treating inconsistent lot dimensions as missing gave 0.3764. The differences after removing ACS are small and do not show that each change is important on its own. Weighting recent sales more heavily gave 0.3767 and was not chosen. A fixed rule ranked candidates by nested OOF RMSLE and favoured fewer models when scores were within 0.001. Table 5 does not prove that the final choice is globally optimal. The candidates were chosen using earlier findings, including results from 2022, and the tuning windows had already been used.
 
@@ -160,8 +156,6 @@ The first stack selected used five models and all 59 features. Later analysis le
 The final model uses 30 features and was trained on 73,299 sales from 2019–2022. Let <i>p</i><sub>j</sub> be the price predicted by model <i>j</i>. The combined estimate is calculated as follows and limited to the supported price range:
 
 <p class="equation">log(1 + <i>ŷ</i>) = −0.298 + 0.534 log(1 + <i>p</i><sub>GB</sub>) + 0.054 log(1 + <i>p</i><sub>XGB</sub>) + 0.400 log(1 + <i>p</i><sub>RF</sub>) + 0.041 log(1 + <i>p</i><sub>CB</sub>)</p>
-
-Most of the weight goes to Gradient Boosting and Random Forest, two accurate models with different learning methods. The weights are not measures of causal importance. When only basic details are available, the application uses a separate Gradient Boosting model trained for that purpose.
 
 ## 6. Additional Analysis: Features and Visualisation
 
@@ -223,8 +217,6 @@ The weaknesses also differ by model. For 2024 sales above $2 million, RMSLE was 
 | Up to $25,000 | 34 | 3.961 | $873k | $716k | 0.0% | 0.0% |
 | Above $2 million | 621 | 0.513 | $1,497k | −$676k | 49.4% | 38.0% |
 
-Queens and Staten Island had the highest coverage, while Brooklyn and especially Manhattan had lower coverage. Manhattan has only 116 test sales, so its results are uncertain. Full-input coverage also differed by property type: 80.94% for single-family, 74.59% for two-family and 73.08% for three-family homes. These differences may reflect borough, price and property mix rather than the group itself.
-
 ### 7.3 Efficiency and interpretability
 
 Table 7 compares development costs. LightGBM trained fastest among the boosting models, while Gradient Boosting was the most accurate single model. Replacing the five-model stack with four boosters reduced its size by 93.8% and increased RMSLE by 0.0020. These costs are for the development models, not the final model. The choice depends on whether accuracy, speed or storage matters most.
@@ -245,7 +237,7 @@ Table 7 compares development costs. LightGBM trained fastest among the boosting 
 | Decision Tree | 1.54 | 8.1 | 0.023 | 0.4688 |
 | AdaBoost | 53.06 | 16.2 | 0.10 | 0.5139 |
 
-Feature importance was measured by shuffling feature groups in the earlier five-model stack. The resulting increases in RMSLE were 0.093 for size, 0.076 for ACS data and 0.052 for coordinates. We also checked SHAP values [16] and how predictions changed with building area, land area, age and location. As building area increased from 992 to 3,621 square feet, the partial-dependence estimate for the median price rose from $672,262 to $1,096,828. This agrees with the expected value of extra space, although the effects of location and age were not simple straight lines. These results describe patterns learned by an earlier model. They do not show cause and effect or explain individual predictions from the final model. Together, the feature, visualisation, efficiency, robustness, error and interpretability studies address all six optional analyses; at least three were required.
+Feature importance was measured by shuffling feature groups in the earlier five-model stack. The resulting increases in RMSLE were 0.093 for size, 0.076 for ACS data and 0.052 for coordinates. We also checked SHAP values and how predictions changed with building area, land area, age and location. As building area increased from 992 to 3,621 square feet, the partial-dependence estimate for the median price rose from $672,262 to $1,096,828. This agrees with the expected value of extra space, although the effects of location and age were not simple straight lines. These results describe patterns learned by an earlier model. They do not show cause and effect or explain individual predictions from the final model. Together, the feature, visualisation, efficiency, robustness, error and interpretability studies address all six optional analyses; at least three were required.
 
 ## 8. Final Evaluation, Uncertainty and Application
 
@@ -282,7 +274,7 @@ The same final design had a 2022 development RMSLE of 0.4303, compared with 0.46
 
 ### 8.2 Prediction intervals
 
-Intervals were built using split conformal calibration [17] on 17,377 sales from 2023 that were not used to train the model. On the log scale, the interval is the estimate plus or minus 0.299 for the full model and 0.312 for the limited one. Both values come from the absolute errors on the 2023 sales. If calibration and future sales were exchangeable, this method would support 80% coverage on average. Sales from different years may not be, and the method makes no such promise for each borough, price group or home.
+Intervals were built using split conformal calibration on 17,377 sales from 2023 that were not used to train the model. On the log scale, the interval is the estimate plus or minus 0.299 for the full model and 0.312 for the limited one. Both values come from the absolute errors on the 2023 sales. If calibration and future sales were exchangeable, this method would support 80% coverage on average. Sales from different years may not be, and the method makes no such promise for each borough, price group or home.
 
 In 2024, full- and limited-input intervals covered 77.72% and 76.63% of sales, respectively. Full-input coverage fell to 70.32% in Brooklyn and 56.03% in Manhattan. It was 49.44% for 621 sales above $2 million; 285 of the 314 misses were above the interval, and the median error was −$675,694. None of the 34 sales at or below $25,000 was covered (0 of 34), with a median overestimate of $716,047. One global error width cannot correct estimates that are consistently too high or low for a group, and it may not suit groups whose errors vary differently. Borough intervals were also tested, but Manhattan had only 174 calibration sales, fewer than the required 300. We did not change the intervals after seeing the 2024 results. A revised method would need new test data.
 
@@ -298,35 +290,9 @@ The working web application uses the saved final models through a FastAPI servic
 
 ## 9. Discussion, Limitations and Conclusion
 
-The main result is not simply that an ensemble had the lowest error. Dated records, simple baselines and tests on later sales made the results more credible. Tree ensembles captured local price patterns that linear models could not represent easily. Combining accurate models with different errors helped, but the gain over the best single model was modest. PCA did not improve the results. Removing ACS features helped the stack, even though they were useful to Ridge and when tested alone. A feature's value therefore depends on the model, the other features and the period.
-
 These findings have limits. The dataset covers one city and excludes sales below $10,000, interior condition, verified details of unusual transactions and independent appraisals. Uneven retention in 2019 and 2024 may have introduced selection bias. Renumbered parcels may not all be linked, and the source data still contains errors. The development results guided several choices and are not a substitute for the final test. That test covers a single year, with few sales in some groups. The models do not show what causes prices to change, and the intervals are not reliable for every type of home. CasaCast is an academic tool for past valuation dates. It does not replace a professional appraisal.
 
 In conclusion, CasaCast met the dataset, modelling, analysis and application requirements while limiting the use of future information. On the 2024 test sales, the final ensemble had the lowest RMSLE and MAE of the methods tested. The results also identify where its estimates should not be relied on, especially for luxury homes, very low recorded prices and groups with few sales. Future work should add better information on property condition and transactions, preserve more frequent property snapshots, and test time- or price-based calibration using only information known at prediction time. Any updated model should be tested on a new period that has not been used for development.
-
-## References
-
-<div class="refs">
-
-1. S. Rosen, "Hedonic prices and implicit markets," *Journal of Political Economy*, 82(1), 34–55, 1974.
-2. D. De Cock, "Ames, Iowa: Alternative to the Boston Housing data," *Journal of Statistics Education*, 19(3), 2011.
-3. NYC Department of Finance, *Annualized Sales Data*, 2019–2024. nyc.gov/finance.
-4. NYC Department of City Planning, *Primary Land Use Tax Lot Output (PLUTO)*, archived releases.
-5. U.S. Census Bureau, *American Community Survey 5-Year Estimates*, 2017–2021 editions.
-6. NYC Department of Finance, *ACRIS Real Property Master and Legals*. NYC Open Data, bnx9-e6tj and 8h5j-fqxa.
-7. G. Box and D. Cox, "An analysis of transformations," *Journal of the Royal Statistical Society B*, 26(2), 211–252, 1964.
-8. A. Hoerl and R. Kennard, "Ridge regression," *Technometrics*, 12(1), 55–67, 1970.
-9. L. Breiman, "Random forests," *Machine Learning*, 45, 5–32, 2001.
-10. H. Drucker, "Improving regressors using boosting techniques," *ICML*, 107–115, 1997.
-11. J. Friedman, "Greedy function approximation: A gradient boosting machine," *Annals of Statistics*, 29(5), 1189–1232, 2001.
-12. T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," *KDD*, 785–794, 2016.
-13. G. Ke et al., "LightGBM: A highly efficient gradient boosting decision tree," *NeurIPS*, 30, 2017.
-14. L. Prokhorenkova et al., "CatBoost: Unbiased boosting with categorical features," *NeurIPS*, 31, 2018.
-15. D. Wolpert, "Stacked generalization," *Neural Networks*, 5(2), 241–259, 1992.
-16. S. Lundberg and S.-I. Lee, "A unified approach to interpreting model predictions," *NeurIPS*, 30, 2017.
-17. J. Lei et al., "Distribution-free predictive inference for regression," *Journal of the American Statistical Association*, 113(523), 1094–1111, 2018.
-
-</div>
 
 ## Project and Data Links
 

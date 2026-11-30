@@ -6,9 +6,9 @@
 
 | Check | Result |
 |---|---|
-| Report | Nine A4 pages in Times New Roman. Every rendered page is greyscale and was inspected |
-| Report details | Names, roll numbers, PID 7, Nexus, GitHub link, captions and 17 citations checked |
-| Report values | All 179 values inserted from saved results appear in the PDF and Word files. Other fixed facts were checked separately |
+| Report | Eight A4 pages in Times New Roman. Every rendered page is greyscale and was inspected |
+| Report details | Names, roll numbers, PID 7, Nexus, GitHub link, and captions checked. The reference list and citations were removed at the team's request |
+| Report values | Values inserted from saved results appear in the PDF and Word files. Other fixed facts were checked separately |
 | Fresh setup, Python 3.14 | All packages installed and all 10 app data files verified |
 | Fresh test suite, Python 3.14 | **267 passed, 0 failed** ([result](reports/phase13b/fresh_clone_tests.txt)) |
 | Project folder, Python 3.12 | 267 passed, 0 failed, before the final mortgage-download fix |
