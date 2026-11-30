@@ -121,7 +121,9 @@ def sources():
         if not target.exists():
             with TemporaryDirectory() as folder:
                 download = Path(folder) / "download"
-                subprocess.run([curl, "-sSL", "--http1.1", "--fail", "--retry", "2", "-A", "Mozilla/5.0",
+                # FRED rejects a browser user agent, so only the other sites receive one.
+                agent = [] if "stlouisfed.org" in row.official_url else ["-A", "Mozilla/5.0"]
+                subprocess.run([curl, "-sSL", "--http1.1", "--fail", "--retry", "3", "--retry-all-errors", *agent,
                                 "-o", str(download), row.official_url], check=True)
                 if file_digest(download) != row.sha256_checksum:
                     raise SystemExit(f"The published file has changed, so it was not installed: {target.name}")
