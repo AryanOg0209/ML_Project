@@ -1,5 +1,7 @@
 # Phase 02B historical replay
 
+This report preserves the historical replay and feature-roster baseline at checkpoint `e7eecaf`. The subsequent audit closed the Phase 02B feature feasibility gate and measured joint coverage on the freshness-qualified records. [Current compliance matrix](COMPLIANCE_PREPARATION.md)
+
 ## Source recovery and independent execution
 
 The nine original publisher ZIPs were restored to `data/raw/nyc/pluto/historical/`. Six came from their recorded NYC publisher URLs and three came from recorded Wayback captures. The 24v2 transfer stalled and was resumed using 68 contiguous byte ranges. The assembled ZIP matched the frozen SHA-256. Every archive matched its recorded size and SHA-256. The replay parsed the CSVs, checked the complete internal column lists and citywide BBL coverage, and matched the reviewed row counts and invalid-key exceptions. All nine bundles contain the expected edition's README. [Exact names, hashes and availability evidence](validated_local_archives.json) · [Recovery log](archive_restore_attempts.csv)

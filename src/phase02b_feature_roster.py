@@ -87,12 +87,12 @@ def number(text):
     return value if math.isfinite(value) else None
 
 
-def load_parcels(record, wanted):
+def load_parcels(record, wanted, *, extra_fields=(), require_all=True):
     path = RAW / record["filename"]
     with path.open("rb") as stream:
         if file_digest(stream, "sha256").hexdigest() != record["sha256"]:
             raise ValueError(f"Checksum mismatch for {path.name}")
-    selected = {name for name, _, _, _ in PLUTO} | {"resarea", "yearalter1", "yearalter2", "bct2020"}
+    selected = {name for name, _, _, _ in PLUTO} | {"resarea", "yearalter1", "yearalter2", "bct2020"} | set(extra_fields)
     found = {}
     with ZipFile(path) as archive:
         for member, expected in record["schema"].items():
@@ -108,7 +108,7 @@ def load_parcels(record, wanted):
                         if bbl in found:
                             raise ValueError(f"Duplicate PLUTO row for {bbl}")
                         found[bbl] = {field: row[index].strip() or None for field, index in indices.items()}
-    if found.keys() != wanted:
+    if require_all and found.keys() != wanted:
         raise ValueError(f"Historical match cannot be reconciled to {path.name}")
     return found
 

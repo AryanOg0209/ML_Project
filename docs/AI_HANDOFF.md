@@ -2,9 +2,9 @@
 
 ## Current state
 
-Phase 02B is **BLOCKED**. [PROJECT_STATE.json](PROJECT_STATE.json) is the phase ledger. The [implementation masterplan](IMPLEMENTATION_MASTERPLAN.md), [prediction contract](PREDICTION_CONTRACT.md), [decisions](DECISIONS.md) and [blockers](BLOCKERS.md) define the project's rules. Checkpoints e917fc0 and 2e35fa0 are historical. This handoff records the current work in progress.
+Phase 02B is **COMPLETE**. Phase 03 awaits the project owner's explicit authorization. [Phase ledger](PROJECT_STATE.json) · [Implementation masterplan](IMPLEMENTATION_MASTERPLAN.md) · [Prediction contract](PREDICTION_CONTRACT.md) · [Decisions](DECISIONS.md) · [Blockers](BLOCKERS.md)
 
-The latest pass restored all nine PLUTO ZIPs, independently replayed 129,760 historical matches and 128,815 complete-core rows with zero future matches. The exact 365-day case leaves 100,898 six-field rows before cleaning, and the field-specific sensitivity leaves 107,007. The historical roster and remaining feature feasibility work are recorded separately. [Replay evidence and commands](../reports/phase02b/REPLAY_VERIFICATION.md)
+Local checkpoint `e7eecaf` preserves the verified nine-release PLUTO replay. The six-year cohort contains 129,760 historical matches with zero future matches. Of the 128,815 original complete-core records, 107,007 pass the field-specific check and 106,990 also have at least 50 usable candidate values. The audited feature set contains 56 features. [Phase 02B compliance evidence](../reports/phase02b/COMPLIANCE_PREPARATION.md)
 
 The original Ames predictor remains the legacy demo. The NYC project targets sale prices for single-, two- and three-family dwellings. The four frozen roles are 2019–2021 training, 2022 validation, 2023 calibration and 2024 final evaluation. Phase 03, final training and holdout evaluation require instructions from the project owner.
 
@@ -17,15 +17,15 @@ Phase 02 joined historical sales by BBL to contemporary PLUTO 26v3. It exposed 2
 - Nine reviewed releases matched 129,760 of 130,012 preliminary candidates across all four roles. Zero selected snapshots postdated the sale cutoff.
 - 128,815 matched rows had the six checked core fields before a freshness policy or Phase 03 cleaning. This is a provisional count.
 - Development matched 92,694 of 92,796 candidates. Median 2022 age fell from 1,032 to 215 days. A 365-day cutoff retained 89,476 development rows and remains a diagnostic.
-- The NYC registry audits 69 candidates. 35 are conditional, 16 pending, 9 forbidden and 9 redundant. The 50-feature gate remains open. Mortgage rates remain excluded pending complete publication and vintage evidence.
+- The final Phase 02B feature audit generated 66 columns and qualified 56. The inference contract covers archived parcel attributes, vintage-compatible ACS tract measures and valuation month. Mortgage rates remain excluded pending complete publication and vintage evidence. [Feature contract](../reports/phase02b/feature_availability_contract.csv)
 - Calibration and final features and targets have separate stores. Ordinary NYC loaders accept only train and validation. The restricted historical check reads held-out features and exports aggregate counts. The same OS user can still open legacy files directly.
-- The prior nine-release development Parquet reproduced byte for byte. That checkout passed 46 tests and 15 subtests in 8.55 seconds. The current run is recorded separately. [Final verification](../reports/phase02b/FINAL_VERIFICATION.md)
+- The nine-release replay and the subsequent development feature Parquet reproduced byte for byte. [Source replay](../reports/phase02b/REPLAY_VERIFICATION.md) · [Feature rerun hashes](../reports/phase02b/feature_feasibility_replay.json) · [Test log](../reports/phase02b/feature_feasibility_tests.txt)
 
 ## Where to resume
 
 1. The nine checksummed ZIPs are in the ignored historical data directory. Use an isolated run directory for replay. Continue investigating a substantiated 2023 refresh and early-2024 coverage before PLUTO 24v2 becomes available. [Archive inventory](../reports/phase02b/verified_historical_manifest.csv) · [Future refreshes](../reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md)
 2. Read [access and mortgage audit](../reports/phase02b/ACCESS_AND_MACRO.md) before any calibration or final operation. Keep release-age policy development-only. Restricted output can contain counts and integrity results.
-3. Profile the historical development fields and complete the dated Census and geography joins. Preserve the 100,000-record and 50-meaningful-feature gates. [Feature review](../reports/phase02b/feature_eligibility_verification.csv) · [Feature feasibility](../reports/phase02b/FEATURE_FEASIBILITY.md)
+3. After authorization, use the feature contract and freshness evidence to confirm the formal 100,000-record and 50-feature gates on the cleaned dataset. [Feature contract](../reports/phase02b/feature_availability_contract.csv) · [Remaining work](BLOCKERS.md)
 
 ## Local reproduction
 

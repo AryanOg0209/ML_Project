@@ -76,6 +76,25 @@ def aggregate_inventory(directory, reports):
         stream.write(f"{datetime.now(timezone.utc).isoformat()},frozen_eligibility_aggregate,2019-2024\n")
 
 
+def restricted_features(con, restricted_root, role):
+    """Open the frozen feature store for an operational audit with no target access."""
+    if role not in ("calibration", "final"):
+        raise ValueError(f"Unknown restricted feature role: {role}")
+    source = restricted_root.resolve() / role / "features" / "cohort.parquet"
+    if not source.is_file() or source.resolve() != source:
+        raise ValueError(f"Missing or redirected restricted feature store for {role}")
+    features = con.read_parquet(str(source))
+    if set(features.columns) != set(RESTRICTED_FEATURES):
+        raise ValueError(f"Unexpected columns in restricted feature store for {role}")
+    year, = ROLES[role]
+    if features.filter(f"""sale_year IS DISTINCT FROM {year}
+                           OR year(try_cast(sale_date AS DATE)) IS DISTINCT FROM {year}
+                           OR borough_name IS NULL OR property_type IS NULL
+                           OR transaction_id IS NULL""").limit(1).fetchall():
+        raise ValueError(f"Unexpected metadata in restricted feature store for {role}")
+    return features
+
+
 def historical_inventory(con, restricted_root, reports, include_development=False):
     """Apply fixed historical checks to held-out cohorts and expose counts only."""
     from src.phase02b import CORE_FIELDS_PRESENT, PHASE, historical_join
@@ -86,22 +105,10 @@ def historical_inventory(con, restricted_root, reports, include_development=Fals
         load_source_ages(con, PHASE / "documented_source_vintages.csv")
         diagnostics.append(collect_diagnostics(con))
     rows = []
-    restricted_root = restricted_root.resolve()
     for role in ("calibration", "final"):
         con.execute("DROP TABLE IF EXISTS matched")
         con.execute("DROP TABLE IF EXISTS development")
-        source = restricted_root / role / "features" / "cohort.parquet"
-        if not source.is_file() or source.resolve() != source:
-            raise ValueError(f"Missing or redirected restricted feature store for {role}")
-        features = con.read_parquet(str(source))
-        if set(features.columns) != set(RESTRICTED_FEATURES):
-            raise ValueError(f"Unexpected columns in restricted feature store for {role}")
-        year, = ROLES[role]
-        if features.filter(f"""sale_year IS DISTINCT FROM {year}
-                               OR year(try_cast(sale_date AS DATE)) IS DISTINCT FROM {year}
-                               OR borough_name IS NULL OR property_type IS NULL
-                               OR transaction_id IS NULL""").limit(1).fetchall():
-            raise ValueError(f"Unexpected metadata in restricted feature store for {role}")
+        features = restricted_features(con, restricted_root, role)
         features.project("""*, NULL::VARCHAR AS exclusion_reason,
             timezone('America/New_York', sale_date::TIMESTAMP) AS prediction_timestamp
         """).create_view("development")

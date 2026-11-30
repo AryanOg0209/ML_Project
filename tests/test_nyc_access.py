@@ -122,6 +122,7 @@ def test_historical_inventory_needs_only_restricted_features(tmp_path):
                 TIMESTAMPTZ '2022-07-12T11:49:19Z' AS available_at,
                 TIMESTAMPTZ '2022-10-01T04:00:00Z' AS prediction_timestamp,
                 DATE '2022-10-01' AS sale_date, 2022 AS sale_year, 'manhattan' AS borough_name,
+                'single_family' AS property_type,
                 123 AS snapshot_age_days, {attributes};
         """)
         historical_inventory(con, tmp_path, tmp_path, include_development=True)
@@ -134,6 +135,10 @@ def test_historical_inventory_needs_only_restricted_features(tmp_path):
             ("2022", "1"), ("2023", "1"), ("2024", "0")
         ]
         assert all("transaction_id" not in path.read_text() for path in tmp_path.glob("*.csv"))
+        with (tmp_path / "historical_core_exclusions.csv").open(newline="") as stream:
+            assert [(row["outcome"],row["transactions"]) for row in csv.DictReader(stream)] == [
+                ("complete_after_mask", "1"), ("complete_after_mask", "1"), ("complete_after_mask", "1")
+            ]
         features = tmp_path / "calibration/features/cohort.parquet"
         replacement = features.with_name("poisoned.parquet")
         con.read_parquet(str(features)).project("*, 123456789 AS sale_price").write_parquet(str(replacement))

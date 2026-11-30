@@ -38,18 +38,13 @@ This document tracks all active and resolved blockers across all project phases.
 
 The earlier Phase 02 sign-off was reopened by the historical availability audit. The Phase 02B ledger and final checklist record the current blockers.
 
-## Phase 02B active blockers
+## Phase 02B blocker disposition
 
-Verified PLUTO download and public availability coverage for 2019–2024, including a predecessor for early 2019, are required. The discovered 20v7 CSV URL returns HTTP 403 from this environment. Its GitHub notes timestamp does not independently establish when the dataset bytes were public. See reports/phase02b/AUDIT.md for exact source and manual steps. Historical comparison, coverage, meaningful feature and record gates remain open. Further gates include mortgage vintages and restricted label storage.
+Archive restoration, point-in-time replay and the record and feature feasibility checks passed. The six-year cohort has 107,007 records with freshness-qualified core fields before cleaning. Dated Census joins support the count of meaningful features needed for the feasibility gate. The shared OS account limitation remains explicit. [Compliance matrix](../reports/phase02b/COMPLIANCE_PREPARATION.md) · [Access audit](../reports/phase02b/ACCESS_AND_MACRO.md)
 
-Phase 02B follow-up measured 130,012 frozen-screen candidates across all six partitions through a restricted aggregate. This count did not require model-development access to held-out prices. Verified eligible counts still require historical matching. Manual archive intake is documented in reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md.
+## Open requirements for subsequent phases
 
-The audit confirmed the previously published pilot values directly from the persisted output. Expanded archive validation and development freshness checks remain in progress. The critical acquisition gaps are an appropriate 2023 release and early-2024 coverage. The archive index returned no payload captures for the official 22v3, 23v1, 23v2 and 23v3.1 ZIP URLs tried. The 2024 targets are stored separately by the restricted command, with a shared-OS-account limitation documented. Formal record and feature compliance remain pending Phase 03.
-
-## Current actions for Phase 02B
-
-- Archive restoration and the nine-release historical replay passed. The recovered files reside in `data/raw/nyc/pluto/historical/` and match all recorded SHA-256 digests. Training, validation, calibration and final years retain their frozen roles. [Replay evidence](../reports/phase02b/REPLAY_VERIFICATION.md)
-- Request an original citywide 2023 and early-2024 refresh from NYC Planning where feasible. Ten publisher CSV or unclipped geodatabase URLs returned 404 and the Wayback probes returned no exact captures. Use the measured age sensitivities and field-level availability discipline in the interim. An arbitrary 365-day cutoff is insufficient as a release gate. [Probes](../reports/phase02b/final_source_probes.csv) · [Manual download list](../reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md)
-- Complete the historical development-cohort feature audit and dated external joins. The 59-candidate roster demonstrates which sources can contribute, and 15 candidates have measured Census source profiles. The modelling count remains open. Mortgage stays excluded. [Feature feasibility](../reports/phase02b/FEATURE_FEASIBILITY.md)
-
-Application-level holdout checks passed. Assign a separate account and access-controlled vault if operating-system isolation becomes a project requirement. The current shared-account limitation is documented. [Access audit](../reports/phase02b/ACCESS_AND_MACRO.md)
+- Obtain the project owner's explicit authorization before Phase 03. Formal dataset compliance still requires deed-level deduplication and eligibility, cleaning, fold-safe preprocessing, and a final count of distinct model inputs against the cleaned cohort.
+- Fresher PLUTO data for 2023 and early 2024 would reduce stale dynamic fields. The reviewed archives and source-age mask support the present feasibility result. The exact publisher and archive gaps remain documented if recovery becomes necessary. [Source probes](../reports/phase02b/final_source_probes.csv) · [Archive recovery paths](../reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md)
+- The 2018 extension is a contingency. Moving past the December pilot requires a publication-verified predecessor release and deduplication across years.
+- Operating-system isolation requires a separate account or access-controlled vault if the project owner adopts that protection requirement. The application currently confines restricted access to feature-only operational checks and aggregate output.

@@ -1,0 +1,106 @@
+{
+  "development_matches": 92694,
+  "restricted_feature_matches": {
+    "2024": 18829,
+    "2023": 18237
+  },
+  "verified_for_feasibility": 56,
+  "by_source": {
+    "PLUTO": 26,
+    "ACS": 29,
+    "calendar": 1
+  },
+  "by_status": {
+    "verified for feasibility": 56,
+    "insufficient development coverage": 5,
+    "constant or near-constant in development": 4,
+    "reserve: open-ended historical estimates remain incomplete": 1
+  },
+  "core_by_year": {
+    "2019": {
+      "core_fields": 23165,
+      "core_after_mask": 9579
+    },
+    "2020": {
+      "core_fields": 18625,
+      "core_after_mask": 18625
+    },
+    "2021": {
+      "core_fields": 26421,
+      "core_after_mask": 26421
+    },
+    "2022": {
+      "core_fields": 23849,
+      "core_after_mask": 23849
+    },
+    "2023": {
+      "core_fields": 18075,
+      "core_after_mask": 18075
+    },
+    "2024": {
+      "core_fields": 18680,
+      "core_after_mask": 10458
+    }
+  },
+  "proposed": 13,
+  "remaining_to_50": 0,
+  "selected": [
+    "lotarea",
+    "bldgarea",
+    "residential_floor_share",
+    "lotfront",
+    "lotdepth",
+    "bldgfront",
+    "bldgdepth",
+    "numbldgs",
+    "numfloors",
+    "unitsres",
+    "bldgclass",
+    "yearbuilt",
+    "proxcode",
+    "irrlotcode",
+    "lottype",
+    "bsmtcode",
+    "zonedist1",
+    "landuse",
+    "residfar",
+    "commfar",
+    "facilfar",
+    "splitzone",
+    "latitude",
+    "longitude",
+    "comarea",
+    "special_zoning_district",
+    "tract_vacancy_share",
+    "tract_renter_share",
+    "tract_detached_housing_share",
+    "tract_large_multifamily_share",
+    "tract_studio_share",
+    "tract_large_unit_share",
+    "tract_electric_heat_share",
+    "tract_no_vehicle_share",
+    "tract_transit_commute_share",
+    "tract_long_commute_share",
+    "tract_crowded_share",
+    "tract_household_size",
+    "tract_median_gross_rent",
+    "tract_housing_density",
+    "tract_vacant_for_rent_share",
+    "tract_median_rooms",
+    "tract_median_move_year",
+    "tract_oil_heat_share",
+    "tract_three_plus_vehicle_share",
+    "tract_work_from_home_share",
+    "tract_walk_commute_share",
+    "tract_incomplete_plumbing_share",
+    "tract_incomplete_kitchen_share",
+    "tract_owner_mortgage_share",
+    "tract_median_owner_cost",
+    "tract_rent_burden_share",
+    "tract_pre_1940_share",
+    "tract_attached_house_share",
+    "tract_population_density",
+    "valuation_month"
+  ],
+  "development_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
+}

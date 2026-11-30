@@ -84,7 +84,7 @@
     },
     "02": {
       "name": "Source acquisition and point-in-time integration",
-      "status": "BLOCKED",
+      "status": "COMPLETE",
       "verification_reopened_by": "02B",
       "completed_tasks": [
         "Acquired 30 NYC DOF Annualized Sales spreadsheets across all 5 boroughs for 2019–2024 (499,775 raw transactions)",
@@ -138,7 +138,8 @@
         "tests/test_phase02_integration.py",
         "reports/phases/phase_02.md"
       ],
-      "blockers": []
+      "blockers": [],
+      "verification_resolved_by": "02B"
     },
     "03": {
       "name": "Cleaning, feature registry, EDA and leakage audit",
@@ -238,7 +239,7 @@
     },
     "02B": {
       "name": "Historical integration audit, remediation and verification",
-      "status": "BLOCKED",
+      "status": "COMPLETE",
       "completed_tasks": [
         "Baseline regression suite",
         "Development-only provisional exposure and reconciliation",
@@ -269,7 +270,13 @@
         "Independently replayed the nine-release historical join across six years and reproduced the prior development Parquet hash",
         "Measured exact reference-age and field-specific retained/core counts without holdout outcomes",
         "Profiled all 59 roster slots and a Census reserve on the label-free development history",
-        "Verified the December 2018 extension pilot against the historical 18v1 snapshot without changing frozen roles"
+        "Verified the December 2018 extension pilot against the historical 18v1 snapshot without changing frozen roles",
+        "Checkpointed verified historical integration at e7eecaf without raw data or protected targets",
+        "Reconciled all 21808 freshness exclusions by year, borough, property type, release and affected group",
+        "Verified five published ACS editions using edition-compatible tracts and same-edition Gazetteer areas",
+        "Generated 66 candidate columns and qualified 56 features on both development cohorts",
+        "Measured 107007 freshness-qualified matches, including 106990 with at least 50 usable candidate values",
+        "Recorded dated inference methods and confirmed restricted-period coverage without opening targets"
       ],
       "tests": [
         {
@@ -325,6 +332,22 @@
           "passed": 53,
           "subtests_passed": 15,
           "seconds": 13.64
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q",
+          "status": "PASS",
+          "exit_code": 0,
+          "passed": 127,
+          "subtests_passed": 15,
+          "seconds": 12.54,
+          "evidence": "reports/phase02b/feature_feasibility_tests.txt"
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m src.phase02b_feature_matrix",
+          "exit_code": 0,
+          "status": "PASS",
+          "summary": "Repeated with a separate output directory. Development Parquet and six aggregate reports reproduced byte for byte.",
+          "evidence": "reports/phase02b/feature_feasibility_replay.json"
         }
       ],
       "artifacts": [
@@ -361,23 +384,36 @@
         "reports/phase02b/replayed_historical_freshness_retention.csv",
         "reports/phase02b/replayed_historical_field_specific_core.csv",
         "reports/phase02b/replayed_development_freshness_policy.csv",
-        "reports/phase02b/earlier_training_historical_pilot.csv"
+        "reports/phase02b/earlier_training_historical_pilot.csv",
+        "src/phase02b_census.py",
+        "src/phase02b_feature_matrix.py",
+        "tests/test_phase02b_feature_matrix.py",
+        "reports/phase02b/COMPLIANCE_PREPARATION.md",
+        "reports/phase02b/historical_core_exclusions.csv",
+        "reports/phase02b/historical_core_age_sensitivities.csv",
+        "reports/phase02b/census_historical_sources.csv",
+        "reports/phase02b/acs_vintage_coverage.csv",
+        "reports/phase02b/feature_availability_contract.csv",
+        "reports/phase02b/feature_coverage_by_group.csv",
+        "reports/phase02b/usable_features_per_property.csv",
+        "reports/phase02b/core_cohort_feature_coverage.csv",
+        "reports/phase02b/feature_matrix_summary.json",
+        "reports/phase02b/feature_feasibility_replay.json",
+        "reports/phase02b/feature_feasibility_tests.txt"
       ],
-      "blockers": [
-        "Validate earlier Census releases with matching historical geography and at least five additional historically supportable features",
-        "Confirm harmonized coverage of the eventual feature schema; sparse PLUTO fields may widen the additional-feature requirement",
-        "Newer citywide 2023 and early-2024 PLUTO remains a source-quality gap, with an audited field-masking sensitivity available"
-      ]
+      "blockers": [],
+      "completed_at": "2026-11-30T15:02:27+05:30"
     }
   },
   "dataset_id": "NYC_DOF_SALES_2019_2024_PLUTO_PRIMARY",
   "dataset_sha256": "913a447814b7e8011f074d2fe9ae8080f339cf018a3ef1c099d300eb0e2aeeb1",
-  "dataset_compliance": "PENDING: independent replay reproduced 130012 preliminary candidates, 129760 historical matches and 128815 with six core fields. The field-specific sensitivity retained 107007 complete-core rows. Formal Phase 03 eligibility and features remain open.",
+  "dataset_compliance": "PENDING formal Phase 03 verification. Phase 02B demonstrated 107007 freshness-qualified core records and 56 meaningful usable features before cleaning.",
   "historical_development_replay_sha256": "7ab42da4dfa1a823ac3de6ce8c926961bdb7e7832cf3445ffe725e3a4b3f6761",
   "split_manifest_sha256": null,
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "e917fc0",
-  "next_action": "Validate earlier dated Census joins, field harmonization and the priority LION/NCES additions in reports/phase02b/REPLAY_VERIFICATION.md. Phase 03 requires explicit authorization.",
-  "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user."
+  "last_verified_commit": "e7eecaf216f7ea2c7cdaeffe204fc951d1f23c03",
+  "next_action": "Await explicit authorization for Phase 03 cleaning and formal compliance checks.",
+  "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage.",
+  "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

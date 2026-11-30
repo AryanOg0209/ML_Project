@@ -1,0 +1,14 @@
+{
+  "baseline_seconds": 145.52,
+  "repeat_seconds": 130.34,
+  "deterministic": true,
+  "development_parquet_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630",
+  "aggregate_sha256": {
+    "feature_availability_contract.csv": "0961ec8e2541ba941c8dbc5921d99c8b8bba5b7b91a4d82e3511ffdd03c1ca90",
+    "feature_coverage_by_group.csv": "95a2ea81194bcb396aac852e0fccb743e214edd36d6145ce140fefc0ecb29614",
+    "usable_features_per_property.csv": "f25a015e17184ad10abb95b3ee7bf4a0da85c26e986a927f595b2e6fa5b84c31",
+    "core_cohort_feature_coverage.csv": "d3f904082927d276b3f327efbfea2dfd42897d16518357559d1ed9ba5d7b7cb0",
+    "acs_vintage_coverage.csv": "f6fb291967038dfb8607d3bc69a47c6e5232ad19d0c48ab82744c81d93023256",
+    "feature_matrix_summary.json": "6ec65cc2e6380eca5e80d3f722f99e9ed95b0314883c52a4f08af5d06ba4fc04"
+  }
+}

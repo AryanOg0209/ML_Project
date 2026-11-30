@@ -3,6 +3,9 @@ import csv
 
 from src.phase02b import CORE_FIELDS_PRESENT
 
+CORE_FRESHNESS_DAYS = 730
+CORE_GROUPS_FRESH = f"building_age BETWEEN 0 AND {CORE_FRESHNESS_DAYS} AND zoning_age BETWEEN 0 AND {CORE_FRESHNESS_DAYS}"
+
 
 def load_source_ages(con, path):
     con.read_csv(str(path), header=True).create_view("source_vintages")
@@ -20,8 +23,21 @@ def load_source_ages(con, path):
     """)
 
 
+def core_scoring_sql(*, include_transaction_id=False):
+    identity = "transaction_id, " if include_transaction_id else ""
+    return f"""
+        SELECT {identity}sale_year, borough_name, property_type, release_id,
+               coalesce(({CORE_FIELDS_PRESENT}), false) AS core_fields,
+               date_diff('day', v.building_date, sale_date) AS building_age,
+               date_diff('day', v.zoning_date, sale_date) AS zoning_age
+        FROM matched h LEFT JOIN core_source_vintages v ON h.release_id = v.release
+        WHERE join_status = 'matched_exact_bbl'
+    """
+
+
 def collect_diagnostics(con):
     """Summarize the current matched table without selecting any transaction labels."""
+    core_scoring = core_scoring_sql()
     queries = {
         "historical_coverage_by_borough": con.sql(f"""
             SELECT sale_year, borough_name, count(*) AS candidates,
@@ -63,20 +79,38 @@ def collect_diagnostics(con):
             FROM scored GROUP BY ALL ORDER BY sale_year, max_days NULLS LAST
         """),
         "historical_field_specific_core": con.sql(f"""
-            WITH scored AS (
-                SELECT sale_year, ({CORE_FIELDS_PRESENT}) AS core_fields,
-                       date_diff('day', v.building_date, sale_date) AS building_age,
-                       date_diff('day', v.zoning_date, sale_date) AS zoning_age
-                FROM matched h LEFT JOIN core_source_vintages v ON h.release_id = v.release
-                WHERE join_status = 'matched_exact_bbl'
-            )
+            WITH scored AS ({core_scoring})
             SELECT sale_year, count(*) AS matched,
                    count(*) FILTER (WHERE core_fields) AS core_before_mask,
                    count(*) FILTER (WHERE core_fields AND (building_age IS NULL OR zoning_age IS NULL))
                        AS core_missing_dynamic_source_date,
-                   count(*) FILTER (WHERE core_fields AND building_age BETWEEN 0 AND 730
-                                                      AND zoning_age BETWEEN 0 AND 730) AS core_after_mask
+                   count(*) FILTER (WHERE core_fields AND {CORE_GROUPS_FRESH}) AS core_after_mask
             FROM scored GROUP BY ALL ORDER BY ALL
+        """),
+        "historical_core_exclusions": con.sql(f"""
+            WITH scored AS ({core_scoring})
+            SELECT sale_year, borough_name, property_type, release_id,
+                   CASE WHEN NOT core_fields THEN 'missing_original_core'
+                        WHEN building_age < 0 OR zoning_age < 0 THEN 'future_group_source'
+                        WHEN building_age IS NULL AND zoning_age IS NULL THEN 'both_group_dates_unknown'
+                        WHEN building_age IS NULL THEN 'building_date_unknown'
+                        WHEN zoning_age IS NULL THEN 'zoning_date_unknown'
+                        WHEN building_age > 730 AND zoning_age > 730 THEN 'both_groups_stale'
+                        WHEN building_age > 730 THEN 'building_only_stale'
+                        WHEN zoning_age > 730 THEN 'zoning_only_stale'
+                        ELSE 'complete_after_mask' END AS outcome,
+                   count(*) AS transactions
+            FROM scored GROUP BY ALL ORDER BY ALL
+        """),
+        "historical_core_age_sensitivities": con.sql(f"""
+            WITH scored AS ({core_scoring})
+            SELECT sale_year, borough_name, property_type, max_days,
+                   count(*) AS matched,
+                   count(*) FILTER (WHERE core_fields) AS complete_before_mask,
+                   count(*) FILTER (WHERE core_fields AND building_age BETWEEN 0 AND max_days
+                                                      AND zoning_age BETWEEN 0 AND max_days) AS complete_after_mask
+            FROM scored CROSS JOIN (VALUES (540), (730), (1095)) AS caps(max_days)
+            GROUP BY ALL ORDER BY ALL
         """),
     }
     return {
