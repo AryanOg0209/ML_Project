@@ -83,3 +83,7 @@ Phase 10 (Analyses C, D, and F) is complete (`206 passed, 15 subtests passed`, `
 ## Latest handoff - Phase 13B
 
 All 261 tests pass on Python 3.12 and 3.14. All 51 production HTTP checks and 10 Chrome checks pass. The historical PLUTO, Census, ACRIS and leakage replay remains open, so Phase 13B is **IN_PROGRESS**. Do not use `integrated_sales.parquet` for modelling, calibration or serving. The predictor, intervals and Phase 12 evidence are unchanged. Work is on `remediation/phase-13b-reliability-audit`, and data stays outside Git. Do not start Phase 14 automatically. [Audit](../reports/phase13b/END_TO_END_AUDIT.md) · [Tests](../reports/phase13b/END_TO_END_TEST_REPORT.md)
+
+## Final submission
+
+The report is `deliverables/final_report/PID7_Nexus.pdf`. The team asked for no slides. Interface text was simplified, and displayed results and limits now come from the API. All 267 tests pass in a fresh checkout. The public repository does not contain the app data. Phase 13B remains **IN_PROGRESS** because the full historical replay has not been run. [Release checks](../RELEASE_VERIFICATION.md)

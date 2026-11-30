@@ -890,7 +890,9 @@
         "Passed 51 production HTTP checks",
         "Verified 33 source files and reproduced saved Phase 02 tables",
         "Rebuilt Phase 04 folds with exact recorded hashes",
-        "Fixed saved ensemble paths and passed the full test suite"
+        "Fixed saved ensemble paths and passed the full test suite",
+        "Built the nine-page PID7_Nexus report",
+        "Verified fresh-checkout setup and data restoration"
       ],
       "remaining_tasks": [
         "Replay historical PLUTO, Census, ACRIS, deduplication and leakage checks"
@@ -906,8 +908,8 @@
           "id": "REGRESSION",
           "command": "python -m pytest -q",
           "status": "PASS",
-          "summary": "261 passed, 0 failed, 15 subtests passed on Python 3.12 and 3.14",
-          "evidence": "reports/phase13b/full_suite_complete.txt"
+          "summary": "267 passed, 0 failed, 15 subtests passed in a fresh Python 3.14 checkout",
+          "evidence": "reports/phase13b/fresh_clone_tests.txt"
         },
         {
           "id": "PRODUCTION_HTTP",
@@ -947,7 +949,12 @@
         "reports/phase13b/full_suite_python312.txt",
         "reports/phase13b/production_http_e2e.txt",
         "reports/phase13b/full_suite_complete.txt",
-        "reports/phase13b/browser_e2e.txt"
+        "reports/phase13b/browser_e2e.txt",
+        "deliverables/final_report/PID7_Nexus.pdf",
+        "DELIVERABLES.md",
+        "RELEASE_VERIFICATION.md",
+        "docs/RUNTIME_DATA_MANIFEST.csv",
+        "src/restore_data.py"
       ],
       "blockers": []
     }

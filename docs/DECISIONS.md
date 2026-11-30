@@ -261,3 +261,9 @@ Chronological unseen-parcel evaluation remains primary. Reserve later parcel pro
 - Keep the global intervals. Existing Q4 2023 comparisons are exploratory, and any replacement needs unused evaluation data. [Reliability report](../reports/phase13b/MODEL_RELIABILITY_REPORT.md)
 - Keep startup blocked when the comparable reference is missing. The offline model setup is for tests only.
 - Rebuild missing test inputs in temporary locations. Install files only after checking recorded hashes or, where no file hash exists, saved aggregate tables. Use the provisional Phase 02 dataset only for its regression tests and aggregate checks.
+
+## Final submission decisions
+
+- Submit only the report, named `PID7_Nexus.pdf`. Remove the slides at the team's request.
+- Keep app data out of the public repository. Restore it from a private package after checking every file.
+- Keep one copy of the Ames models in `models/ames_legacy/`.
