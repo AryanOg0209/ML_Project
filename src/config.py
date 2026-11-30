@@ -4,7 +4,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 RAW_CSV = DATA_DIR / "raw" / "AmesHousing.csv"
-MODELS_DIR = ROOT / "models"
+MODELS_DIR = ROOT / "models" / "ames_legacy"  # Ames prototype only
 REPORTS_DIR = ROOT / "reports"
 FIG_DIR = REPORTS_DIR / "figures"
 

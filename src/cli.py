@@ -135,13 +135,13 @@ def cmd_repo_audit(args):
     key_files = [
         "requirements.txt",
         ".gitignore",
-        "CasaCast_Implementation_Masterplan.md",
+        "docs/IMPLEMENTATION_MASTERPLAN.md",
         "Topic7_Real_Estate_Prices.pdf",
-        "ONBOARDING_GUIDE.md",
-        "PLAN.md",
+        "docs/ames_legacy/ONBOARDING_GUIDE.md",
+        "docs/ames_legacy/PLAN.md",
         "README.md",
         "data/raw/AmesHousing.csv",
-        "models/metadata.json",
+        "models/ames_legacy/metadata.json",
         "reports/benchmark.csv",
     ]
     print("\nKey Artifact Existence:")
