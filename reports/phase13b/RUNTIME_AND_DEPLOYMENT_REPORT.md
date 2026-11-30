@@ -24,6 +24,14 @@ python3 -m venv .venv
 .venv/bin/python -m src.phase13b_audit
 ```
 
+On the computer that has the verified data, run this from the project root to package the 11 files needed for serving and the first missing Phase 08 input:
+
+```shell
+tar -czf casacast_data.tar.gz data/processed/nyc/phase11/comparable_reference.parquet data/processed/nyc/phase03/verified_v1/train/2019_features.parquet data/processed/nyc/phase03/verified_v1/train/2019_targets.parquet data/processed/nyc/phase03/verified_v1/train/2020_features.parquet data/processed/nyc/phase03/verified_v1/train/2020_targets.parquet data/processed/nyc/phase03/verified_v1/train/2021_features.parquet data/processed/nyc/phase03/verified_v1/train/2021_targets.parquet data/processed/nyc/phase03/verified_v1/validation/2022_features.parquet data/processed/nyc/phase03/verified_v1/validation/2022_targets.parquet data/splits/phase04/verified/manifest.parquet data/splits/phase04/verified/summary.json
+```
+
+This package leaves out the 2024 target files. The Phase 02 tests need more files, including 2024 sales data. Transfer those separately, only where access is allowed.
+
 1. Get the files in [restoration_manifest.csv](restoration_manifest.csv) from the verified project machine. Keep the listed paths and check data licences before sharing them.
 2. Restore `comparable_reference.parquet` first. Every prediction needs it. The eight development files and `manifest.parquet` are also needed for metadata, the CSV template and market views.
 3. Run the audit again. Files with a recorded hash must show `VERIFIED`. Two entries have no recorded hash in the manifest and must be checked separately.

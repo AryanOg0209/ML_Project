@@ -82,4 +82,4 @@ Phase 10 (Analyses C, D, and F) is complete (`206 passed, 15 subtests passed`, `
 
 ## Latest handoff - Phase 13B
 
-Phase 13B is **BLOCKED** by missing external data. Code fixes are in local checkpoint `0b2f3e4` on `remediation/phase-13b-reliability-audit`. The full suite has 238 passes and 17 failures at missing inputs. The predictor, intervals and Phase 12 evidence are unchanged. Restore the manifest files, run `python -m src.phase13b_audit`, then run the full suite. Investigate any new failures. Do not start Phase 14 automatically. [Audit](../reports/phase13b/END_TO_END_AUDIT.md) · [Issues](../reports/phase13b/ISSUE_REGISTER.csv)
+Phase 13B is **BLOCKED** by missing external data. Code fixes are in local checkpoint `0b2f3e4` on `remediation/phase-13b-reliability-audit`. The full suite has 240 passes and 17 failures at missing inputs. The predictor, intervals and Phase 12 evidence are unchanged. Restore the manifest files, run `python -m src.phase13b_audit`, then run the full suite. Investigate any new failures. Do not start Phase 14 automatically. [Audit](../reports/phase13b/END_TO_END_AUDIT.md) · [Issues](../reports/phase13b/ISSUE_REGISTER.csv)

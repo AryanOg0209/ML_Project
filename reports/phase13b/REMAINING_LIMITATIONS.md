@@ -23,6 +23,6 @@
 
 ## Not verified in Phase 13B
 
-- Python 3.12 setup, full training reproduction, a live server, browser behavior or a full security audit.
+- Python 3.12 setup, full training reproduction, live production predictions, browser behavior or a full security audit.
 
 **Next step:** restore the verified files and rerun the audit and full test suite. Do not mark Phase 13B complete or start Phase 14 automatically.

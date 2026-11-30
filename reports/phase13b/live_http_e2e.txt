@@ -1,0 +1,33 @@
+PASS production: missing reference /health 503
+PASS production / -> 200 200
+PASS production /api/meta -> 503 503
+PASS production /api/market -> 503 503
+PASS production /api/benchmark -> 200 200
+PASS production /api/insights -> 200 200
+PASS production /api/figures/prices -> 200 200
+PASS production /api/review.csv -> 200 200
+PASS production /api/template.csv -> 503 503
+PASS offline models: limited 867049
+PASS full 908043
+PASS 2024 warned
+PASS reject date2026
+PASS reject city
+PASS reject type
+PASS reject full_no_date
+PASS reject bbl
+PASS reject eur
+PASS reject bldgarea=0
+PASS reject lotarea=-1
+PASS reject bldgarea=1e+308
+PASS reject numfloors=1e-320
+PASS reject latitude=30
+PASS reject sale_price=5
+PASS reject unitsres=True
+PASS reject yearbuilt=2024
+PASS 16 concurrent = serial
+PASS mixed batch + formula escaping
+PASS 100 rows ok
+PASS 101 rows rejected
+PASS empty, traversal, bad header, oversized, non-UTF8
+PASS what-if matches predict
+failures 0

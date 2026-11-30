@@ -32,4 +32,4 @@ FAILED tests/test_phase13_ui.py::test_t22_invalid_units_scope_versions_and_unkno
 FAILED tests/test_phase13_ui.py::test_t22_date_context_observed_flags_and_comparables
 FAILED tests/test_phase13_ui.py::test_t22_whatif_recomputes_and_concurrent_results_match
 FAILED tests/test_phase13_ui.py::test_t22_batch_input_errors_and_export_sanitization
-17 failed, 238 passed, 4 warnings, 15 subtests passed in 5.81s
+17 failed, 240 passed, 4 warnings, 15 subtests passed in 5.62s

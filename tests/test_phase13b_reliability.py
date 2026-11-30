@@ -204,3 +204,26 @@ def test_production_bundle_still_requires_comparable_reference(monkeypatch):
     monkeypatch.setattr(phase11_inference, "digest", absent)
     with pytest.raises(FileNotFoundError):
         phase11_inference.verify_lock()
+
+
+def test_whatif_floor_warning_follows_base_property(client):
+    for floors, warned in ((2, False), (1_000_000, True)):
+        property_ = CASE | {"fields": CASE["fields"] | {"numfloors": floors}}
+        response = client.post("/api/whatif", json={"property": property_, "field": "bldgarea",
+                                                    "values": [1200, 1350]})
+        assert response.status_code == 200, response.text
+        for result in response.json()["series"][0]["values"]:
+            assert ("range_extrapolation" in result["warnings"]) is warned
+
+
+def test_streamlit_handles_failed_artifact_check(monkeypatch):
+    from streamlit.testing.v1 import AppTest
+
+    def unavailable():
+        raise nyc_service.ArtifactUnavailable("private artifact detail")
+
+    monkeypatch.setattr(nyc_service, "get_product", unavailable)
+    page = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=20).run()
+    assert not page.exception
+    assert page.error
+    assert all("private" not in item.value for item in page.error)
