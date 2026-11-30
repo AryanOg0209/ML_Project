@@ -1,0 +1,11 @@
+model,trial,oof_rmsle,params
+ridge,0,0.42601967976028626,"{""alpha"": 1.5877325591303708}"
+ridge,1,0.4293682892784351,"{""alpha"": 711.8123641862658}"
+ridge,2,0.42686297624534325,"{""alpha"": 70.1134420420998}"
+ridge,3,0.4261347412159994,"{""alpha"": 17.0680345500915}"
+ridge,4,0.42604059280582884,"{""alpha"": 0.15672143436263972}"
+lightgbm,0,0.4078902194275794,"{""subsample"": 0.85, ""shape"": [5, 7], ""reg_lambda"": 1.0, ""reg_alpha"": 0.01, ""n_estimators"": 95, ""min_child_samples"": 10, ""learning_rate"": 0.08, ""colsample_bytree"": 0.8}"
+lightgbm,1,0.4085029151842772,"{""subsample"": 1.0, ""shape"": [7, 48], ""reg_lambda"": 1.0, ""reg_alpha"": 0.01, ""n_estimators"": 60, ""min_child_samples"": 25, ""learning_rate"": 0.04, ""colsample_bytree"": 0.55}"
+lightgbm,2,0.41573872015890945,"{""subsample"": 1.0, ""shape"": [5, 25], ""reg_lambda"": 1.0, ""reg_alpha"": 0.01, ""n_estimators"": 60, ""min_child_samples"": 10, ""learning_rate"": 0.04, ""colsample_bytree"": 0.8}"
+lightgbm,3,0.39954085445794124,"{""subsample"": 1.0, ""shape"": [7, 48], ""reg_lambda"": 4.0, ""reg_alpha"": 0.1, ""n_estimators"": 60, ""min_child_samples"": 50, ""learning_rate"": 0.08, ""colsample_bytree"": 1.0}"
+lightgbm,4,0.46151727378515234,"{""subsample"": 0.85, ""shape"": [5, 7], ""reg_lambda"": 1.0, ""reg_alpha"": 0.01, ""n_estimators"": 35, ""min_child_samples"": 10, ""learning_rate"": 0.04, ""colsample_bytree"": 0.8}"

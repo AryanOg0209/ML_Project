@@ -1,0 +1,23 @@
+{
+  "phase": "09",
+  "analysis": "A_ablation_and_selection",
+  "profile": "full",
+  "protected_targets_opened": false,
+  "conditions_evaluated": 16,
+  "mi_k_grid": [
+    3,
+    10,
+    20,
+    35,
+    50,
+    59
+  ],
+  "retuned_k": 35,
+  "absent_domain_groups": [
+    "quality_and_condition",
+    "macroeconomic",
+    "amenities_poi",
+    "neighborhood_price_aggregates"
+  ],
+  "peak_working_set_bytes": 2274557952
+}

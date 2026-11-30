@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "09",
+  "active_phase": "10",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -505,11 +505,50 @@
     },
     "09": {
       "name": "Analyses A/B/E: features, visualization, errors",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
-      "blockers": []
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Built semantic 7-group registry over all 59 canonical columns with transitive cascade removal of dependent engineered ratios",
+        "Executed 16 ablation conditions (leave-one-group-out, location+ACS proxy bundle, group-only) plus train-only MI selection (k=3..59) & k=35 retuning check",
+        "Generated 7 verified development visualizations under reports/phase09/figures/ backed by temporal, heteroscedasticity, segment, and PCA/t-SNE tables",
+        "Computed 758-row segment & extreme-tail error breakdowns and 120 privacy-safe hardest/sample house audits",
+        "Traced upstream lotfront=9170.17 source provenance (PLUTO 18V1-24v4, fixed to 63.0 in 26v3) and quantified Box-Cox extrapolation safeguard limits",
+        "Verified and extended with-vs-without-2019 analysis to gbm/xgboost/catboost/forest/huber_log_stack_top5 alongside PSI/KS drift analysis",
+        "Quantified huber_log_stack_top5 coefficient stability across 100 week-block bootstraps (explaining -0.0110 LightGBM slope via VIF=53.05 collinearity) and compared vs single_gbm",
+        "Isolated legacy Ames assertions inside tests/test_pipeline.py to reports/ames_legacy/ per DEC-001 and passed T15 test suite"
+      ],
+      "tests": [
+        {
+          "id": "T15",
+          "command": ".\\.venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider",
+          "status": "PASS",
+          "exit_code": 0,
+          "passed": 202,
+          "subtests_passed": 15,
+          "summary": "All 202 unit/integration tests and 15 subtests passed (protected_targets_opened=false)."
+        }
+      ],
+      "artifacts": [
+        "configs/phase09_analysis.json",
+        "src/phase09_ablation.py",
+        "src/phase09_viz_errors.py",
+        "tests/test_phase09.py",
+        "reports/ablation_groups.csv",
+        "reports/feature_selection.csv",
+        "reports/segment_errors.csv",
+        "reports/hardest_houses.csv",
+        "reports/viz_summary.md",
+        "reports/phases/phase_09.md",
+        "reports/phase09/analysis_a_ablation.md",
+        "reports/phase09/analysis_b_visualization.md",
+        "reports/phase09/analysis_e_errors.md",
+        "reports/phase09/outlier_lotfront_audit.csv",
+        "reports/phase09/temporal_shift_2019_2022.csv",
+        "reports/phase09/ensemble_stability.csv",
+        "reports/phase09/ensemble_vs_gbm_comparison.csv",
+        "reports/phase09/verification.json"
+      ],
+      "blockers": [],
+      "completed_at": "2026-11-30T20:09:00+05:30"
     },
     "10": {
       "name": "Analyses C/D/F: efficiency, robustness, explanations",
@@ -726,8 +765,8 @@
   "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "d49d2a5",
-  "next_action": "Await authorization to execute Phase 09 calibration, conformal interval estimation, and market drift correction on the frozen 2023 calibration partition while keeping 2024 final-test labels sealed.",
+  "last_verified_commit": "c8bc91a",
+  "next_action": "Execute Phase 10 (Analyses C/D/F: efficiency & learning curves, robustness & OOD validation, SHAP/PDP/ICE & interpretability) on frozen development partitions while keeping 2023 calibration and 2024 final-test labels sealed until Phase 11.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

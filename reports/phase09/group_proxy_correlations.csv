@@ -1,0 +1,8 @@
+group,numeric_features,max_abs_spearman_to_other_group,strongest_feature_in_group,strongest_external_proxy
+size_and_units,9,0.7806981389099111,bldgarea,building_area_per_floor
+engineered_ratios,3,0.780698138909911,building_area_per_floor,bldgarea
+zoning,3,0.7254165926950311,residfar,tract_detached_housing_share
+acs_tract_context,29,0.725416592695031,tract_detached_housing_share,residfar
+location_coords,2,0.6553424454749686,latitude,tract_oil_heat_share
+structure_and_age,3,0.5892734136499398,yearbuilt,tract_pre_1940_share
+sale_time,0,,,

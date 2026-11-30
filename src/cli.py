@@ -43,6 +43,9 @@ def parse_args():
             "pca-study",
             "benchmark",
             "ensemble-study",
+            "analysis-ablation",
+            "analysis-viz",
+            "analysis-errors",
         ],
         help="Command to execute",
     )
@@ -268,6 +271,22 @@ def main():
         from threadpoolctl import threadpool_limits
         with threadpool_limits(limits=2):
             run_ensemble_study()
+    elif args.command in {"analysis-ablation", "analysis-viz", "analysis-errors"}:
+        if args.dry_run:
+            print(json.dumps({"command": args.command, "profile": args.profile, "dry_run": True}, indent=2))
+            return
+        from threadpoolctl import threadpool_limits
+        with threadpool_limits(limits=2):
+            if args.command == "analysis-ablation":
+                from src.phase09_ablation import run_ablation_and_selection
+                res = run_ablation_and_selection(args.profile)
+            elif args.command == "analysis-viz":
+                from src.phase09_viz_errors import run_visualization
+                res = run_visualization(args.profile)
+            else:
+                from src.phase09_viz_errors import run_error_analysis
+                res = run_error_analysis(args.profile)
+        print(json.dumps(res, indent=2))
     elif args.command in {"baseline", "evaluate"}:
         if not args.dry_run:
             from src.phase06_baseline import evaluate, run_baseline

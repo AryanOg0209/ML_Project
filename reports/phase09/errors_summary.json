@@ -1,0 +1,10 @@
+{
+  "phase": "09",
+  "analysis": "E_error_provenance_stability",
+  "profile": "full",
+  "protected_targets_opened": false,
+  "segment_rows": 758,
+  "hardest_rows": 120,
+  "boot_resamples": 100,
+  "peak_working_set_bytes": 2150486016
+}

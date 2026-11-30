@@ -1,0 +1,94 @@
+{
+  "phase": "09",
+  "seed": 42,
+  "partition": "development",
+  "threads_limit": 2,
+  "phase07_fingerprint": "0287fb804d7ca304",
+  "cache_dir": "data/processed/nyc/phase09",
+  "reports_dir": "reports/phase09",
+  "figures_dir": "reports/phase09/figures",
+  "provisional_ensemble": "huber_log_stack_top5",
+  "reference_single_model": "gbm",
+  "feature_groups": {
+    "size_and_units": [
+      "lotarea",
+      "bldgarea",
+      "residential_floor_share",
+      "lotfront",
+      "lotdepth",
+      "bldgfront",
+      "bldgdepth",
+      "unitsres",
+      "comarea"
+    ],
+    "structure_and_age": [
+      "numbldgs",
+      "numfloors",
+      "yearbuilt",
+      "bldgclass",
+      "proxcode",
+      "irrlotcode",
+      "lottype",
+      "bsmtcode"
+    ],
+    "zoning": [
+      "zonedist1",
+      "landuse",
+      "residfar",
+      "commfar",
+      "facilfar",
+      "splitzone",
+      "special_zoning_district"
+    ],
+    "location_coords": [
+      "latitude",
+      "longitude"
+    ],
+    "sale_time": [
+      "valuation_month"
+    ],
+    "engineered_ratios": [
+      "building_area_per_unit",
+      "land_area_per_unit",
+      "building_area_per_floor"
+    ]
+  },
+  "derived_dependencies": {
+    "building_area_per_unit": ["bldgarea", "unitsres"],
+    "land_area_per_unit": ["lotarea", "unitsres"],
+    "building_area_per_floor": ["bldgarea", "numfloors"]
+  },
+  "absent_domain_groups": [
+    "quality_and_condition",
+    "macroeconomic",
+    "amenities_poi",
+    "neighborhood_price_aggregates"
+  ],
+  "oof_ablation_models": ["ridge", "tree", "xgboost", "lightgbm", "catboost"],
+  "full_val22_all9_conditions": [
+    "full_59",
+    "minus_engineered_ratios",
+    "minus_size_and_units",
+    "minus_zoning",
+    "minus_location_coords",
+    "minus_acs_tract_context",
+    "minus_location_and_acs"
+  ],
+  "ensemble_refit_conditions": [
+    "full_59",
+    "minus_engineered_ratios",
+    "minus_acs_tract_context"
+  ],
+  "mi_k_grid": [3, 10, 20, 35, 50, 59],
+  "mi_oof_models": ["ridge", "tree", "xgboost", "lightgbm", "catboost"],
+  "mi_val22_models": ["ridge", "pca_ridge", "tree", "forest", "xgboost", "lightgbm", "catboost"],
+  "mi_gbm_k_grid": [10, 35, 50],
+  "retune_k": 35,
+  "retune_trials": 5,
+  "retune_models": ["ridge", "lightgbm"],
+  "tsne_sample_size": 3000,
+  "tsne_perplexity": 30,
+  "bootstrap_blocks": 1000,
+  "bootstrap_coeff_resamples": 100,
+  "protected_targets_opened": false
+}

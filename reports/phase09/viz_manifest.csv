@@ -1,0 +1,8 @@
+figure,size_bytes,backing_csv,headline_stat
+reports\phase09\figures\price_and_log_distributions.png,57097,reports/phase09/temporal_monthly_stats.csv,train_median=740000;val22_median=850000
+reports\phase09\figures\temporal_and_seasonal_trends.png,98530,reports/phase09/temporal_monthly_stats.csv,min_month_vol=776;max_month_vol=2380
+reports\phase09\figures\nyc_spatial_price_and_error_map.png,259306,reports/segment_errors.csv,mapped_rows=22390;mean_log_err=0.0226
+reports\phase09\figures\predicted_vs_actual_grid.png,332164,reports/segment_errors.csv,models=6;sample_points=6000
+reports\phase09\figures\residuals_and_heteroscedasticity.png,148124,reports/phase09/heteroscedasticity_stats.csv,"ridge:r_log=0.070,r_usd=0.374;gbm:r_log=0.113,r_usd=0.414;huber_log_stack_top5:r_log=0.122,r_usd=0.412"
+reports\phase09\figures\latent_projection_pca_tsne.png,373410,reports/phase07/pca_scree.csv,pca2_var=0.3093;tsne_n=3000
+reports\phase09\figures\ablation_and_selection_curves.png,139408,reports/ablation_groups.csv;reports/feature_selection.csv,ablation+mi_curve

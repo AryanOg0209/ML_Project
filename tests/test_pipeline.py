@@ -10,8 +10,9 @@ from src.data import featurize, get_data
 
 class PipelineTests(unittest.TestCase):
     def test_topk_full_feature_control_matches_group_ablation(self):
-        groups = pd.read_csv(REPORTS_DIR / "ablation_groups.csv").set_index("Model")
-        topk = pd.read_csv(REPORTS_DIR / "ablation_topk.csv").set_index("Model")
+        legacy_reports = REPORTS_DIR / "ames_legacy"
+        groups = pd.read_csv(legacy_reports / "ablation_groups.csv").set_index("Model")
+        topk = pd.read_csv(legacy_reports / "ablation_topk.csv").set_index("Model")
         control = groups.loc[groups.Config == "All features"].drop(columns="Config")
         full = topk.loc[topk.Config == topk.Config.max()].drop(columns="Config")
         pd.testing.assert_frame_equal(control.sort_index(), full.sort_index())
@@ -19,7 +20,7 @@ class PipelineTests(unittest.TestCase):
     def test_saved_models_reproduce_held_out_batch(self):
         train, test, _, _, raw = get_data()
         self.assertTrue(train.index.intersection(test.index).empty)
-        reference = pd.read_csv(REPORTS_DIR / "test_predictions.csv", index_col=0)
+        reference = pd.read_csv(REPORTS_DIR / "ames_legacy" / "test_predictions.csv", index_col=0)
         self.assertEqual(set(reference.index), set(test.index))
         rows = raw.loc[reference.index]
         np.testing.assert_allclose(rows.SalePrice, reference.y_true)

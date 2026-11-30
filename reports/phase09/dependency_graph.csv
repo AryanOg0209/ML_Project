@@ -1,0 +1,4 @@
+engineered_feature,depends_on
+building_area_per_unit,"bldgarea,unitsres"
+land_area_per_unit,"lotarea,unitsres"
+building_area_per_floor,"bldgarea,numfloors"
