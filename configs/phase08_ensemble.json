@@ -1,0 +1,53 @@
+{
+  "phase": "08",
+  "seed": 42,
+  "partition": "development",
+  "phase07_fingerprint": "0287fb804d7ca304",
+  "phase07_oof_parquet": "data/processed/nyc/phase07/0287fb804d7ca304/benchmark/oof.parquet",
+  "phase07_2022_parquet": "data/processed/nyc/phase07/0287fb804d7ca304/benchmark/independent_2022.parquet",
+  "phase07_registry": "reports/phase07/model_registry.json",
+  "phase06_active_run": "data/processed/nyc/phase06/active_run.json",
+  "models": [
+    "ridge",
+    "pca_ridge",
+    "tree",
+    "forest",
+    "adaboost",
+    "gbm",
+    "xgboost",
+    "lightgbm",
+    "catboost"
+  ],
+  "primary_metric": "rmsle",
+  "near_tie_rmsle": 0.001,
+  "bootstrap_repetitions": 1000,
+  "prediction_floor_usd": 1.0,
+  "prediction_ceiling_factor_of_train_max": 1.0,
+  "nested_oof_eval_folds": [
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "simplex_restarts": 8,
+  "ridge_alphas": [
+    0.1,
+    1.0,
+    10.0,
+    50.0,
+    250.0,
+    1000.0,
+    5000.0
+  ],
+  "moe_shrinkage_to_global": 0.25,
+  "named_pairs": [
+    ["catboost", "ridge"],
+    ["catboost", "xgboost"],
+    ["catboost", "gbm"],
+    ["gbm", "forest"],
+    ["gbm", "xgboost"],
+    ["gbm", "lightgbm"],
+    ["forest", "xgboost"]
+  ],
+  "threads_limit": 2
+}

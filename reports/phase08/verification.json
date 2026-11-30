@@ -1,0 +1,37 @@
+{
+  "phase": "08",
+  "selected_candidate": "huber_log_stack_top5",
+  "lowest_v22_candidate": "huber_log_stack_top5",
+  "candidates_evaluated": 76,
+  "subsets_511_rows": 1022,
+  "protected_targets_opened": false,
+  "end_to_end_verification": {
+    "candidate": "huber_log_stack_top5",
+    "v22_rows": 22393,
+    "end_to_end_v22_seconds": 1.2463585000077728,
+    "max_abs_diff_vs_cached_usd": 6.332993507385254e-08,
+    "peak_working_set_bytes": 2432299008
+  },
+  "report_hashes": {
+    "reports\\ensemble_candidates.csv": "a504fc6cdbf586f56ec3e92dbccf0f4ec37cd2260d7ffe40ce079057543a99f3",
+    "reports\\ensemble_weights.csv": "c1f732ab84a5b6ab8865ebb853327fff9495e6bb7f5f4cfd30ce379663a83f55",
+    "reports\\ensemble_decision.md": "ff8eb054cde83d9e221587041c39cb38378c71f164a1894f724b119caf931be3",
+    "reports\\phase08\\subset_search_511.csv": "bb860c82bd339abe0ed4cf4a885a3e8f374379e666345e4f94eb9e9569cb8cc2",
+    "reports\\phase08\\residual_correlation.csv": "282cfdeee6e1a89cea02ebb55c8879b398ffe2626eca675e2781808dedb1ebfe",
+    "reports\\phase08\\residual_correlation.png": "1c80ebee5379f80e3cba1a8d7df3e0029ba5e59af0209b80356350db943ea6dd",
+    "reports\\phase08\\bias_variance_decomposition.csv": "c3282b22705909ae6e6891fe02fb4964da2c77eef3cc8b46da74ab912c0696d4",
+    "reports\\phase08\\moe_diagnostics.csv": "87939d277e7f55c3a54b2dc3adc88da37b724d291593fd58e2627fdbcd0343c5",
+    "reports\\phase08\\segment_errors.csv": "7a91d0495b0da5e833add9bec0d366ee83b5d6f0e533aa34da8b5a0bf360d5a5",
+    "reports\\phase08\\disagreement_uncertainty.csv": "6e8292f2426004cd53b3176a68b090784499d0714a2d62984e9691994c2699a3",
+    "reports\\phase08\\paired_intervals.csv": "61f0636b39f9ce7d138088dfb4a2a90cec8106ec9ba340219a9d07a6d9e784ed",
+    "reports\\phase08\\efficiency_tradeoff.png": "6852a15fbc89a0bd421ed5a2467525395a3cf592589f09dba8842fdc32411394",
+    "reports\\phase08\\resources.json": "401524c5c7470dd61d97e77f1c29ebd4f823ffa7659475ecf76036c9220e4ee1",
+    "models\\nyc\\phase08\\selected_ensemble.joblib": "42eae328dceb1c52f0b5aeaea0f8717697bbb251ae614e843d85f053295d7c11",
+    "models\\nyc\\phase08\\lowest_v22_ensemble.joblib": "42eae328dceb1c52f0b5aeaea0f8717697bbb251ae614e843d85f053295d7c11",
+    "models\\nyc\\phase08\\ensemble_registry.json": "639602478459a0b8eb3c3eb8aa4225613ebece1e1bc7f3c27ee28c89144660bf"
+  },
+  "cache_hashes": {
+    "data\\processed\\nyc\\phase08\\predictions_oof_nested.parquet": "73179d87ffffcaeed8caff69136dd06c35be625cb0eeb846b00d26a810e1e9f8",
+    "data\\processed\\nyc\\phase08\\predictions_2022.parquet": "90e4daf5f7bc2906cc569065d2f2c077df1cca321d3dd9d485fa7a39a93dcc63"
+  }
+}

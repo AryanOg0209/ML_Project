@@ -42,6 +42,7 @@ def parse_args():
             "tuning-study",
             "pca-study",
             "benchmark",
+            "ensemble-study",
         ],
         help="Command to execute",
     )
@@ -258,6 +259,15 @@ def main():
             from threadpoolctl import threadpool_limits
             with threadpool_limits(limits=2):
                 benchmark(*load_data())
+    elif args.command == "ensemble-study":
+        if args.dry_run:
+            from src.phase08_ensemble import dry_run
+            dry_run()
+            return
+        from src.phase08_ensemble import run_ensemble_study
+        from threadpoolctl import threadpool_limits
+        with threadpool_limits(limits=2):
+            run_ensemble_study()
     elif args.command in {"baseline", "evaluate"}:
         if not args.dry_run:
             from src.phase06_baseline import evaluate, run_baseline

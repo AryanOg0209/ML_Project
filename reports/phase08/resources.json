@@ -1,0 +1,8 @@
+{
+  "total_study_seconds": 52.977090099971974,
+  "end_to_end_v22_seconds": 1.2463585000077728,
+  "peak_working_set_bytes": 2432299008,
+  "threads_limit": 2,
+  "candidate_rules_evaluated": 76,
+  "exhaustive_subsets_evaluated": 1022
+}

@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "08",
+  "active_phase": "09",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -444,11 +444,64 @@
     },
     "08": {
       "name": "Cross-model ensembles and optimality study",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
-      "blockers": []
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Evaluated all 511 equal-weight nonempty subsets across both dollar and log1p scales (1,022 combinations) alongside 74 structured ensemble rules and 2 Phase 06 baselines using strictly OOF and nested chronological folds (2..5).",
+        "Implemented constrained convex simplex blends (RMSLE/RMSE in log & dollar), regularized/robust/nonlinear stackers, observable-only MoE gating (predicted_tier, borough_name, property_type), and residual covariance / bias-variance / disagreement diagnostics.",
+        "Selected huber_log_stack_top5 (0.377767 nested OOF RMSLE, 0.431915 frozen 2022 RMSLE, R2=0.6809; 1,000-block bootstrap diff vs single_gbm -0.003458 [-0.004783, -0.002214]) with no global-optimality claim.",
+        "Serialized lightweight ensemble wrapper (models/nyc/phase08/selected_ensemble.joblib), verified end-to-end 2022 raw feature parity (max diff 6.33e-08 USD in 1.246s), and generated SHA-256 verification manifest."
+      ],
+      "tests": [
+        {
+          "command": "python -m src.cli ensemble-study --dry-run",
+          "status": "PASS",
+          "exit_code": 0
+        },
+        {
+          "command": "python -m src.cli ensemble-study",
+          "status": "PASS",
+          "exit_code": 0,
+          "evidence": "reports/phase08/verification.json"
+        },
+        {
+          "command": "python -m pytest tests/test_phase08.py -v -p no:cacheprovider",
+          "status": "PASS",
+          "exit_code": 0,
+          "passed": 7,
+          "seconds": 2.50
+        },
+        {
+          "command": "python -m pytest -q -p no:cacheprovider",
+          "status": "PASS",
+          "exit_code": 0,
+          "passed": 198,
+          "subtests_passed": 15,
+          "seconds": 13.04
+        }
+      ],
+      "artifacts": [
+        "configs/phase08_ensemble.json",
+        "reports/phases/phase_08.md",
+        "reports/ensemble_decision.md",
+        "reports/ensemble_candidates.csv",
+        "reports/ensemble_weights.csv",
+        "reports/phase08/subset_search_511.csv",
+        "reports/phase08/residual_correlation.csv",
+        "reports/phase08/residual_correlation.png",
+        "reports/phase08/bias_variance_decomposition.csv",
+        "reports/phase08/moe_diagnostics.csv",
+        "reports/phase08/segment_errors.csv",
+        "reports/phase08/disagreement_uncertainty.csv",
+        "reports/phase08/paired_intervals.csv",
+        "reports/phase08/efficiency_tradeoff.png",
+        "reports/phase08/resources.json",
+        "reports/phase08/verification.json",
+        "models/nyc/phase08/selected_ensemble.joblib",
+        "models/nyc/phase08/lowest_v22_ensemble.joblib",
+        "models/nyc/phase08/ensemble_registry.json"
+      ],
+      "blockers": [],
+      "completed_at": "2026-11-30T18:50:43+05:30"
     },
     "09": {
       "name": "Analyses A/B/E: features, visualization, errors",
@@ -673,8 +726,8 @@
   "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "739e682",
-  "next_action": "Execute Phase 08 cross-model ensemble search (subsets, stacking, and observable Mixture-of-Experts), compare against single-model leader gbm and baselines, and finalize Phase 08 selection before calibration.",
+  "last_verified_commit": "d49d2a5",
+  "next_action": "Await authorization to execute Phase 09 calibration, conformal interval estimation, and market drift correction on the frozen 2023 calibration partition while keeping 2024 final-test labels sealed.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }
