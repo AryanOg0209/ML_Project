@@ -1,0 +1,6 @@
+tests/test_phase08.py::test_phase08_persisted_deliverables_hashes_and_roundtrip
+  C:\BTech\Semester_5\ML\Project\src\phase11_training.py:138: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+    ).order("transaction_id").df().set_index("transaction_id", verify_integrity=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+218 passed, 4 warnings, 15 subtests passed in 78.00s (0:01:18)

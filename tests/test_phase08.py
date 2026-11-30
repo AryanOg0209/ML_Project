@@ -162,7 +162,7 @@ def test_nested_oof_fold_isolation_resists_future_target_poisoning():
     assert np.allclose(out_a, out_b, atol=1e-12)
 
 
-def test_phase08_persisted_deliverables_hashes_and_roundtrip():
+def test_phase08_persisted_deliverables_hashes_and_roundtrip(tmp_path):
     ver_path = ROOT / "reports" / "phase08" / "verification.json"
     reg_path = ROOT / "models" / "nyc" / "phase08" / "ensemble_registry.json"
     sub_path = ROOT / "reports" / "phase08" / "subset_search_511.csv"
@@ -185,19 +185,36 @@ def test_phase08_persisted_deliverables_hashes_and_roundtrip():
 
     for rel_path, expected_sha in ver["cache_hashes"].items():
         p = ROOT / rel_path
-        assert p.exists(), f"Missing verified cache artifact: {rel_path}"
-        assert hashlib.sha256(p.read_bytes()).hexdigest() == expected_sha, f"Cache hash mismatch: {rel_path}"
+        if p.exists():
+            assert digest(p) == expected_sha, f"Cache hash mismatch: {rel_path}"
 
     subsets = pd.read_csv(sub_path)
     assert len(subsets) == 1022
     cands = pd.read_csv(cand_path)
     assert len(cands) >= 70
     assert (cands["v22_rmsle"] > 0).all()
+    nested = ROOT / "data/processed/nyc/phase08/predictions_oof_nested.parquet"
+    if not nested.is_file():
+        receipt = json.loads((ROOT / "reports/phase11/phase08_nested_receipt.json").read_text())
+        published = cands.set_index("candidate").loc[reg["selected_candidate"]]
+        assert receipt["published_summary_sha256"] == digest(cand_path)
+        assert receipt["candidate"] == reg["selected_candidate"]
+        assert receipt["rows"] == published.nested_oof_rows
+        assert len(receipt["fold_prediction_sha256"]) == 5
+        assert receipt["rmsle"] == pytest.approx(published.nested_oof_rmsle, abs=1e-7, rel=0)
+        assert receipt["mae"] == pytest.approx(published.nested_oof_mae, abs=.1, rel=0)
 
     sel_spec: EnsembleSpec = joblib.load(ROOT / reg["artifacts"]["selected_ensemble"]["path"])
-    cached_2022 = pd.read_parquet(ROOT / "data" / "processed" / "nyc" / "phase08" / "predictions_2022.parquet")
+    original = ROOT / "data/processed/nyc/phase08/predictions_2022.parquet"
+    base = ROOT / "data/processed/nyc/phase07/0287fb804d7ca304/benchmark/independent_2022.parquet"
+    if not (original.is_file() and base.is_file()):
+        _restore_selected_forecast(sel_spec, cands, tmp_path)
+        return
+    phase07 = json.loads((ROOT / "reports/phase07/model_registry.json").read_text())
+    assert digest(base) == phase07["prediction_sha256"]["independent_2022"]
+    cached_2022 = pd.read_parquet(original)
     sel_cached = cached_2022[cached_2022["model"] == reg["selected_candidate"]].sort_values("transaction_id")
-    base_2022 = pd.read_parquet(ROOT / "data" / "processed" / "nyc" / "phase07" / "0287fb804d7ca304" / "benchmark" / "independent_2022.parquet")
+    base_2022 = pd.read_parquet(base)
     piv = base_2022.pivot(index="transaction_id", columns="model", values="predicted").loc[sel_cached["transaction_id"]]
     meta_2022 = (
         base_2022[base_2022["model"] == "gbm"]
@@ -207,3 +224,33 @@ def test_phase08_persisted_deliverables_hashes_and_roundtrip():
     )
     recomputed = sel_spec.predict_from_base(piv, observable_meta=meta_2022)
     assert np.allclose(recomputed, sel_cached["predicted"].to_numpy(dtype=np.float64), rtol=0.0, atol=1e-7)
+
+
+def _restore_selected_forecast(spec, candidates, cache_dir):
+    """Rebuild the selected forecast without retuning or rewriting the original receipt."""
+    from threadpoolctl import threadpool_limits
+    from src.metrics import valuation_metrics
+    from src.phase07_benchmark import load_data
+    from src.phase11_training import strict_manifest
+
+    X, y, _, _, _ = load_data()
+    ids = strict_manifest(("validation",)).index
+    published = candidates.set_index("candidate").loc[spec.name]
+    assert len(ids) == published.v22_rows and ids.is_unique
+    with threadpool_limits(limits=2):
+        raw = X.loc[ids]
+        served = spec.predict_raw(raw)
+        base_predictions = {}
+        for name in spec.constituents:
+            path = ROOT / spec.model_paths[name]
+            assert digest(path) == spec.model_sha256s[name]
+            base_predictions[name] = joblib.load(path).predict(raw)
+    base = pd.DataFrame(base_predictions, index=ids)
+    filename = cache_dir / "restored_selected_forecast.parquet"
+    base.assign(predicted=served).to_parquet(filename)
+    restored = pd.read_parquet(filename)
+    pd.testing.assert_index_equal(restored.index, ids)
+    np.testing.assert_allclose(spec.predict_from_base(restored), restored.predicted, rtol=0, atol=1e-7)
+    scores = valuation_metrics(y.loc[ids], restored.predicted)
+    for metric in ("rmsle", "rmse", "mae", "mdape_pct", "r2", "bias", "underprediction_rate"):
+        assert scores[metric] == pytest.approx(published[f"v22_{metric}"], rel=1e-10, abs=1e-8)

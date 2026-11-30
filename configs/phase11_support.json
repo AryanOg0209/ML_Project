@@ -1,0 +1,6 @@
+{
+  "version": "phase11-support-v1",
+  "luxury_price": 2000000,
+  "low_price": 25000,
+  "low_support_boroughs": ["manhattan", "brooklyn"]
+}

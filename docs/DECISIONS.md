@@ -233,3 +233,9 @@ Chronological unseen-parcel evaluation remains primary. Reserve later parcel pro
 - Choose interval procedures on chronological development simulations. Use independent 2023 prices for interval fitting under the lock. Report a January–September fit followed by the October–December coverage check and use the full authorized 2023 cohort for the serving parameters. Keep point estimates frozen. [Calibration evidence](../reports/calibration_report.md)
 - Treat dated comparable sales, OOD diagnostics and model disagreement as distinct forms of context. Use an observed or asking amount only for the post-estimate discrepancy check. Review flags depend on the interval, practical gap and explicit input warnings. [Inference contract](INFERENCE_CONTRACT.md) · [Anomaly validation](../reports/anomaly_validation.md)
 - Keep the 2024 final-test targets sealed until the project owner explicitly authorizes Phase 12.
+
+## Phase 11 targeted verification
+
+- Preserve the original predictor lock, model weights, preprocessing and full-year interval parameters. The disjoint Q4 replay matched the previous results. Add a property-purged sensitivity because repeated parcels appeared across the original calendar cutoff. Keep the new interval alternatives diagnostic and the 2024 targets sealed. [Calibration audit](../reports/calibration_report.md)
+- Bind the deployment support disclosure separately to the locked predictor and interval parameters. Luxury, extreme low-price and weak-coverage borough warnings apply in both input modes. Flagged price disagreements require review. [Serving contract](INFERENCE_CONTRACT.md)
+- Restore the selected Phase 08 forecast regression from checksum-verified model artifacts and sealed development membership when the old private cache is absent. Reconcile nested selected-candidate metrics to the historical aggregate and preserve the original cache checks wherever the files are present.

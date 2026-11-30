@@ -319,7 +319,7 @@ def main():
             return
         from threadpoolctl import threadpool_limits
         from src.phase11_training import compare, fit_final
-        from src.phase11_inference import smoke
+        from src.phase11_serving import smoke
         from src.phase11_calibrate import calibrate
         with threadpool_limits(limits=2):
             {"lock-models": compare, "fit-final-development": fit_final,

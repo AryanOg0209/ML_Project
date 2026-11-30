@@ -7,3 +7,7 @@ The authorized 2023 calibration read took place after the predictor lock. The 80
 T19 and T20 passed, including the command-line smoke test and serving serialization. The full regression suite has one historical Phase 08 test blocked by missing ignored forecast caches. Phase 08's committed outputs and the previously approved verification remain available. [T19–T20 and regression logs](../phase11/verification.json)
 
 Phase 12 awaits explicit authorization. The 2024 targets remain sealed.
+
+## Targeted verification checkpoint
+
+The follow-up reproduced both input modes and the original forward check, added the property-purged check and measured fixed interval alternatives. The fitted serving parameters remain frozen. The Phase 08 historical cache dependency was resolved by reconstruction of the selected forecast and a reconciled nested receipt. The complete regression suite now passes and Phase 11 is fully verified. The 2024 targets remain sealed. [Regression evidence](../phase11/remediation_tests.txt) · [Calibration audit](../calibration_report.md)

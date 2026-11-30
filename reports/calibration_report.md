@@ -56,3 +56,43 @@ The limited GBM has no ensemble dispersion. Its adaptive approximation therefore
 | ood | warned | 201 | 60.20% | 22.89% | 16.92% | $28,074 |
 
 Property type and quarter are available in the CSV. Price-band slices use actual prices for evaluation only. Geographic, low-price, and luxury slices can be substantially less reliable than the overall result. A few sales can dominate a small group's estimated coverage. The model is limited to supported NYC parcels. Exchangeability can fail under temporal and geographic shift, so there is no guaranteed chronological or individual coverage. 2024 empirical coverage remains unevaluated.
+
+## Targeted Phase 11 verification
+
+Both modes reproduced the locked forecasts, saved signed residuals, OOD flags, fitted serving parameters, all published Q4 interval diagnostics and Q4 discrepancy aggregates. The original forward check fitted thresholds on 13,016 sales through September 30 and evaluated 4,361 sales beginning October 1. It had zero overlapping transaction IDs and 236 overlapping property groups. Purging every Q4 property from the fitting block left 12,770 sales and zero shared properties. Overall Q4 coverage after purging was 80.35% in full mode and 79.96% in limited mode. [Split and reproduction evidence](phase11/forward_check_audit.json)
+
+The forward check evaluates earlier-fit thresholds on disjoint later transactions. This is a within-2023 prospective diagnostic. The full-year serving parameters also used Q4 labels, so Q4 provides no independent assessment of those parameters. The 2024 final holdout remains sealed.
+
+| Mode | Actual price group | Covered / total | Coverage | Wilson 95% interval | Below / above bound | Median width |
+|---|---|---:|---:|---:|---:|---:|
+| full | above_2m | 106/205 | 51.7% | 44.9%–58.5% | 13 / 86 | $1,428,543 |
+| full | at_or_below_25k | 0/9 | 0.0% | 0.0%–29.9% | 9 / 0 | $444,978 |
+| limited | above_2m | 87/205 | 42.4% | 35.9%–49.3% | 6 / 112 | $1,355,795 |
+| limited | at_or_below_25k | 0/9 | 0.0% | 0.0%–29.9% | 9 / 0 | $433,075 |
+
+Wilson intervals describe binomial sampling variation under independence. Repeated properties and market dependence can make them too narrow. Full-mode luxury misses were predominantly above the upper bound, consistent with a median point underprediction of about $597,000. Limited-mode luxury median underprediction was about $797,000. The full predictor assigned 25 of 205 luxury sales estimates below the $1.5 million observable proxy for a higher-priced property. The lower endpoint exceeded all nine extreme low amounts in both modes. Dated comparables were available for all nine and the median observed amount was 2.1% of the comparable median. This supports a price discrepancy review. Transaction terms and distress status remain unverified. [Tail context](phase11/tail_context_review.json)
+
+### Fixed alternatives
+
+The two previously development-screened alternatives use model disagreement or borough. A fixed $1.5 million point-estimate tier is an additional sensitivity motivated by the earlier development tail findings. It fits an absolute log-residual threshold on the observable high-estimate group when it has at least 300 fitting rows and otherwise uses the global threshold. The common fit used 8,063 January–June rows after removing properties appearing in either evaluation block. The full and limited modes had 958 and 703 observations in that tier, respectively. Each procedure was assessed on 4,654 later Q3 sales without adjusting it on their outcomes. Q4 is a replayed exploratory comparison because its prior results were already known.
+
+| Mode | Evaluation block | Method | Luxury covered / total | Luxury coverage | Luxury median width |
+|---|---|---|---:|---:|---:|
+| full | Q3 | global | 170/290 | 58.6% | $1,343,812 |
+| full | Q3 | disagreement_adaptive | 187/290 | 64.5% | $1,779,886 |
+| full | Q3 | borough | 188/290 | 64.8% | $1,632,474 |
+| full | Q3 | predicted_luxury_tier | 218/290 | 75.2% | $2,098,749 |
+| full | Q4 exploratory | global | 105/205 | 51.2% | $1,377,740 |
+| full | Q4 exploratory | disagreement_adaptive | 119/205 | 58.0% | $1,700,537 |
+| full | Q4 exploratory | borough | 122/205 | 59.5% | $1,671,537 |
+| full | Q4 exploratory | predicted_luxury_tier | 140/205 | 68.3% | $2,151,737 |
+| limited | Q3 | global | 114/290 | 39.3% | $1,226,154 |
+| limited | Q3 | disagreement_adaptive | 114/290 | 39.3% | $1,226,154 |
+| limited | Q3 | borough | 151/290 | 52.1% | $1,562,355 |
+| limited | Q3 | predicted_luxury_tier | 199/290 | 68.6% | $2,211,443 |
+| limited | Q4 exploratory | global | 84/205 | 41.0% | $1,309,738 |
+| limited | Q4 exploratory | disagreement_adaptive | 84/205 | 41.0% | $1,309,738 |
+| limited | Q4 exploratory | borough | 106/205 | 51.7% | $1,643,386 |
+| limited | Q4 exploratory | predicted_luxury_tier | 121/205 | 59.0% | $2,362,192 |
+
+No method established reliable 80% conditional coverage for either tail. The detailed CSV includes uncertainty, width, tail direction, boroughs and the low-price results for each alternative. The deployed intervals retain their original parameters, and the serving layer now gives explicit support warnings in both modes. [Full diagnostic table](phase11/tail_coverage_review.csv) · [Serving contract](../docs/INFERENCE_CONTRACT.md)

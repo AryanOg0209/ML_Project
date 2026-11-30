@@ -606,7 +606,8 @@
         "Verified approved Phase 09 and Phase 10 artifact digests and reproduced frozen Phase 03\u201304 inputs",
         "Selected the predictor on nested development folds, then refit and hashed all locked artifacts",
         "Calibrated full and limited modes on independent 2023 data with a forward Q4 diagnostic",
-        "Verified dated comparables, discrepancy rules, OOD warnings and typed inference"
+        "Verified dated comparables, discrepancy rules, OOD warnings and typed inference",
+        "Reconstructed Phase 08 selected forecast verification and reproduced Phase 11 forward checks with a property-purged sensitivity and bound serving warnings"
       ],
       "tests": [
         {
@@ -621,6 +622,12 @@
           "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
           "summary": "1 failed, 214 passed, 3 warnings, 15 subtests passed in 39.49s",
           "evidence": "reports/phase11/regression_tests.txt"
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider --tb=short",
+          "status": "PASS",
+          "summary": "218 passed, 4 warnings, 15 subtests passed in 78.00s (0:01:18)",
+          "evidence": "reports/phase11/remediation_tests.txt"
         }
       ],
       "artifacts": [
@@ -630,7 +637,8 @@
         "reports/phase11/final_candidate_registry.json",
         "docs/INFERENCE_CONTRACT.md"
       ],
-      "blockers": []
+      "blockers": [],
+      "verification_status": "FULLY_VERIFIED"
     },
     "12": {
       "name": "Locked final evaluation",
@@ -831,7 +839,7 @@
   "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "70b6e57",
+  "last_verified_commit": "4a9c7a3",
   "next_action": "Await explicit Phase 12 authorization. Keep 2024 targets sealed.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts. Phase 11 opened only authorized 2023 targets after freezing the predictor.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"

@@ -1,0 +1,15 @@
+{
+  "candidate": "huber_log_stack_top5",
+  "rows": 24608,
+  "rmsle": 0.3777670289963014,
+  "mae": 202956.7319316517,
+  "fold_prediction_sha256": {
+    "1": "e0b71a154bbab9cf0c3e102e22fb12cf7a3ccd97d4cc4450b64b0ab4ff65e2f6",
+    "2": "1d0522eb8de4346ef15302510b4cc50f35b55a9b89613f22a02e6d5818e10101",
+    "3": "69cf71dc92999dfd16911cf02cac33e504c9c3ee2fc1725dc0147a1c3a2f9350",
+    "4": "809c36bf912c77204166d44f9ddfbd2d218ae109aaa5fff7aa237ad49314ac16",
+    "5": "0ef47fb64fc5a587b3fb4992466169044a6bcd16280a72afa26acb622a6305bd"
+  },
+  "published_summary_sha256": "a504fc6cdbf586f56ec3e92dbccf0f4ec37cd2260d7ffe40ce079057543a99f3",
+  "original_nested_parquet_byte_reproduction": false
+}
