@@ -1,0 +1,30 @@
+{
+  "commands": [
+    "C:\\BTech\\Semester_5\\ML\\Project\\.venv\\Scripts\\python.exe -m src.pluto_archive --manifest reports/phase02b/validated_local_archives.json --restricted-inventory --run-dir data\\processed\\nyc\\phase02b\\independent_replay"
+  ],
+  "replay": {
+    "seconds": 37.1,
+    "sha256": "7ab42da4dfa1a823ac3de6ce8c926961bdb7e7832cf3445ffe725e3a4b3f6761",
+    "bytes": 8111716
+  },
+  "repeat": {
+    "seconds": 46.94,
+    "sha256": "7ab42da4dfa1a823ac3de6ce8c926961bdb7e7832cf3445ffe725e3a4b3f6761",
+    "bytes": 8111716
+  },
+  "deterministic": true,
+  "matches_prior_development_sha256": true,
+  "counts": {
+    "candidates": 130012,
+    "matched": 129760,
+    "future_matches": 0,
+    "core_fields_present": 128815
+  },
+  "resource_recheck": {
+    "seconds": 14.83,
+    "peak_working_set_bytes": 499974144,
+    "development_sha256": "7ab42da4dfa1a823ac3de6ce8c926961bdb7e7832cf3445ffe725e3a4b3f6761",
+    "working_set_source": "Windows peak working set of the actual Python replay process"
+  },
+  "aggregate_csvs_byte_identical_on_resource_recheck": true
+}

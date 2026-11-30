@@ -6,6 +6,8 @@ from pathlib import Path
 
 ROLES = {"train": (2019, 2020, 2021), "validation": (2022,),
          "calibration": (2023,), "final": (2024,)}
+RESTRICTED_FEATURES = ("transaction_id", "bbl", "sale_date", "sale_year",
+                       "borough_name", "property_type")
 
 
 def sales_paths(directory, role):
@@ -21,7 +23,7 @@ def _partition_paths(directory, role):
     for year in ROLES[role]:
         folder = root / f"year={year}"
         partition = sorted(folder.glob("borough=*/data.parquet"))
-        if len(partition) != 5 or any(not p.resolve().is_relative_to(folder) for p in partition):
+        if len(partition) != 5 or any(not p.is_file() or p.resolve() != p for p in partition):
             raise ValueError(f"Invalid source partition for {year}")
         files.extend(map(str, partition))
     return files
@@ -74,32 +76,49 @@ def aggregate_inventory(directory, reports):
         stream.write(f"{datetime.now(timezone.utc).isoformat()},frozen_eligibility_aggregate,2019-2024\n")
 
 
-def historical_inventory(con, restricted_root, reports):
+def historical_inventory(con, restricted_root, reports, include_development=False):
     """Apply fixed historical checks to held-out cohorts and expose counts only."""
-    from src.phase02b import historical_join
+    from src.phase02b import CORE_FIELDS_PRESENT, PHASE, historical_join
+    from src.phase02b_coverage import collect_diagnostics, load_source_ages, write_diagnostics
 
+    diagnostics = []
+    if include_development:
+        load_source_ages(con, PHASE / "documented_source_vintages.csv")
+        diagnostics.append(collect_diagnostics(con))
     rows = []
+    restricted_root = restricted_root.resolve()
     for role in ("calibration", "final"):
         con.execute("DROP TABLE IF EXISTS matched")
         con.execute("DROP TABLE IF EXISTS development")
         source = restricted_root / role / "features" / "cohort.parquet"
-        con.execute("""
-            CREATE TEMP TABLE development AS
-            SELECT transaction_id, bbl, sale_date, sale_year, NULL::VARCHAR AS exclusion_reason,
-                   timezone('America/New_York', sale_date::TIMESTAMP) AS prediction_timestamp
-            FROM read_parquet(?)
-        """, [str(source)])
+        if not source.is_file() or source.resolve() != source:
+            raise ValueError(f"Missing or redirected restricted feature store for {role}")
+        features = con.read_parquet(str(source))
+        if set(features.columns) != set(RESTRICTED_FEATURES):
+            raise ValueError(f"Unexpected columns in restricted feature store for {role}")
+        year, = ROLES[role]
+        if features.filter(f"""sale_year IS DISTINCT FROM {year}
+                               OR year(try_cast(sale_date AS DATE)) IS DISTINCT FROM {year}
+                               OR borough_name IS NULL OR property_type IS NULL
+                               OR transaction_id IS NULL""").limit(1).fetchall():
+            raise ValueError(f"Unexpected metadata in restricted feature store for {role}")
+        features.project("""*, NULL::VARCHAR AS exclusion_reason,
+            timezone('America/New_York', sale_date::TIMESTAMP) AS prediction_timestamp
+        """).create_view("development")
         historical_join(con)
-        rows.extend((role, *row) for row in con.sql("""
+        rows.extend((role, *row) for row in con.sql(f"""
             SELECT sale_year, count(*) AS candidates,
                    count(*) FILTER (WHERE join_status='matched_exact_bbl') AS matched,
                    count(*) FILTER (WHERE available_at > prediction_timestamp) AS future_matches,
                    count(*) FILTER (WHERE join_status='matched_exact_bbl'
-                       AND try_cast(bldgarea AS DOUBLE)>0 AND try_cast(lotarea AS DOUBLE)>0
-                       AND try_cast(yearbuilt AS INTEGER)>0 AND try_cast(unitsres AS INTEGER)>0
-                       AND bldgclass IS NOT NULL AND zonedist1 IS NOT NULL) AS core_fields_present
+                                      AND {CORE_FIELDS_PRESENT}) AS core_fields_present
             FROM matched GROUP BY sale_year ORDER BY sale_year
         """).fetchall())
+        if include_development:
+            diagnostics.append(collect_diagnostics(con))
+        con.execute("DROP VIEW development")
+    if include_development:
+        write_diagnostics(reports, diagnostics)
     path = reports / "restricted_historical_counts.csv"
     temporary = path.with_suffix(".tmp")
     with temporary.open("w", newline="", encoding="utf-8") as stream:
@@ -124,7 +143,7 @@ def materialize_restricted(sales_directory, restricted_root, reports):
             if years != [(ROLES[role][0],)]:
                 raise ValueError(f"Unexpected years in {role}")
             for kind, selection in (
-                ("features", "transaction_id, bbl, sale_date, sale_year, borough_name, property_type"),
+                ("features", ", ".join(RESTRICTED_FEATURES)),
                 ("targets", "transaction_id, sale_price"),
             ):
                 folder = restricted_root / role / kind

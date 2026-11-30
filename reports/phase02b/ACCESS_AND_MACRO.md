@@ -6,5 +6,9 @@ The original 2024 XLSX files and standardized sales Parquets contain sale prices
 
 The mortgage feature remains excluded. The tested selector uses the latest observable period and latest observable revision at or before the timezone-aware prediction instant. It rejects ambiguous release keys. The ALFRED November 2022 probe confirmed daily-vintage behavior and the Wednesday holiday release. Daily vintage dates need reviewed intraday evidence or a conservative next-midnight policy before production use. Freddie Mac changed from surveyed lenders to application data on 17 November 2022. The selective ALFRED probe does not establish complete historical vintage coverage.
 
+The final blocker pass rebuilt all restricted stores byte for byte from the frozen workbooks. ID-only parity checks confirmed 18,299 calibration and 18,917 final target IDs. Both store schemas were checked without projecting protected target values. The historical aggregate command accepts only the expected feature columns and role dates. Ordinary development rejects misfiled source records before reading labels for its own eligibility screen. [Reproduction evidence](final_sales_reproduction.json) · [Verification](FINAL_VERIFICATION.md)
+
+The independently downloaded November 23 ALFRED vintage contained the 6.58% observation for that Wednesday. For a future approved set of date-only revisions, treat the first qualifying prediction instant as the next America/New_York midnight. Keep the feature excluded unless full historical coverage and the 2022 methodology break are reviewed. [ALFRED data file](https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-23)
+
 - [ALFRED vintage series](https://alfred.stlouisfed.org/series?seid=MORTGAGE30US)
 - [Freddie Mac PMMS](https://www.freddiemac.com/pmms)

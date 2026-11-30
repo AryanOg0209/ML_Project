@@ -1,0 +1,1201 @@
+policy,sale_year,borough_name,feature_group,feature,matched_records,retained,excluded_for_age,missing_or_invalid,masked_for_freshness,usable,missing_field_age,median_field_age_days,p90_field_age_days
+180_days,2019,bronx,building characteristics,bldgarea,2878,403,2475,0,0,403,0,260.0,280.0
+180_days,2019,bronx,building characteristics,bldgclass,2878,403,2475,0,0,403,0,260.0,280.0
+180_days,2019,bronx,building characteristics,numfloors,2878,403,2475,1,0,402,0,260.0,280.0
+180_days,2019,bronx,building characteristics,unitsres,2878,403,2475,0,0,403,0,260.0,280.0
+180_days,2019,bronx,building characteristics,yearalter1,2878,403,2475,391,0,12,0,260.0,280.0
+180_days,2019,bronx,building characteristics,yearalter2,2878,403,2475,403,0,0,0,260.0,280.0
+180_days,2019,bronx,construction year,yearbuilt,2878,403,2475,0,0,403,0,260.0,280.0
+180_days,2019,bronx,parcel geometry,lotarea,2878,403,2475,0,0,403,0,258.0,278.0
+180_days,2019,bronx,zoning,commfar,2878,403,2475,0,0,403,0,258.0,278.0
+180_days,2019,bronx,zoning,facilfar,2878,403,2475,0,0,403,0,258.0,278.0
+180_days,2019,bronx,zoning,residfar,2878,403,2475,0,0,403,0,258.0,278.0
+180_days,2019,bronx,zoning,zonedist1,2878,403,2475,0,0,403,0,258.0,278.0
+180_days,2019,brooklyn,building characteristics,bldgarea,6273,904,5369,1,0,903,0,260.0,279.0
+180_days,2019,brooklyn,building characteristics,bldgclass,6273,904,5369,0,0,904,0,260.0,279.0
+180_days,2019,brooklyn,building characteristics,numfloors,6273,904,5369,9,0,895,0,260.0,279.0
+180_days,2019,brooklyn,building characteristics,unitsres,6273,904,5369,1,0,903,0,260.0,279.0
+180_days,2019,brooklyn,building characteristics,yearalter1,6273,904,5369,848,0,56,0,260.0,279.0
+180_days,2019,brooklyn,building characteristics,yearalter2,6273,904,5369,898,0,6,0,260.0,279.0
+180_days,2019,brooklyn,construction year,yearbuilt,6273,904,5369,3,0,901,0,260.0,279.0
+180_days,2019,brooklyn,parcel geometry,lotarea,6273,904,5369,2,0,902,0,258.0,277.0
+180_days,2019,brooklyn,zoning,commfar,6273,904,5369,0,0,904,0,258.0,277.0
+180_days,2019,brooklyn,zoning,facilfar,6273,904,5369,0,0,904,0,258.0,277.0
+180_days,2019,brooklyn,zoning,residfar,6273,904,5369,0,0,904,0,258.0,277.0
+180_days,2019,brooklyn,zoning,zonedist1,6273,904,5369,0,0,904,0,258.0,277.0
+180_days,2019,manhattan,building characteristics,bldgarea,217,17,200,0,0,17,0,253.0,274.4
+180_days,2019,manhattan,building characteristics,bldgclass,217,17,200,0,0,17,0,253.0,274.4
+180_days,2019,manhattan,building characteristics,numfloors,217,17,200,0,0,17,0,253.0,274.4
+180_days,2019,manhattan,building characteristics,unitsres,217,17,200,0,0,17,0,253.0,274.4
+180_days,2019,manhattan,building characteristics,yearalter1,217,17,200,8,0,9,0,253.0,274.4
+180_days,2019,manhattan,building characteristics,yearalter2,217,17,200,16,0,1,0,253.0,274.4
+180_days,2019,manhattan,construction year,yearbuilt,217,17,200,0,0,17,0,253.0,274.4
+180_days,2019,manhattan,parcel geometry,lotarea,217,17,200,0,0,17,0,251.0,272.4
+180_days,2019,manhattan,zoning,commfar,217,17,200,0,0,17,0,251.0,272.4
+180_days,2019,manhattan,zoning,facilfar,217,17,200,0,0,17,0,251.0,272.4
+180_days,2019,manhattan,zoning,residfar,217,17,200,0,0,17,0,251.0,272.4
+180_days,2019,manhattan,zoning,zonedist1,217,17,200,0,0,17,0,251.0,272.4
+180_days,2019,queens,building characteristics,bldgarea,9707,1433,8274,0,0,1433,0,260.0,280.0
+180_days,2019,queens,building characteristics,bldgclass,9707,1433,8274,0,0,1433,0,260.0,280.0
+180_days,2019,queens,building characteristics,numfloors,9707,1433,8274,4,0,1429,0,260.0,280.0
+180_days,2019,queens,building characteristics,unitsres,9707,1433,8274,0,0,1433,0,260.0,280.0
+180_days,2019,queens,building characteristics,yearalter1,9707,1433,8274,1354,0,79,0,260.0,280.0
+180_days,2019,queens,building characteristics,yearalter2,9707,1433,8274,1421,0,12,0,260.0,280.0
+180_days,2019,queens,construction year,yearbuilt,9707,1433,8274,4,0,1429,0,260.0,280.0
+180_days,2019,queens,parcel geometry,lotarea,9707,1433,8274,3,0,1430,0,258.0,278.0
+180_days,2019,queens,zoning,commfar,9707,1433,8274,0,0,1433,0,258.0,278.0
+180_days,2019,queens,zoning,facilfar,9707,1433,8274,0,0,1433,0,258.0,278.0
+180_days,2019,queens,zoning,residfar,9707,1433,8274,0,0,1433,0,258.0,278.0
+180_days,2019,queens,zoning,zonedist1,9707,1433,8274,0,0,1433,0,258.0,278.0
+180_days,2019,staten_island,building characteristics,bldgarea,4435,682,3753,13,0,669,0,254.0,279.0
+180_days,2019,staten_island,building characteristics,bldgclass,4435,682,3753,1,0,681,0,254.0,279.0
+180_days,2019,staten_island,building characteristics,numfloors,4435,682,3753,24,0,658,0,254.0,279.0
+180_days,2019,staten_island,building characteristics,unitsres,4435,682,3753,12,0,670,0,254.0,279.0
+180_days,2019,staten_island,building characteristics,yearalter1,4435,682,3753,647,0,35,0,254.0,279.0
+180_days,2019,staten_island,building characteristics,yearalter2,4435,682,3753,676,0,6,0,254.0,279.0
+180_days,2019,staten_island,construction year,yearbuilt,4435,682,3753,24,0,658,0,254.0,279.0
+180_days,2019,staten_island,parcel geometry,lotarea,4435,682,3753,18,0,664,0,252.0,277.0
+180_days,2019,staten_island,zoning,commfar,4435,682,3753,1,0,681,0,252.0,277.0
+180_days,2019,staten_island,zoning,facilfar,4435,682,3753,1,0,681,0,252.0,277.0
+180_days,2019,staten_island,zoning,residfar,4435,682,3753,1,0,681,0,252.0,277.0
+180_days,2019,staten_island,zoning,zonedist1,4435,682,3753,1,0,681,0,252.0,277.0
+180_days,2020,bronx,building characteristics,bldgarea,2167,881,1286,0,0,881,0,120.0,188.0
+180_days,2020,bronx,building characteristics,bldgclass,2167,881,1286,0,0,881,0,120.0,188.0
+180_days,2020,bronx,building characteristics,numfloors,2167,881,1286,0,0,881,0,120.0,188.0
+180_days,2020,bronx,building characteristics,unitsres,2167,881,1286,0,0,881,0,120.0,188.0
+180_days,2020,bronx,building characteristics,yearalter1,2167,881,1286,825,0,56,0,120.0,188.0
+180_days,2020,bronx,building characteristics,yearalter2,2167,881,1286,878,0,3,0,120.0,188.0
+180_days,2020,bronx,construction year,yearbuilt,2167,881,1286,0,0,881,0,120.0,188.0
+180_days,2020,bronx,parcel geometry,lotarea,2167,881,1286,0,0,881,0,123.0,191.0
+180_days,2020,bronx,zoning,commfar,2167,881,1286,0,0,881,0,118.0,186.0
+180_days,2020,bronx,zoning,facilfar,2167,881,1286,0,0,881,0,118.0,186.0
+180_days,2020,bronx,zoning,residfar,2167,881,1286,0,0,881,0,118.0,186.0
+180_days,2020,bronx,zoning,zonedist1,2167,881,1286,0,0,881,0,118.0,186.0
+180_days,2020,brooklyn,building characteristics,bldgarea,4794,1901,2893,1,0,1900,0,121.0,192.0
+180_days,2020,brooklyn,building characteristics,bldgclass,4794,1901,2893,0,0,1901,0,121.0,192.0
+180_days,2020,brooklyn,building characteristics,numfloors,4794,1901,2893,10,0,1891,0,121.0,192.0
+180_days,2020,brooklyn,building characteristics,unitsres,4794,1901,2893,1,0,1900,0,121.0,192.0
+180_days,2020,brooklyn,building characteristics,yearalter1,4794,1901,2893,1776,0,125,0,121.0,192.0
+180_days,2020,brooklyn,building characteristics,yearalter2,4794,1901,2893,1877,0,24,0,121.0,192.0
+180_days,2020,brooklyn,construction year,yearbuilt,4794,1901,2893,1,0,1900,0,121.0,192.0
+180_days,2020,brooklyn,parcel geometry,lotarea,4794,1901,2893,0,0,1901,0,124.0,195.0
+180_days,2020,brooklyn,zoning,commfar,4794,1901,2893,0,0,1901,0,119.0,190.0
+180_days,2020,brooklyn,zoning,facilfar,4794,1901,2893,0,0,1901,0,119.0,190.0
+180_days,2020,brooklyn,zoning,residfar,4794,1901,2893,0,0,1901,0,119.0,190.0
+180_days,2020,brooklyn,zoning,zonedist1,4794,1901,2893,0,0,1901,0,119.0,190.0
+180_days,2020,manhattan,building characteristics,bldgarea,146,62,84,0,0,62,0,127.0,190.7
+180_days,2020,manhattan,building characteristics,bldgclass,146,62,84,0,0,62,0,127.0,190.7
+180_days,2020,manhattan,building characteristics,numfloors,146,62,84,1,0,61,0,127.0,190.7
+180_days,2020,manhattan,building characteristics,unitsres,146,62,84,0,0,62,0,127.0,190.7
+180_days,2020,manhattan,building characteristics,yearalter1,146,62,84,30,0,32,0,127.0,190.7
+180_days,2020,manhattan,building characteristics,yearalter2,146,62,84,52,0,10,0,127.0,190.7
+180_days,2020,manhattan,construction year,yearbuilt,146,62,84,0,0,62,0,127.0,190.7
+180_days,2020,manhattan,parcel geometry,lotarea,146,62,84,0,0,62,0,130.0,193.70000000000002
+180_days,2020,manhattan,zoning,commfar,146,62,84,0,0,62,0,125.0,188.7
+180_days,2020,manhattan,zoning,facilfar,146,62,84,0,0,62,0,125.0,188.7
+180_days,2020,manhattan,zoning,residfar,146,62,84,0,0,62,0,125.0,188.7
+180_days,2020,manhattan,zoning,zonedist1,146,62,84,0,0,62,0,125.0,188.7
+180_days,2020,queens,building characteristics,bldgarea,7410,2844,4566,3,0,2841,0,121.0,188.0
+180_days,2020,queens,building characteristics,bldgclass,7410,2844,4566,2,0,2842,0,121.0,188.0
+180_days,2020,queens,building characteristics,numfloors,7410,2844,4566,5,0,2839,0,121.0,188.0
+180_days,2020,queens,building characteristics,unitsres,7410,2844,4566,3,0,2841,0,121.0,188.0
+180_days,2020,queens,building characteristics,yearalter1,7410,2844,4566,2687,0,157,0,121.0,188.0
+180_days,2020,queens,building characteristics,yearalter2,7410,2844,4566,2820,0,24,0,121.0,188.0
+180_days,2020,queens,construction year,yearbuilt,7410,2844,4566,5,0,2839,0,121.0,188.0
+180_days,2020,queens,parcel geometry,lotarea,7410,2844,4566,2,0,2842,0,124.0,191.0
+180_days,2020,queens,zoning,commfar,7410,2844,4566,2,0,2842,0,119.0,186.0
+180_days,2020,queens,zoning,facilfar,7410,2844,4566,2,0,2842,0,119.0,186.0
+180_days,2020,queens,zoning,residfar,7410,2844,4566,2,0,2842,0,119.0,186.0
+180_days,2020,queens,zoning,zonedist1,7410,2844,4566,3,0,2841,0,119.0,186.0
+180_days,2020,staten_island,building characteristics,bldgarea,4203,1384,2819,23,0,1361,0,122.0,196.0
+180_days,2020,staten_island,building characteristics,bldgclass,4203,1384,2819,2,0,1382,0,122.0,196.0
+180_days,2020,staten_island,building characteristics,numfloors,4203,1384,2819,25,0,1359,0,122.0,196.0
+180_days,2020,staten_island,building characteristics,unitsres,4203,1384,2819,24,0,1360,0,122.0,196.0
+180_days,2020,staten_island,building characteristics,yearalter1,4203,1384,2819,1329,0,55,0,122.0,196.0
+180_days,2020,staten_island,building characteristics,yearalter2,4203,1384,2819,1375,0,9,0,122.0,196.0
+180_days,2020,staten_island,construction year,yearbuilt,4203,1384,2819,25,0,1359,0,122.0,196.0
+180_days,2020,staten_island,parcel geometry,lotarea,4203,1384,2819,2,0,1382,0,125.0,199.0
+180_days,2020,staten_island,zoning,commfar,4203,1384,2819,2,0,1382,0,120.0,194.0
+180_days,2020,staten_island,zoning,facilfar,4203,1384,2819,2,0,1382,0,120.0,194.0
+180_days,2020,staten_island,zoning,residfar,4203,1384,2819,2,0,1382,0,120.0,194.0
+180_days,2020,staten_island,zoning,zonedist1,4203,1384,2819,2,0,1382,0,120.0,194.0
+180_days,2021,bronx,building characteristics,bldgarea,2799,1791,1008,0,0,1791,0,123.0,177.0
+180_days,2021,bronx,building characteristics,bldgclass,2799,1791,1008,0,0,1791,0,123.0,177.0
+180_days,2021,bronx,building characteristics,numfloors,2799,1791,1008,0,0,1791,0,123.0,177.0
+180_days,2021,bronx,building characteristics,unitsres,2799,1791,1008,0,0,1791,0,123.0,177.0
+180_days,2021,bronx,building characteristics,yearalter1,2799,1791,1008,1686,0,105,0,123.0,177.0
+180_days,2021,bronx,building characteristics,yearalter2,2799,1791,1008,1780,0,11,0,123.0,177.0
+180_days,2021,bronx,construction year,yearbuilt,2799,1791,1008,1,0,1790,0,123.0,177.0
+180_days,2021,bronx,parcel geometry,lotarea,2799,1791,1008,0,0,1791,0,130.0,188.0
+180_days,2021,bronx,zoning,commfar,2799,1791,1008,0,0,1791,0,126.0,182.0
+180_days,2021,bronx,zoning,facilfar,2799,1791,1008,0,0,1791,0,126.0,182.0
+180_days,2021,bronx,zoning,residfar,2799,1791,1008,0,0,1791,0,126.0,182.0
+180_days,2021,bronx,zoning,zonedist1,2799,1791,1008,0,0,1791,0,126.0,182.0
+180_days,2021,brooklyn,building characteristics,bldgarea,7243,4631,2612,0,0,4631,0,124.0,180.0
+180_days,2021,brooklyn,building characteristics,bldgclass,7243,4631,2612,0,0,4631,0,124.0,180.0
+180_days,2021,brooklyn,building characteristics,numfloors,7243,4631,2612,24,0,4607,0,124.0,180.0
+180_days,2021,brooklyn,building characteristics,unitsres,7243,4631,2612,1,0,4630,0,124.0,180.0
+180_days,2021,brooklyn,building characteristics,yearalter1,7243,4631,2612,4239,0,392,0,124.0,180.0
+180_days,2021,brooklyn,building characteristics,yearalter2,7243,4631,2612,4584,0,47,0,124.0,180.0
+180_days,2021,brooklyn,construction year,yearbuilt,7243,4631,2612,0,0,4631,0,124.0,180.0
+180_days,2021,brooklyn,parcel geometry,lotarea,7243,4631,2612,0,0,4631,0,131.0,191.0
+180_days,2021,brooklyn,zoning,commfar,7243,4631,2612,0,0,4631,0,128.0,185.0
+180_days,2021,brooklyn,zoning,facilfar,7243,4631,2612,0,0,4631,0,128.0,185.0
+180_days,2021,brooklyn,zoning,residfar,7243,4631,2612,0,0,4631,0,128.0,185.0
+180_days,2021,brooklyn,zoning,zonedist1,7243,4631,2612,0,0,4631,0,128.0,185.0
+180_days,2021,manhattan,building characteristics,bldgarea,286,175,111,0,0,175,0,128.0,175.0
+180_days,2021,manhattan,building characteristics,bldgclass,286,175,111,0,0,175,0,128.0,175.0
+180_days,2021,manhattan,building characteristics,numfloors,286,175,111,0,0,175,0,128.0,175.0
+180_days,2021,manhattan,building characteristics,unitsres,286,175,111,0,0,175,0,128.0,175.0
+180_days,2021,manhattan,building characteristics,yearalter1,286,175,111,98,0,77,0,128.0,175.0
+180_days,2021,manhattan,building characteristics,yearalter2,286,175,111,158,0,17,0,128.0,175.0
+180_days,2021,manhattan,construction year,yearbuilt,286,175,111,0,0,175,0,128.0,175.0
+180_days,2021,manhattan,parcel geometry,lotarea,286,175,111,0,0,175,0,136.0,186.0
+180_days,2021,manhattan,zoning,commfar,286,175,111,0,0,175,0,132.0,180.0
+180_days,2021,manhattan,zoning,facilfar,286,175,111,0,0,175,0,132.0,180.0
+180_days,2021,manhattan,zoning,residfar,286,175,111,0,0,175,0,132.0,180.0
+180_days,2021,manhattan,zoning,zonedist1,286,175,111,0,0,175,0,132.0,180.0
+180_days,2021,queens,building characteristics,bldgarea,10350,6582,3768,2,0,6580,0,122.0,177.0
+180_days,2021,queens,building characteristics,bldgclass,10350,6582,3768,0,0,6582,0,122.0,177.0
+180_days,2021,queens,building characteristics,numfloors,10350,6582,3768,7,0,6575,0,122.0,177.0
+180_days,2021,queens,building characteristics,unitsres,10350,6582,3768,3,0,6579,0,122.0,177.0
+180_days,2021,queens,building characteristics,yearalter1,10350,6582,3768,6218,0,364,0,122.0,177.0
+180_days,2021,queens,building characteristics,yearalter2,10350,6582,3768,6531,0,51,0,122.0,177.0
+180_days,2021,queens,construction year,yearbuilt,10350,6582,3768,4,0,6578,0,122.0,177.0
+180_days,2021,queens,parcel geometry,lotarea,10350,6582,3768,0,0,6582,0,129.0,188.0
+180_days,2021,queens,zoning,commfar,10350,6582,3768,0,0,6582,0,125.0,182.0
+180_days,2021,queens,zoning,facilfar,10350,6582,3768,0,0,6582,0,125.0,182.0
+180_days,2021,queens,zoning,residfar,10350,6582,3768,0,0,6582,0,125.0,182.0
+180_days,2021,queens,zoning,zonedist1,10350,6582,3768,0,0,6582,0,125.0,182.0
+180_days,2021,staten_island,building characteristics,bldgarea,5799,3730,2069,2,0,3728,0,123.0,180.0
+180_days,2021,staten_island,building characteristics,bldgclass,5799,3730,2069,0,0,3730,0,123.0,180.0
+180_days,2021,staten_island,building characteristics,numfloors,5799,3730,2069,8,0,3722,0,123.0,180.0
+180_days,2021,staten_island,building characteristics,unitsres,5799,3730,2069,2,0,3728,0,123.0,180.0
+180_days,2021,staten_island,building characteristics,yearalter1,5799,3730,2069,3511,0,219,0,123.0,180.0
+180_days,2021,staten_island,building characteristics,yearalter2,5799,3730,2069,3706,0,24,0,123.0,180.0
+180_days,2021,staten_island,construction year,yearbuilt,5799,3730,2069,3,0,3727,0,123.0,180.0
+180_days,2021,staten_island,parcel geometry,lotarea,5799,3730,2069,0,0,3730,0,130.0,191.0
+180_days,2021,staten_island,zoning,commfar,5799,3730,2069,0,0,3730,0,126.0,185.0
+180_days,2021,staten_island,zoning,facilfar,5799,3730,2069,0,0,3730,0,126.0,185.0
+180_days,2021,staten_island,zoning,residfar,5799,3730,2069,0,0,3730,0,126.0,185.0
+180_days,2021,staten_island,zoning,zonedist1,5799,3730,2069,0,0,3730,0,126.0,185.0
+180_days,2022,bronx,building characteristics,bldgarea,2653,953,1700,0,0,953,0,140.0,194.0
+180_days,2022,bronx,building characteristics,bldgclass,2653,953,1700,0,0,953,0,140.0,194.0
+180_days,2022,bronx,building characteristics,numfloors,2653,953,1700,2,0,951,0,140.0,194.0
+180_days,2022,bronx,building characteristics,unitsres,2653,953,1700,0,0,953,0,140.0,194.0
+180_days,2022,bronx,building characteristics,yearalter1,2653,953,1700,910,0,43,0,140.0,194.0
+180_days,2022,bronx,building characteristics,yearalter2,2653,953,1700,949,0,4,0,140.0,194.0
+180_days,2022,bronx,construction year,yearbuilt,2653,953,1700,0,0,953,0,140.0,194.0
+180_days,2022,bronx,parcel geometry,lotarea,2653,953,1700,0,0,953,0,139.0,193.0
+180_days,2022,bronx,zoning,commfar,2653,953,1700,0,0,953,0,138.0,192.0
+180_days,2022,bronx,zoning,facilfar,2653,953,1700,0,0,953,0,138.0,192.0
+180_days,2022,bronx,zoning,residfar,2653,953,1700,0,0,953,0,138.0,192.0
+180_days,2022,bronx,zoning,zonedist1,2653,953,1700,0,0,953,0,138.0,192.0
+180_days,2022,brooklyn,building characteristics,bldgarea,6648,2350,4298,0,0,2350,0,138.0,195.0
+180_days,2022,brooklyn,building characteristics,bldgclass,6648,2350,4298,0,0,2350,0,138.0,195.0
+180_days,2022,brooklyn,building characteristics,numfloors,6648,2350,4298,8,0,2342,0,138.0,195.0
+180_days,2022,brooklyn,building characteristics,unitsres,6648,2350,4298,0,0,2350,0,138.0,195.0
+180_days,2022,brooklyn,building characteristics,yearalter1,6648,2350,4298,2173,0,177,0,138.0,195.0
+180_days,2022,brooklyn,building characteristics,yearalter2,6648,2350,4298,2325,0,25,0,138.0,195.0
+180_days,2022,brooklyn,construction year,yearbuilt,6648,2350,4298,0,0,2350,0,138.0,195.0
+180_days,2022,brooklyn,parcel geometry,lotarea,6648,2350,4298,0,0,2350,0,137.0,194.0
+180_days,2022,brooklyn,zoning,commfar,6648,2350,4298,0,0,2350,0,136.0,193.0
+180_days,2022,brooklyn,zoning,facilfar,6648,2350,4298,0,0,2350,0,136.0,193.0
+180_days,2022,brooklyn,zoning,residfar,6648,2350,4298,0,0,2350,0,136.0,193.0
+180_days,2022,brooklyn,zoning,zonedist1,6648,2350,4298,0,0,2350,0,136.0,193.0
+180_days,2022,manhattan,building characteristics,bldgarea,252,89,163,0,0,89,0,134.0,193.20000000000002
+180_days,2022,manhattan,building characteristics,bldgclass,252,89,163,0,0,89,0,134.0,193.20000000000002
+180_days,2022,manhattan,building characteristics,numfloors,252,89,163,0,0,89,0,134.0,193.20000000000002
+180_days,2022,manhattan,building characteristics,unitsres,252,89,163,0,0,89,0,134.0,193.20000000000002
+180_days,2022,manhattan,building characteristics,yearalter1,252,89,163,48,0,41,0,134.0,193.20000000000002
+180_days,2022,manhattan,building characteristics,yearalter2,252,89,163,76,0,13,0,134.0,193.20000000000002
+180_days,2022,manhattan,construction year,yearbuilt,252,89,163,0,0,89,0,134.0,193.20000000000002
+180_days,2022,manhattan,parcel geometry,lotarea,252,89,163,0,0,89,0,133.0,192.2
+180_days,2022,manhattan,zoning,commfar,252,89,163,0,0,89,0,132.0,191.2
+180_days,2022,manhattan,zoning,facilfar,252,89,163,0,0,89,0,132.0,191.2
+180_days,2022,manhattan,zoning,residfar,252,89,163,0,0,89,0,132.0,191.2
+180_days,2022,manhattan,zoning,zonedist1,252,89,163,0,0,89,0,132.0,191.2
+180_days,2022,queens,building characteristics,bldgarea,9573,3444,6129,7,0,3437,0,139.0,195.0
+180_days,2022,queens,building characteristics,bldgclass,9573,3444,6129,0,0,3444,0,139.0,195.0
+180_days,2022,queens,building characteristics,numfloors,9573,3444,6129,9,0,3435,0,139.0,195.0
+180_days,2022,queens,building characteristics,unitsres,9573,3444,6129,7,0,3437,0,139.0,195.0
+180_days,2022,queens,building characteristics,yearalter1,9573,3444,6129,3244,0,200,0,139.0,195.0
+180_days,2022,queens,building characteristics,yearalter2,9573,3444,6129,3403,0,41,0,139.0,195.0
+180_days,2022,queens,construction year,yearbuilt,9573,3444,6129,8,0,3436,0,139.0,195.0
+180_days,2022,queens,parcel geometry,lotarea,9573,3444,6129,0,0,3444,0,138.0,194.0
+180_days,2022,queens,zoning,commfar,9573,3444,6129,0,0,3444,0,137.0,193.0
+180_days,2022,queens,zoning,facilfar,9573,3444,6129,0,0,3444,0,137.0,193.0
+180_days,2022,queens,zoning,residfar,9573,3444,6129,0,0,3444,0,137.0,193.0
+180_days,2022,queens,zoning,zonedist1,9573,3444,6129,0,0,3444,0,137.0,193.0
+180_days,2022,staten_island,building characteristics,bldgarea,4861,1689,3172,20,0,1669,0,138.0,194.0
+180_days,2022,staten_island,building characteristics,bldgclass,4861,1689,3172,0,0,1689,0,138.0,194.0
+180_days,2022,staten_island,building characteristics,numfloors,4861,1689,3172,22,0,1667,0,138.0,194.0
+180_days,2022,staten_island,building characteristics,unitsres,4861,1689,3172,21,0,1668,0,138.0,194.0
+180_days,2022,staten_island,building characteristics,yearalter1,4861,1689,3172,1589,0,100,0,138.0,194.0
+180_days,2022,staten_island,building characteristics,yearalter2,4861,1689,3172,1682,0,7,0,138.0,194.0
+180_days,2022,staten_island,construction year,yearbuilt,4861,1689,3172,22,0,1667,0,138.0,194.0
+180_days,2022,staten_island,parcel geometry,lotarea,4861,1689,3172,0,0,1689,0,137.0,193.0
+180_days,2022,staten_island,zoning,commfar,4861,1689,3172,0,0,1689,0,136.0,192.0
+180_days,2022,staten_island,zoning,facilfar,4861,1689,3172,0,0,1689,0,136.0,192.0
+180_days,2022,staten_island,zoning,residfar,4861,1689,3172,0,0,1689,0,136.0,192.0
+180_days,2022,staten_island,zoning,zonedist1,4861,1689,3172,0,0,1689,0,136.0,192.0
+365_days,2019,bronx,building characteristics,bldgarea,2878,2558,320,2,0,2556,0,321.0,391.0
+365_days,2019,bronx,building characteristics,bldgclass,2878,2558,320,0,0,2558,0,321.0,391.0
+365_days,2019,bronx,building characteristics,numfloors,2878,2558,320,12,0,2546,0,321.0,391.0
+365_days,2019,bronx,building characteristics,unitsres,2878,2558,320,2,0,2556,0,321.0,391.0
+365_days,2019,bronx,building characteristics,yearalter1,2878,2558,320,2452,0,106,0,321.0,391.0
+365_days,2019,bronx,building characteristics,yearalter2,2878,2558,320,2550,0,8,0,321.0,391.0
+365_days,2019,bronx,construction year,yearbuilt,2878,2558,320,7,0,2551,0,321.0,391.0
+365_days,2019,bronx,parcel geometry,lotarea,2878,2558,320,0,0,2558,0,333.0,420.0
+365_days,2019,bronx,zoning,commfar,2878,2558,320,0,0,2558,1419,306.0,361.0
+365_days,2019,bronx,zoning,facilfar,2878,2558,320,0,0,2558,1419,306.0,361.0
+365_days,2019,bronx,zoning,residfar,2878,2558,320,0,0,2558,1419,306.0,361.0
+365_days,2019,bronx,zoning,zonedist1,2878,2558,320,0,0,2558,1419,306.0,361.0
+365_days,2019,brooklyn,building characteristics,bldgarea,6273,5638,635,9,0,5629,0,322.0,395.0
+365_days,2019,brooklyn,building characteristics,bldgclass,6273,5638,635,0,0,5638,0,322.0,395.0
+365_days,2019,brooklyn,building characteristics,numfloors,6273,5638,635,53,0,5585,0,322.0,395.0
+365_days,2019,brooklyn,building characteristics,unitsres,6273,5638,635,10,0,5628,0,322.0,395.0
+365_days,2019,brooklyn,building characteristics,yearalter1,6273,5638,635,5319,0,319,0,322.0,395.0
+365_days,2019,brooklyn,building characteristics,yearalter2,6273,5638,635,5609,0,29,0,322.0,395.0
+365_days,2019,brooklyn,construction year,yearbuilt,6273,5638,635,35,0,5603,0,322.0,395.0
+365_days,2019,brooklyn,parcel geometry,lotarea,6273,5638,635,23,0,5615,0,334.0,424.0
+365_days,2019,brooklyn,zoning,commfar,6273,5638,635,0,0,5638,3074,306.0,362.0
+365_days,2019,brooklyn,zoning,facilfar,6273,5638,635,0,0,5638,3074,306.0,362.0
+365_days,2019,brooklyn,zoning,residfar,6273,5638,635,0,0,5638,3074,306.0,362.0
+365_days,2019,brooklyn,zoning,zonedist1,6273,5638,635,0,0,5638,3074,306.0,362.0
+365_days,2019,manhattan,building characteristics,bldgarea,217,202,15,0,0,202,0,335.0,417.0
+365_days,2019,manhattan,building characteristics,bldgclass,217,202,15,0,0,202,0,335.0,417.0
+365_days,2019,manhattan,building characteristics,numfloors,217,202,15,3,0,199,0,335.0,417.0
+365_days,2019,manhattan,building characteristics,unitsres,217,202,15,0,0,202,0,335.0,417.0
+365_days,2019,manhattan,building characteristics,yearalter1,217,202,15,112,0,90,0,335.0,417.0
+365_days,2019,manhattan,building characteristics,yearalter2,217,202,15,173,0,29,0,335.0,417.0
+365_days,2019,manhattan,construction year,yearbuilt,217,202,15,3,0,199,0,335.0,417.0
+365_days,2019,manhattan,parcel geometry,lotarea,217,202,15,2,0,200,0,349.0,446.0
+365_days,2019,manhattan,zoning,commfar,217,202,15,0,0,202,138,301.0,349.0
+365_days,2019,manhattan,zoning,facilfar,217,202,15,0,0,202,138,301.0,349.0
+365_days,2019,manhattan,zoning,residfar,217,202,15,0,0,202,138,301.0,349.0
+365_days,2019,manhattan,zoning,zonedist1,217,202,15,0,0,202,138,301.0,349.0
+365_days,2019,queens,building characteristics,bldgarea,9707,8614,1093,26,0,8588,0,319.0,391.0
+365_days,2019,queens,building characteristics,bldgclass,9707,8614,1093,7,0,8607,0,319.0,391.0
+365_days,2019,queens,building characteristics,numfloors,9707,8614,1093,84,0,8530,0,319.0,391.0
+365_days,2019,queens,building characteristics,unitsres,9707,8614,1093,28,0,8586,0,319.0,391.0
+365_days,2019,queens,building characteristics,yearalter1,9707,8614,1093,8175,0,439,0,319.0,391.0
+365_days,2019,queens,building characteristics,yearalter2,9707,8614,1093,8548,0,66,0,319.0,391.0
+365_days,2019,queens,construction year,yearbuilt,9707,8614,1093,82,0,8532,0,319.0,391.0
+365_days,2019,queens,parcel geometry,lotarea,9707,8614,1093,62,0,8552,0,332.0,420.0
+365_days,2019,queens,zoning,commfar,9707,8614,1093,0,0,8614,4579,301.0,361.0
+365_days,2019,queens,zoning,facilfar,9707,8614,1093,0,0,8614,4579,301.0,361.0
+365_days,2019,queens,zoning,residfar,9707,8614,1093,0,0,8614,4579,301.0,361.0
+365_days,2019,queens,zoning,zonedist1,9707,8614,1093,0,0,8614,4579,301.0,361.0
+365_days,2019,staten_island,building characteristics,bldgarea,4435,3931,504,94,0,3837,0,319.0,392.0
+365_days,2019,staten_island,building characteristics,bldgclass,4435,3931,504,4,0,3927,0,319.0,392.0
+365_days,2019,staten_island,building characteristics,numfloors,4435,3931,504,172,0,3759,0,319.0,392.0
+365_days,2019,staten_island,building characteristics,unitsres,4435,3931,504,94,0,3837,0,319.0,392.0
+365_days,2019,staten_island,building characteristics,yearalter1,4435,3931,504,3793,0,138,0,319.0,392.0
+365_days,2019,staten_island,building characteristics,yearalter2,4435,3931,504,3906,0,25,0,319.0,392.0
+365_days,2019,staten_island,construction year,yearbuilt,4435,3931,504,179,0,3752,0,319.0,392.0
+365_days,2019,staten_island,parcel geometry,lotarea,4435,3931,504,84,0,3847,0,330.0,421.0
+365_days,2019,staten_island,zoning,commfar,4435,3931,504,4,0,3927,2045,304.5,361.0
+365_days,2019,staten_island,zoning,facilfar,4435,3931,504,4,0,3927,2045,304.5,361.0
+365_days,2019,staten_island,zoning,residfar,4435,3931,504,4,0,3927,2045,304.5,361.0
+365_days,2019,staten_island,zoning,zonedist1,4435,3931,504,4,0,3927,2045,304.5,361.0
+365_days,2020,bronx,building characteristics,bldgarea,2167,2167,0,1,0,2166,0,254.0,342.0
+365_days,2020,bronx,building characteristics,bldgclass,2167,2167,0,1,0,2166,0,254.0,342.0
+365_days,2020,bronx,building characteristics,numfloors,2167,2167,0,3,0,2164,0,254.0,342.0
+365_days,2020,bronx,building characteristics,unitsres,2167,2167,0,2,0,2165,0,254.0,342.0
+365_days,2020,bronx,building characteristics,yearalter1,2167,2167,0,2053,0,114,0,254.0,342.0
+365_days,2020,bronx,building characteristics,yearalter2,2167,2167,0,2161,0,6,0,254.0,342.0
+365_days,2020,bronx,construction year,yearbuilt,2167,2167,0,2,0,2165,0,254.0,342.0
+365_days,2020,bronx,parcel geometry,lotarea,2167,2167,0,1,0,2166,0,257.0,340.4000000000001
+365_days,2020,bronx,zoning,commfar,2167,2167,0,1,0,2166,0,252.0,337.0
+365_days,2020,bronx,zoning,facilfar,2167,2167,0,1,0,2166,0,252.0,337.0
+365_days,2020,bronx,zoning,residfar,2167,2167,0,1,0,2166,0,252.0,337.0
+365_days,2020,bronx,zoning,zonedist1,2167,2167,0,1,0,2166,0,252.0,337.0
+365_days,2020,brooklyn,building characteristics,bldgarea,4794,4794,0,3,0,4791,0,262.0,344.0
+365_days,2020,brooklyn,building characteristics,bldgclass,4794,4794,0,1,0,4793,0,262.0,344.0
+365_days,2020,brooklyn,building characteristics,numfloors,4794,4794,0,41,0,4753,0,262.0,344.0
+365_days,2020,brooklyn,building characteristics,unitsres,4794,4794,0,3,0,4791,0,262.0,344.0
+365_days,2020,brooklyn,building characteristics,yearalter1,4794,4794,0,4498,0,296,0,262.0,344.0
+365_days,2020,brooklyn,building characteristics,yearalter2,4794,4794,0,4750,0,44,0,262.0,344.0
+365_days,2020,brooklyn,construction year,yearbuilt,4794,4794,0,4,0,4790,0,262.0,344.0
+365_days,2020,brooklyn,parcel geometry,lotarea,4794,4794,0,1,0,4793,0,265.0,341.6999999999998
+365_days,2020,brooklyn,zoning,commfar,4794,4794,0,1,0,4793,0,260.0,339.0
+365_days,2020,brooklyn,zoning,facilfar,4794,4794,0,1,0,4793,0,260.0,339.0
+365_days,2020,brooklyn,zoning,residfar,4794,4794,0,1,0,4793,0,260.0,339.0
+365_days,2020,brooklyn,zoning,zonedist1,4794,4794,0,1,0,4793,0,260.0,339.0
+365_days,2020,manhattan,building characteristics,bldgarea,146,146,0,0,0,146,0,242.5,350.5
+365_days,2020,manhattan,building characteristics,bldgclass,146,146,0,0,0,146,0,242.5,350.5
+365_days,2020,manhattan,building characteristics,numfloors,146,146,0,1,0,145,0,242.5,350.5
+365_days,2020,manhattan,building characteristics,unitsres,146,146,0,0,0,146,0,242.5,350.5
+365_days,2020,manhattan,building characteristics,yearalter1,146,146,0,74,0,72,0,242.5,350.5
+365_days,2020,manhattan,building characteristics,yearalter2,146,146,0,118,0,28,0,242.5,350.5
+365_days,2020,manhattan,construction year,yearbuilt,146,146,0,0,0,146,0,242.5,350.5
+365_days,2020,manhattan,parcel geometry,lotarea,146,146,0,0,0,146,0,245.5,345.5
+365_days,2020,manhattan,zoning,commfar,146,146,0,0,0,146,0,240.5,343.5
+365_days,2020,manhattan,zoning,facilfar,146,146,0,0,0,146,0,240.5,343.5
+365_days,2020,manhattan,zoning,residfar,146,146,0,0,0,146,0,240.5,343.5
+365_days,2020,manhattan,zoning,zonedist1,146,146,0,0,0,146,0,240.5,343.5
+365_days,2020,queens,building characteristics,bldgarea,7410,7410,0,16,0,7394,0,270.5,344.0
+365_days,2020,queens,building characteristics,bldgclass,7410,7410,0,7,0,7403,0,270.5,344.0
+365_days,2020,queens,building characteristics,numfloors,7410,7410,0,21,0,7389,0,270.5,344.0
+365_days,2020,queens,building characteristics,unitsres,7410,7410,0,16,0,7394,0,270.5,344.0
+365_days,2020,queens,building characteristics,yearalter1,7410,7410,0,7031,0,379,0,270.5,344.0
+365_days,2020,queens,building characteristics,yearalter2,7410,7410,0,7344,0,66,0,270.5,344.0
+365_days,2020,queens,construction year,yearbuilt,7410,7410,0,19,0,7391,0,270.5,344.0
+365_days,2020,queens,parcel geometry,lotarea,7410,7410,0,7,0,7403,0,273.5,342.0
+365_days,2020,queens,zoning,commfar,7410,7410,0,7,0,7403,0,268.5,339.0
+365_days,2020,queens,zoning,facilfar,7410,7410,0,7,0,7403,0,268.5,339.0
+365_days,2020,queens,zoning,residfar,7410,7410,0,7,0,7403,0,268.5,339.0
+365_days,2020,queens,zoning,zonedist1,7410,7410,0,8,0,7402,0,268.5,339.0
+365_days,2020,staten_island,building characteristics,bldgarea,4203,4203,0,57,0,4146,0,288.0,345.0
+365_days,2020,staten_island,building characteristics,bldgclass,4203,4203,0,9,0,4194,0,288.0,345.0
+365_days,2020,staten_island,building characteristics,numfloors,4203,4203,0,70,0,4133,0,288.0,345.0
+365_days,2020,staten_island,building characteristics,unitsres,4203,4203,0,61,0,4142,0,288.0,345.0
+365_days,2020,staten_island,building characteristics,yearalter1,4203,4203,0,4029,0,174,0,288.0,345.0
+365_days,2020,staten_island,building characteristics,yearalter2,4203,4203,0,4177,0,26,0,288.0,345.0
+365_days,2020,staten_island,construction year,yearbuilt,4203,4203,0,67,0,4136,0,288.0,345.0
+365_days,2020,staten_island,parcel geometry,lotarea,4203,4203,0,9,0,4194,0,285.0,345.0
+365_days,2020,staten_island,zoning,commfar,4203,4203,0,9,0,4194,0,283.0,340.0
+365_days,2020,staten_island,zoning,facilfar,4203,4203,0,9,0,4194,0,283.0,340.0
+365_days,2020,staten_island,zoning,residfar,4203,4203,0,9,0,4194,0,283.0,340.0
+365_days,2020,staten_island,zoning,zonedist1,4203,4203,0,9,0,4194,0,283.0,340.0
+365_days,2021,bronx,building characteristics,bldgarea,2799,2799,0,0,0,2799,0,155.0,299.0
+365_days,2021,bronx,building characteristics,bldgclass,2799,2799,0,0,0,2799,0,155.0,299.0
+365_days,2021,bronx,building characteristics,numfloors,2799,2799,0,4,0,2795,0,155.0,299.0
+365_days,2021,bronx,building characteristics,unitsres,2799,2799,0,1,0,2798,0,155.0,299.0
+365_days,2021,bronx,building characteristics,yearalter1,2799,2799,0,2642,0,157,0,155.0,299.0
+365_days,2021,bronx,building characteristics,yearalter2,2799,2799,0,2785,0,14,0,155.0,299.0
+365_days,2021,bronx,construction year,yearbuilt,2799,2799,0,4,0,2795,0,155.0,299.0
+365_days,2021,bronx,parcel geometry,lotarea,2799,2799,0,0,0,2799,0,164.0,310.0
+365_days,2021,bronx,zoning,commfar,2799,2799,0,0,0,2799,0,159.0,304.0
+365_days,2021,bronx,zoning,facilfar,2799,2799,0,0,0,2799,0,159.0,304.0
+365_days,2021,bronx,zoning,residfar,2799,2799,0,0,0,2799,0,159.0,304.0
+365_days,2021,bronx,zoning,zonedist1,2799,2799,0,0,0,2799,0,159.0,304.0
+365_days,2021,brooklyn,building characteristics,bldgarea,7243,7243,0,3,0,7240,0,157.0,295.0
+365_days,2021,brooklyn,building characteristics,bldgclass,7243,7243,0,0,0,7243,0,157.0,295.0
+365_days,2021,brooklyn,building characteristics,numfloors,7243,7243,0,31,0,7212,0,157.0,295.0
+365_days,2021,brooklyn,building characteristics,unitsres,7243,7243,0,5,0,7238,0,157.0,295.0
+365_days,2021,brooklyn,building characteristics,yearalter1,7243,7243,0,6656,0,587,0,157.0,295.0
+365_days,2021,brooklyn,building characteristics,yearalter2,7243,7243,0,7176,0,67,0,157.0,295.0
+365_days,2021,brooklyn,construction year,yearbuilt,7243,7243,0,3,0,7240,0,157.0,295.0
+365_days,2021,brooklyn,parcel geometry,lotarea,7243,7243,0,0,0,7243,0,167.0,306.0
+365_days,2021,brooklyn,zoning,commfar,7243,7243,0,0,0,7243,0,161.0,300.0
+365_days,2021,brooklyn,zoning,facilfar,7243,7243,0,0,0,7243,0,161.0,300.0
+365_days,2021,brooklyn,zoning,residfar,7243,7243,0,0,0,7243,0,161.0,300.0
+365_days,2021,brooklyn,zoning,zonedist1,7243,7243,0,0,0,7243,0,161.0,300.0
+365_days,2021,manhattan,building characteristics,bldgarea,286,286,0,0,0,286,0,162.0,285.5
+365_days,2021,manhattan,building characteristics,bldgclass,286,286,0,0,0,286,0,162.0,285.5
+365_days,2021,manhattan,building characteristics,numfloors,286,286,0,1,0,285,0,162.0,285.5
+365_days,2021,manhattan,building characteristics,unitsres,286,286,0,0,0,286,0,162.0,285.5
+365_days,2021,manhattan,building characteristics,yearalter1,286,286,0,160,0,126,0,162.0,285.5
+365_days,2021,manhattan,building characteristics,yearalter2,286,286,0,258,0,28,0,162.0,285.5
+365_days,2021,manhattan,construction year,yearbuilt,286,286,0,0,0,286,0,162.0,285.5
+365_days,2021,manhattan,parcel geometry,lotarea,286,286,0,0,0,286,0,173.0,296.5
+365_days,2021,manhattan,zoning,commfar,286,286,0,0,0,286,0,167.0,290.5
+365_days,2021,manhattan,zoning,facilfar,286,286,0,0,0,286,0,167.0,290.5
+365_days,2021,manhattan,zoning,residfar,286,286,0,0,0,286,0,167.0,290.5
+365_days,2021,manhattan,zoning,zonedist1,286,286,0,0,0,286,0,167.0,290.5
+365_days,2021,queens,building characteristics,bldgarea,10350,10350,0,6,0,10344,0,156.0,293.0
+365_days,2021,queens,building characteristics,bldgclass,10350,10350,0,0,0,10350,0,156.0,293.0
+365_days,2021,queens,building characteristics,numfloors,10350,10350,0,12,0,10338,0,156.0,293.0
+365_days,2021,queens,building characteristics,unitsres,10350,10350,0,7,0,10343,0,156.0,293.0
+365_days,2021,queens,building characteristics,yearalter1,10350,10350,0,9770,0,580,0,156.0,293.0
+365_days,2021,queens,building characteristics,yearalter2,10350,10350,0,10273,0,77,0,156.0,293.0
+365_days,2021,queens,construction year,yearbuilt,10350,10350,0,8,0,10342,0,156.0,293.0
+365_days,2021,queens,parcel geometry,lotarea,10350,10350,0,0,0,10350,0,166.0,304.0
+365_days,2021,queens,zoning,commfar,10350,10350,0,0,0,10350,0,160.0,298.0
+365_days,2021,queens,zoning,facilfar,10350,10350,0,0,0,10350,0,160.0,298.0
+365_days,2021,queens,zoning,residfar,10350,10350,0,0,0,10350,0,160.0,298.0
+365_days,2021,queens,zoning,zonedist1,10350,10350,0,0,0,10350,0,160.0,298.0
+365_days,2021,staten_island,building characteristics,bldgarea,5799,5799,0,35,0,5764,0,156.0,293.0
+365_days,2021,staten_island,building characteristics,bldgclass,5799,5799,0,4,0,5795,0,156.0,293.0
+365_days,2021,staten_island,building characteristics,numfloors,5799,5799,0,46,0,5753,0,156.0,293.0
+365_days,2021,staten_island,building characteristics,unitsres,5799,5799,0,36,0,5763,0,156.0,293.0
+365_days,2021,staten_island,building characteristics,yearalter1,5799,5799,0,5486,0,313,0,156.0,293.0
+365_days,2021,staten_island,building characteristics,yearalter2,5799,5799,0,5765,0,34,0,156.0,293.0
+365_days,2021,staten_island,construction year,yearbuilt,5799,5799,0,35,0,5764,0,156.0,293.0
+365_days,2021,staten_island,parcel geometry,lotarea,5799,5799,0,4,0,5795,0,165.0,304.0
+365_days,2021,staten_island,zoning,commfar,5799,5799,0,0,0,5799,0,159.0,298.0
+365_days,2021,staten_island,zoning,facilfar,5799,5799,0,0,0,5799,0,159.0,298.0
+365_days,2021,staten_island,zoning,residfar,5799,5799,0,0,0,5799,0,159.0,298.0
+365_days,2021,staten_island,zoning,zonedist1,5799,5799,0,0,0,5799,0,159.0,298.0
+365_days,2022,bronx,building characteristics,bldgarea,2653,2589,64,2,0,2587,0,246.0,371.0
+365_days,2022,bronx,building characteristics,bldgclass,2653,2589,64,0,0,2589,0,246.0,371.0
+365_days,2022,bronx,building characteristics,numfloors,2653,2589,64,6,0,2583,0,246.0,371.0
+365_days,2022,bronx,building characteristics,unitsres,2653,2589,64,2,0,2587,0,246.0,371.0
+365_days,2022,bronx,building characteristics,yearalter1,2653,2589,64,2463,0,126,0,246.0,371.0
+365_days,2022,bronx,building characteristics,yearalter2,2653,2589,64,2582,0,7,0,246.0,371.0
+365_days,2022,bronx,construction year,yearbuilt,2653,2589,64,2,0,2587,0,246.0,371.0
+365_days,2022,bronx,parcel geometry,lotarea,2653,2589,64,0,0,2589,0,238.0,361.0
+365_days,2022,bronx,zoning,commfar,2653,2589,64,0,0,2589,0,242.0,366.0
+365_days,2022,bronx,zoning,facilfar,2653,2589,64,0,0,2589,0,242.0,366.0
+365_days,2022,bronx,zoning,residfar,2653,2589,64,0,0,2589,0,242.0,366.0
+365_days,2022,bronx,zoning,zonedist1,2653,2589,64,0,0,2589,0,242.0,366.0
+365_days,2022,brooklyn,building characteristics,bldgarea,6648,6466,182,5,0,6461,0,246.0,371.0
+365_days,2022,brooklyn,building characteristics,bldgclass,6648,6466,182,0,0,6466,0,246.0,371.0
+365_days,2022,brooklyn,building characteristics,numfloors,6648,6466,182,16,0,6450,0,246.0,371.0
+365_days,2022,brooklyn,building characteristics,unitsres,6648,6466,182,5,0,6461,0,246.0,371.0
+365_days,2022,brooklyn,building characteristics,yearalter1,6648,6466,182,5976,0,490,0,246.0,371.0
+365_days,2022,brooklyn,building characteristics,yearalter2,6648,6466,182,6392,0,74,0,246.0,371.0
+365_days,2022,brooklyn,construction year,yearbuilt,6648,6466,182,7,0,6459,0,246.0,371.0
+365_days,2022,brooklyn,parcel geometry,lotarea,6648,6466,182,0,0,6466,0,240.0,361.0
+365_days,2022,brooklyn,zoning,commfar,6648,6466,182,0,0,6466,0,242.0,366.0
+365_days,2022,brooklyn,zoning,facilfar,6648,6466,182,0,0,6466,0,242.0,366.0
+365_days,2022,brooklyn,zoning,residfar,6648,6466,182,0,0,6466,0,242.0,366.0
+365_days,2022,brooklyn,zoning,zonedist1,6648,6466,182,0,0,6466,0,242.0,366.0
+365_days,2022,manhattan,building characteristics,bldgarea,252,248,4,0,0,248,0,248.0,377.0
+365_days,2022,manhattan,building characteristics,bldgclass,252,248,4,0,0,248,0,248.0,377.0
+365_days,2022,manhattan,building characteristics,numfloors,252,248,4,0,0,248,0,248.0,377.0
+365_days,2022,manhattan,building characteristics,unitsres,252,248,4,0,0,248,0,248.0,377.0
+365_days,2022,manhattan,building characteristics,yearalter1,252,248,4,146,0,102,0,248.0,377.0
+365_days,2022,manhattan,building characteristics,yearalter2,252,248,4,211,0,37,0,248.0,377.0
+365_days,2022,manhattan,construction year,yearbuilt,252,248,4,0,0,248,0,248.0,377.0
+365_days,2022,manhattan,parcel geometry,lotarea,252,248,4,0,0,248,0,242.0,367.0
+365_days,2022,manhattan,zoning,commfar,252,248,4,0,0,248,0,243.0,372.0
+365_days,2022,manhattan,zoning,facilfar,252,248,4,0,0,248,0,243.0,372.0
+365_days,2022,manhattan,zoning,residfar,252,248,4,0,0,248,0,243.0,372.0
+365_days,2022,manhattan,zoning,zonedist1,252,248,4,0,0,248,0,243.0,372.0
+365_days,2022,queens,building characteristics,bldgarea,9573,9329,244,21,0,9308,0,246.0,372.0
+365_days,2022,queens,building characteristics,bldgclass,9573,9329,244,0,0,9329,0,246.0,372.0
+365_days,2022,queens,building characteristics,numfloors,9573,9329,244,26,0,9303,0,246.0,372.0
+365_days,2022,queens,building characteristics,unitsres,9573,9329,244,21,0,9308,0,246.0,372.0
+365_days,2022,queens,building characteristics,yearalter1,9573,9329,244,8789,0,540,0,246.0,372.0
+365_days,2022,queens,building characteristics,yearalter2,9573,9329,244,9240,0,89,0,246.0,372.0
+365_days,2022,queens,construction year,yearbuilt,9573,9329,244,22,0,9307,0,246.0,372.0
+365_days,2022,queens,parcel geometry,lotarea,9573,9329,244,0,0,9329,0,238.0,362.0
+365_days,2022,queens,zoning,commfar,9573,9329,244,0,0,9329,0,242.0,367.0
+365_days,2022,queens,zoning,facilfar,9573,9329,244,0,0,9329,0,242.0,367.0
+365_days,2022,queens,zoning,residfar,9573,9329,244,0,0,9329,0,242.0,367.0
+365_days,2022,queens,zoning,zonedist1,9573,9329,244,0,0,9329,0,242.0,367.0
+365_days,2022,staten_island,building characteristics,bldgarea,4861,4704,157,97,0,4607,0,246.0,372.0
+365_days,2022,staten_island,building characteristics,bldgclass,4861,4704,157,7,0,4697,0,246.0,372.0
+365_days,2022,staten_island,building characteristics,numfloors,4861,4704,157,102,0,4602,0,246.0,372.0
+365_days,2022,staten_island,building characteristics,unitsres,4861,4704,157,99,0,4605,0,246.0,372.0
+365_days,2022,staten_island,building characteristics,yearalter1,4861,4704,157,4454,0,250,0,246.0,372.0
+365_days,2022,staten_island,building characteristics,yearalter2,4861,4704,157,4675,0,29,0,246.0,372.0
+365_days,2022,staten_island,construction year,yearbuilt,4861,4704,157,100,0,4604,0,246.0,372.0
+365_days,2022,staten_island,parcel geometry,lotarea,4861,4704,157,7,0,4697,0,237.5,362.0
+365_days,2022,staten_island,zoning,commfar,4861,4704,157,0,0,4704,0,242.0,367.0
+365_days,2022,staten_island,zoning,facilfar,4861,4704,157,0,0,4704,0,242.0,367.0
+365_days,2022,staten_island,zoning,residfar,4861,4704,157,0,0,4704,0,242.0,367.0
+365_days,2022,staten_island,zoning,zonedist1,4861,4704,157,0,0,4704,0,242.0,367.0
+730_days,2019,bronx,building characteristics,bldgarea,2878,2878,0,2,0,2876,0,329.0,425.0
+730_days,2019,bronx,building characteristics,bldgclass,2878,2878,0,0,0,2878,0,329.0,425.0
+730_days,2019,bronx,building characteristics,numfloors,2878,2878,0,13,0,2865,0,329.0,425.0
+730_days,2019,bronx,building characteristics,unitsres,2878,2878,0,2,0,2876,0,329.0,425.0
+730_days,2019,bronx,building characteristics,yearalter1,2878,2878,0,2756,0,122,0,329.0,425.0
+730_days,2019,bronx,building characteristics,yearalter2,2878,2878,0,2868,0,10,0,329.0,425.0
+730_days,2019,bronx,construction year,yearbuilt,2878,2878,0,8,0,2870,0,329.0,425.0
+730_days,2019,bronx,parcel geometry,lotarea,2878,2878,0,0,0,2878,0,342.0,454.0
+730_days,2019,bronx,zoning,commfar,2878,2878,0,0,0,2878,1739,306.0,361.0
+730_days,2019,bronx,zoning,facilfar,2878,2878,0,0,0,2878,1739,306.0,361.0
+730_days,2019,bronx,zoning,residfar,2878,2878,0,0,0,2878,1739,306.0,361.0
+730_days,2019,bronx,zoning,zonedist1,2878,2878,0,0,0,2878,1739,306.0,361.0
+730_days,2019,brooklyn,building characteristics,bldgarea,6273,6273,0,9,0,6264,0,329.0,423.0
+730_days,2019,brooklyn,building characteristics,bldgclass,6273,6273,0,0,0,6273,0,329.0,423.0
+730_days,2019,brooklyn,building characteristics,numfloors,6273,6273,0,57,0,6216,0,329.0,423.0
+730_days,2019,brooklyn,building characteristics,unitsres,6273,6273,0,10,0,6263,0,329.0,423.0
+730_days,2019,brooklyn,building characteristics,yearalter1,6273,6273,0,5930,0,343,0,329.0,423.0
+730_days,2019,brooklyn,building characteristics,yearalter2,6273,6273,0,6240,0,33,0,329.0,423.0
+730_days,2019,brooklyn,construction year,yearbuilt,6273,6273,0,39,0,6234,0,329.0,423.0
+730_days,2019,brooklyn,parcel geometry,lotarea,6273,6273,0,27,0,6246,0,343.0,452.0
+730_days,2019,brooklyn,zoning,commfar,6273,6273,0,0,0,6273,3709,306.0,362.0
+730_days,2019,brooklyn,zoning,facilfar,6273,6273,0,0,0,6273,3709,306.0,362.0
+730_days,2019,brooklyn,zoning,residfar,6273,6273,0,0,0,6273,3709,306.0,362.0
+730_days,2019,brooklyn,zoning,zonedist1,6273,6273,0,0,0,6273,3709,306.0,362.0
+730_days,2019,manhattan,building characteristics,bldgarea,217,217,0,0,0,217,0,341.0,419.0
+730_days,2019,manhattan,building characteristics,bldgclass,217,217,0,0,0,217,0,341.0,419.0
+730_days,2019,manhattan,building characteristics,numfloors,217,217,0,3,0,214,0,341.0,419.0
+730_days,2019,manhattan,building characteristics,unitsres,217,217,0,0,0,217,0,341.0,419.0
+730_days,2019,manhattan,building characteristics,yearalter1,217,217,0,123,0,94,0,341.0,419.0
+730_days,2019,manhattan,building characteristics,yearalter2,217,217,0,187,0,30,0,341.0,419.0
+730_days,2019,manhattan,construction year,yearbuilt,217,217,0,3,0,214,0,341.0,419.0
+730_days,2019,manhattan,parcel geometry,lotarea,217,217,0,2,0,215,0,358.0,448.0
+730_days,2019,manhattan,zoning,commfar,217,217,0,0,0,217,153,301.0,349.0
+730_days,2019,manhattan,zoning,facilfar,217,217,0,0,0,217,153,301.0,349.0
+730_days,2019,manhattan,zoning,residfar,217,217,0,0,0,217,153,301.0,349.0
+730_days,2019,manhattan,zoning,zonedist1,217,217,0,0,0,217,153,301.0,349.0
+730_days,2019,queens,building characteristics,bldgarea,9707,9707,0,35,0,9672,0,329.0,430.0
+730_days,2019,queens,building characteristics,bldgclass,9707,9707,0,15,0,9692,0,329.0,430.0
+730_days,2019,queens,building characteristics,numfloors,9707,9707,0,96,0,9611,0,329.0,430.0
+730_days,2019,queens,building characteristics,unitsres,9707,9707,0,37,0,9670,0,329.0,430.0
+730_days,2019,queens,building characteristics,yearalter1,9707,9707,0,9212,0,495,0,329.0,430.0
+730_days,2019,queens,building characteristics,yearalter2,9707,9707,0,9633,0,74,0,329.0,430.0
+730_days,2019,queens,construction year,yearbuilt,9707,9707,0,94,0,9613,0,329.0,430.0
+730_days,2019,queens,parcel geometry,lotarea,9707,9707,0,71,0,9636,0,341.0,459.0
+730_days,2019,queens,zoning,commfar,9707,9707,0,0,0,9707,5672,301.0,361.0
+730_days,2019,queens,zoning,facilfar,9707,9707,0,0,0,9707,5672,301.0,361.0
+730_days,2019,queens,zoning,residfar,9707,9707,0,0,0,9707,5672,301.0,361.0
+730_days,2019,queens,zoning,zonedist1,9707,9707,0,0,0,9707,5672,301.0,361.0
+730_days,2019,staten_island,building characteristics,bldgarea,4435,4435,0,106,0,4329,0,329.0,430.0
+730_days,2019,staten_island,building characteristics,bldgclass,4435,4435,0,4,0,4431,0,329.0,430.0
+730_days,2019,staten_island,building characteristics,numfloors,4435,4435,0,187,0,4248,0,329.0,430.0
+730_days,2019,staten_island,building characteristics,unitsres,4435,4435,0,106,0,4329,0,329.0,430.0
+730_days,2019,staten_island,building characteristics,yearalter1,4435,4435,0,4282,0,153,0,329.0,430.0
+730_days,2019,staten_island,building characteristics,yearalter2,4435,4435,0,4410,0,25,0,329.0,430.0
+730_days,2019,staten_island,construction year,yearbuilt,4435,4435,0,194,0,4241,0,329.0,430.0
+730_days,2019,staten_island,parcel geometry,lotarea,4435,4435,0,88,0,4347,0,340.0,459.0
+730_days,2019,staten_island,zoning,commfar,4435,4435,0,4,0,4431,2549,304.5,361.0
+730_days,2019,staten_island,zoning,facilfar,4435,4435,0,4,0,4431,2549,304.5,361.0
+730_days,2019,staten_island,zoning,residfar,4435,4435,0,4,0,4431,2549,304.5,361.0
+730_days,2019,staten_island,zoning,zonedist1,4435,4435,0,4,0,4431,2549,304.5,361.0
+730_days,2020,bronx,building characteristics,bldgarea,2167,2167,0,1,0,2166,0,254.0,342.0
+730_days,2020,bronx,building characteristics,bldgclass,2167,2167,0,1,0,2166,0,254.0,342.0
+730_days,2020,bronx,building characteristics,numfloors,2167,2167,0,3,0,2164,0,254.0,342.0
+730_days,2020,bronx,building characteristics,unitsres,2167,2167,0,2,0,2165,0,254.0,342.0
+730_days,2020,bronx,building characteristics,yearalter1,2167,2167,0,2053,0,114,0,254.0,342.0
+730_days,2020,bronx,building characteristics,yearalter2,2167,2167,0,2161,0,6,0,254.0,342.0
+730_days,2020,bronx,construction year,yearbuilt,2167,2167,0,2,0,2165,0,254.0,342.0
+730_days,2020,bronx,parcel geometry,lotarea,2167,2167,0,1,0,2166,0,257.0,340.4000000000001
+730_days,2020,bronx,zoning,commfar,2167,2167,0,1,0,2166,0,252.0,337.0
+730_days,2020,bronx,zoning,facilfar,2167,2167,0,1,0,2166,0,252.0,337.0
+730_days,2020,bronx,zoning,residfar,2167,2167,0,1,0,2166,0,252.0,337.0
+730_days,2020,bronx,zoning,zonedist1,2167,2167,0,1,0,2166,0,252.0,337.0
+730_days,2020,brooklyn,building characteristics,bldgarea,4794,4794,0,3,0,4791,0,262.0,344.0
+730_days,2020,brooklyn,building characteristics,bldgclass,4794,4794,0,1,0,4793,0,262.0,344.0
+730_days,2020,brooklyn,building characteristics,numfloors,4794,4794,0,41,0,4753,0,262.0,344.0
+730_days,2020,brooklyn,building characteristics,unitsres,4794,4794,0,3,0,4791,0,262.0,344.0
+730_days,2020,brooklyn,building characteristics,yearalter1,4794,4794,0,4498,0,296,0,262.0,344.0
+730_days,2020,brooklyn,building characteristics,yearalter2,4794,4794,0,4750,0,44,0,262.0,344.0
+730_days,2020,brooklyn,construction year,yearbuilt,4794,4794,0,4,0,4790,0,262.0,344.0
+730_days,2020,brooklyn,parcel geometry,lotarea,4794,4794,0,1,0,4793,0,265.0,341.6999999999998
+730_days,2020,brooklyn,zoning,commfar,4794,4794,0,1,0,4793,0,260.0,339.0
+730_days,2020,brooklyn,zoning,facilfar,4794,4794,0,1,0,4793,0,260.0,339.0
+730_days,2020,brooklyn,zoning,residfar,4794,4794,0,1,0,4793,0,260.0,339.0
+730_days,2020,brooklyn,zoning,zonedist1,4794,4794,0,1,0,4793,0,260.0,339.0
+730_days,2020,manhattan,building characteristics,bldgarea,146,146,0,0,0,146,0,242.5,350.5
+730_days,2020,manhattan,building characteristics,bldgclass,146,146,0,0,0,146,0,242.5,350.5
+730_days,2020,manhattan,building characteristics,numfloors,146,146,0,1,0,145,0,242.5,350.5
+730_days,2020,manhattan,building characteristics,unitsres,146,146,0,0,0,146,0,242.5,350.5
+730_days,2020,manhattan,building characteristics,yearalter1,146,146,0,74,0,72,0,242.5,350.5
+730_days,2020,manhattan,building characteristics,yearalter2,146,146,0,118,0,28,0,242.5,350.5
+730_days,2020,manhattan,construction year,yearbuilt,146,146,0,0,0,146,0,242.5,350.5
+730_days,2020,manhattan,parcel geometry,lotarea,146,146,0,0,0,146,0,245.5,345.5
+730_days,2020,manhattan,zoning,commfar,146,146,0,0,0,146,0,240.5,343.5
+730_days,2020,manhattan,zoning,facilfar,146,146,0,0,0,146,0,240.5,343.5
+730_days,2020,manhattan,zoning,residfar,146,146,0,0,0,146,0,240.5,343.5
+730_days,2020,manhattan,zoning,zonedist1,146,146,0,0,0,146,0,240.5,343.5
+730_days,2020,queens,building characteristics,bldgarea,7410,7410,0,16,0,7394,0,270.5,344.0
+730_days,2020,queens,building characteristics,bldgclass,7410,7410,0,7,0,7403,0,270.5,344.0
+730_days,2020,queens,building characteristics,numfloors,7410,7410,0,21,0,7389,0,270.5,344.0
+730_days,2020,queens,building characteristics,unitsres,7410,7410,0,16,0,7394,0,270.5,344.0
+730_days,2020,queens,building characteristics,yearalter1,7410,7410,0,7031,0,379,0,270.5,344.0
+730_days,2020,queens,building characteristics,yearalter2,7410,7410,0,7344,0,66,0,270.5,344.0
+730_days,2020,queens,construction year,yearbuilt,7410,7410,0,19,0,7391,0,270.5,344.0
+730_days,2020,queens,parcel geometry,lotarea,7410,7410,0,7,0,7403,0,273.5,342.0
+730_days,2020,queens,zoning,commfar,7410,7410,0,7,0,7403,0,268.5,339.0
+730_days,2020,queens,zoning,facilfar,7410,7410,0,7,0,7403,0,268.5,339.0
+730_days,2020,queens,zoning,residfar,7410,7410,0,7,0,7403,0,268.5,339.0
+730_days,2020,queens,zoning,zonedist1,7410,7410,0,8,0,7402,0,268.5,339.0
+730_days,2020,staten_island,building characteristics,bldgarea,4203,4203,0,57,0,4146,0,288.0,345.0
+730_days,2020,staten_island,building characteristics,bldgclass,4203,4203,0,9,0,4194,0,288.0,345.0
+730_days,2020,staten_island,building characteristics,numfloors,4203,4203,0,70,0,4133,0,288.0,345.0
+730_days,2020,staten_island,building characteristics,unitsres,4203,4203,0,61,0,4142,0,288.0,345.0
+730_days,2020,staten_island,building characteristics,yearalter1,4203,4203,0,4029,0,174,0,288.0,345.0
+730_days,2020,staten_island,building characteristics,yearalter2,4203,4203,0,4177,0,26,0,288.0,345.0
+730_days,2020,staten_island,construction year,yearbuilt,4203,4203,0,67,0,4136,0,288.0,345.0
+730_days,2020,staten_island,parcel geometry,lotarea,4203,4203,0,9,0,4194,0,285.0,345.0
+730_days,2020,staten_island,zoning,commfar,4203,4203,0,9,0,4194,0,283.0,340.0
+730_days,2020,staten_island,zoning,facilfar,4203,4203,0,9,0,4194,0,283.0,340.0
+730_days,2020,staten_island,zoning,residfar,4203,4203,0,9,0,4194,0,283.0,340.0
+730_days,2020,staten_island,zoning,zonedist1,4203,4203,0,9,0,4194,0,283.0,340.0
+730_days,2021,bronx,building characteristics,bldgarea,2799,2799,0,0,0,2799,0,155.0,299.0
+730_days,2021,bronx,building characteristics,bldgclass,2799,2799,0,0,0,2799,0,155.0,299.0
+730_days,2021,bronx,building characteristics,numfloors,2799,2799,0,4,0,2795,0,155.0,299.0
+730_days,2021,bronx,building characteristics,unitsres,2799,2799,0,1,0,2798,0,155.0,299.0
+730_days,2021,bronx,building characteristics,yearalter1,2799,2799,0,2642,0,157,0,155.0,299.0
+730_days,2021,bronx,building characteristics,yearalter2,2799,2799,0,2785,0,14,0,155.0,299.0
+730_days,2021,bronx,construction year,yearbuilt,2799,2799,0,4,0,2795,0,155.0,299.0
+730_days,2021,bronx,parcel geometry,lotarea,2799,2799,0,0,0,2799,0,164.0,310.0
+730_days,2021,bronx,zoning,commfar,2799,2799,0,0,0,2799,0,159.0,304.0
+730_days,2021,bronx,zoning,facilfar,2799,2799,0,0,0,2799,0,159.0,304.0
+730_days,2021,bronx,zoning,residfar,2799,2799,0,0,0,2799,0,159.0,304.0
+730_days,2021,bronx,zoning,zonedist1,2799,2799,0,0,0,2799,0,159.0,304.0
+730_days,2021,brooklyn,building characteristics,bldgarea,7243,7243,0,3,0,7240,0,157.0,295.0
+730_days,2021,brooklyn,building characteristics,bldgclass,7243,7243,0,0,0,7243,0,157.0,295.0
+730_days,2021,brooklyn,building characteristics,numfloors,7243,7243,0,31,0,7212,0,157.0,295.0
+730_days,2021,brooklyn,building characteristics,unitsres,7243,7243,0,5,0,7238,0,157.0,295.0
+730_days,2021,brooklyn,building characteristics,yearalter1,7243,7243,0,6656,0,587,0,157.0,295.0
+730_days,2021,brooklyn,building characteristics,yearalter2,7243,7243,0,7176,0,67,0,157.0,295.0
+730_days,2021,brooklyn,construction year,yearbuilt,7243,7243,0,3,0,7240,0,157.0,295.0
+730_days,2021,brooklyn,parcel geometry,lotarea,7243,7243,0,0,0,7243,0,167.0,306.0
+730_days,2021,brooklyn,zoning,commfar,7243,7243,0,0,0,7243,0,161.0,300.0
+730_days,2021,brooklyn,zoning,facilfar,7243,7243,0,0,0,7243,0,161.0,300.0
+730_days,2021,brooklyn,zoning,residfar,7243,7243,0,0,0,7243,0,161.0,300.0
+730_days,2021,brooklyn,zoning,zonedist1,7243,7243,0,0,0,7243,0,161.0,300.0
+730_days,2021,manhattan,building characteristics,bldgarea,286,286,0,0,0,286,0,162.0,285.5
+730_days,2021,manhattan,building characteristics,bldgclass,286,286,0,0,0,286,0,162.0,285.5
+730_days,2021,manhattan,building characteristics,numfloors,286,286,0,1,0,285,0,162.0,285.5
+730_days,2021,manhattan,building characteristics,unitsres,286,286,0,0,0,286,0,162.0,285.5
+730_days,2021,manhattan,building characteristics,yearalter1,286,286,0,160,0,126,0,162.0,285.5
+730_days,2021,manhattan,building characteristics,yearalter2,286,286,0,258,0,28,0,162.0,285.5
+730_days,2021,manhattan,construction year,yearbuilt,286,286,0,0,0,286,0,162.0,285.5
+730_days,2021,manhattan,parcel geometry,lotarea,286,286,0,0,0,286,0,173.0,296.5
+730_days,2021,manhattan,zoning,commfar,286,286,0,0,0,286,0,167.0,290.5
+730_days,2021,manhattan,zoning,facilfar,286,286,0,0,0,286,0,167.0,290.5
+730_days,2021,manhattan,zoning,residfar,286,286,0,0,0,286,0,167.0,290.5
+730_days,2021,manhattan,zoning,zonedist1,286,286,0,0,0,286,0,167.0,290.5
+730_days,2021,queens,building characteristics,bldgarea,10350,10350,0,6,0,10344,0,156.0,293.0
+730_days,2021,queens,building characteristics,bldgclass,10350,10350,0,0,0,10350,0,156.0,293.0
+730_days,2021,queens,building characteristics,numfloors,10350,10350,0,12,0,10338,0,156.0,293.0
+730_days,2021,queens,building characteristics,unitsres,10350,10350,0,7,0,10343,0,156.0,293.0
+730_days,2021,queens,building characteristics,yearalter1,10350,10350,0,9770,0,580,0,156.0,293.0
+730_days,2021,queens,building characteristics,yearalter2,10350,10350,0,10273,0,77,0,156.0,293.0
+730_days,2021,queens,construction year,yearbuilt,10350,10350,0,8,0,10342,0,156.0,293.0
+730_days,2021,queens,parcel geometry,lotarea,10350,10350,0,0,0,10350,0,166.0,304.0
+730_days,2021,queens,zoning,commfar,10350,10350,0,0,0,10350,0,160.0,298.0
+730_days,2021,queens,zoning,facilfar,10350,10350,0,0,0,10350,0,160.0,298.0
+730_days,2021,queens,zoning,residfar,10350,10350,0,0,0,10350,0,160.0,298.0
+730_days,2021,queens,zoning,zonedist1,10350,10350,0,0,0,10350,0,160.0,298.0
+730_days,2021,staten_island,building characteristics,bldgarea,5799,5799,0,35,0,5764,0,156.0,293.0
+730_days,2021,staten_island,building characteristics,bldgclass,5799,5799,0,4,0,5795,0,156.0,293.0
+730_days,2021,staten_island,building characteristics,numfloors,5799,5799,0,46,0,5753,0,156.0,293.0
+730_days,2021,staten_island,building characteristics,unitsres,5799,5799,0,36,0,5763,0,156.0,293.0
+730_days,2021,staten_island,building characteristics,yearalter1,5799,5799,0,5486,0,313,0,156.0,293.0
+730_days,2021,staten_island,building characteristics,yearalter2,5799,5799,0,5765,0,34,0,156.0,293.0
+730_days,2021,staten_island,construction year,yearbuilt,5799,5799,0,35,0,5764,0,156.0,293.0
+730_days,2021,staten_island,parcel geometry,lotarea,5799,5799,0,4,0,5795,0,165.0,304.0
+730_days,2021,staten_island,zoning,commfar,5799,5799,0,0,0,5799,0,159.0,298.0
+730_days,2021,staten_island,zoning,facilfar,5799,5799,0,0,0,5799,0,159.0,298.0
+730_days,2021,staten_island,zoning,residfar,5799,5799,0,0,0,5799,0,159.0,298.0
+730_days,2021,staten_island,zoning,zonedist1,5799,5799,0,0,0,5799,0,159.0,298.0
+730_days,2022,bronx,building characteristics,bldgarea,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+730_days,2022,bronx,building characteristics,bldgclass,2653,2653,0,0,0,2653,0,247.0,378.8000000000002
+730_days,2022,bronx,building characteristics,numfloors,2653,2653,0,6,0,2647,0,247.0,378.8000000000002
+730_days,2022,bronx,building characteristics,unitsres,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+730_days,2022,bronx,building characteristics,yearalter1,2653,2653,0,2522,0,131,0,247.0,378.8000000000002
+730_days,2022,bronx,building characteristics,yearalter2,2653,2653,0,2645,0,8,0,247.0,378.8000000000002
+730_days,2022,bronx,construction year,yearbuilt,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+730_days,2022,bronx,parcel geometry,lotarea,2653,2653,0,0,0,2653,0,242.0,368.8000000000002
+730_days,2022,bronx,zoning,commfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+730_days,2022,bronx,zoning,facilfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+730_days,2022,bronx,zoning,residfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+730_days,2022,bronx,zoning,zonedist1,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+730_days,2022,brooklyn,building characteristics,bldgarea,6648,6648,0,5,0,6643,0,251.0,379.0
+730_days,2022,brooklyn,building characteristics,bldgclass,6648,6648,0,0,0,6648,0,251.0,379.0
+730_days,2022,brooklyn,building characteristics,numfloors,6648,6648,0,16,0,6632,0,251.0,379.0
+730_days,2022,brooklyn,building characteristics,unitsres,6648,6648,0,5,0,6643,0,251.0,379.0
+730_days,2022,brooklyn,building characteristics,yearalter1,6648,6648,0,6140,0,508,0,251.0,379.0
+730_days,2022,brooklyn,building characteristics,yearalter2,6648,6648,0,6571,0,77,0,251.0,379.0
+730_days,2022,brooklyn,construction year,yearbuilt,6648,6648,0,7,0,6641,0,251.0,379.0
+730_days,2022,brooklyn,parcel geometry,lotarea,6648,6648,0,0,0,6648,0,243.0,369.0
+730_days,2022,brooklyn,zoning,commfar,6648,6648,0,0,0,6648,0,246.0,374.0
+730_days,2022,brooklyn,zoning,facilfar,6648,6648,0,0,0,6648,0,246.0,374.0
+730_days,2022,brooklyn,zoning,residfar,6648,6648,0,0,0,6648,0,246.0,374.0
+730_days,2022,brooklyn,zoning,zonedist1,6648,6648,0,0,0,6648,0,246.0,374.0
+730_days,2022,manhattan,building characteristics,bldgarea,252,252,0,0,0,252,0,251.0,379.9
+730_days,2022,manhattan,building characteristics,bldgclass,252,252,0,0,0,252,0,251.0,379.9
+730_days,2022,manhattan,building characteristics,numfloors,252,252,0,0,0,252,0,251.0,379.9
+730_days,2022,manhattan,building characteristics,unitsres,252,252,0,0,0,252,0,251.0,379.9
+730_days,2022,manhattan,building characteristics,yearalter1,252,252,0,150,0,102,0,251.0,379.9
+730_days,2022,manhattan,building characteristics,yearalter2,252,252,0,214,0,38,0,251.0,379.9
+730_days,2022,manhattan,construction year,yearbuilt,252,252,0,0,0,252,0,251.0,379.9
+730_days,2022,manhattan,parcel geometry,lotarea,252,252,0,0,0,252,0,242.5,369.9
+730_days,2022,manhattan,zoning,commfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+730_days,2022,manhattan,zoning,facilfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+730_days,2022,manhattan,zoning,residfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+730_days,2022,manhattan,zoning,zonedist1,252,252,0,0,0,252,0,246.0,374.90000000000003
+730_days,2022,queens,building characteristics,bldgarea,9573,9573,0,21,0,9552,0,250.0,380.0
+730_days,2022,queens,building characteristics,bldgclass,9573,9573,0,0,0,9573,0,250.0,380.0
+730_days,2022,queens,building characteristics,numfloors,9573,9573,0,26,0,9547,0,250.0,380.0
+730_days,2022,queens,building characteristics,unitsres,9573,9573,0,21,0,9552,0,250.0,380.0
+730_days,2022,queens,building characteristics,yearalter1,9573,9573,0,9018,0,555,0,250.0,380.0
+730_days,2022,queens,building characteristics,yearalter2,9573,9573,0,9482,0,91,0,250.0,380.0
+730_days,2022,queens,construction year,yearbuilt,9573,9573,0,22,0,9551,0,250.0,380.0
+730_days,2022,queens,parcel geometry,lotarea,9573,9573,0,0,0,9573,0,242.0,370.0
+730_days,2022,queens,zoning,commfar,9573,9573,0,0,0,9573,0,245.0,375.0
+730_days,2022,queens,zoning,facilfar,9573,9573,0,0,0,9573,0,245.0,375.0
+730_days,2022,queens,zoning,residfar,9573,9573,0,0,0,9573,0,245.0,375.0
+730_days,2022,queens,zoning,zonedist1,9573,9573,0,0,0,9573,0,245.0,375.0
+730_days,2022,staten_island,building characteristics,bldgarea,4861,4861,0,101,0,4760,0,250.0,383.0
+730_days,2022,staten_island,building characteristics,bldgclass,4861,4861,0,7,0,4854,0,250.0,383.0
+730_days,2022,staten_island,building characteristics,numfloors,4861,4861,0,107,0,4754,0,250.0,383.0
+730_days,2022,staten_island,building characteristics,unitsres,4861,4861,0,103,0,4758,0,250.0,383.0
+730_days,2022,staten_island,building characteristics,yearalter1,4861,4861,0,4608,0,253,0,250.0,383.0
+730_days,2022,staten_island,building characteristics,yearalter2,4861,4861,0,4831,0,30,0,250.0,383.0
+730_days,2022,staten_island,construction year,yearbuilt,4861,4861,0,105,0,4756,0,250.0,383.0
+730_days,2022,staten_island,parcel geometry,lotarea,4861,4861,0,7,0,4854,0,243.0,373.0
+730_days,2022,staten_island,zoning,commfar,4861,4861,0,0,0,4861,0,245.0,378.0
+730_days,2022,staten_island,zoning,facilfar,4861,4861,0,0,0,4861,0,245.0,378.0
+730_days,2022,staten_island,zoning,residfar,4861,4861,0,0,0,4861,0,245.0,378.0
+730_days,2022,staten_island,zoning,zonedist1,4861,4861,0,0,0,4861,0,245.0,378.0
+field_specific,2019,bronx,building characteristics,bldgarea,2878,2878,0,2,0,2876,0,329.0,425.0
+field_specific,2019,bronx,building characteristics,bldgclass,2878,2878,0,0,0,2878,0,329.0,425.0
+field_specific,2019,bronx,building characteristics,numfloors,2878,2878,0,13,0,2865,0,329.0,425.0
+field_specific,2019,bronx,building characteristics,unitsres,2878,2878,0,2,0,2876,0,329.0,425.0
+field_specific,2019,bronx,building characteristics,yearalter1,2878,2878,0,2756,0,122,0,329.0,425.0
+field_specific,2019,bronx,building characteristics,yearalter2,2878,2878,0,2868,0,10,0,329.0,425.0
+field_specific,2019,bronx,construction year,yearbuilt,2878,2878,0,8,0,2870,0,329.0,425.0
+field_specific,2019,bronx,parcel geometry,lotarea,2878,2878,0,0,0,2878,0,342.0,454.0
+field_specific,2019,bronx,zoning,commfar,2878,2878,0,0,1739,1139,1739,306.0,361.0
+field_specific,2019,bronx,zoning,facilfar,2878,2878,0,0,1739,1139,1739,306.0,361.0
+field_specific,2019,bronx,zoning,residfar,2878,2878,0,0,1739,1139,1739,306.0,361.0
+field_specific,2019,bronx,zoning,zonedist1,2878,2878,0,0,1739,1139,1739,306.0,361.0
+field_specific,2019,brooklyn,building characteristics,bldgarea,6273,6273,0,9,0,6264,0,329.0,423.0
+field_specific,2019,brooklyn,building characteristics,bldgclass,6273,6273,0,0,0,6273,0,329.0,423.0
+field_specific,2019,brooklyn,building characteristics,numfloors,6273,6273,0,57,0,6216,0,329.0,423.0
+field_specific,2019,brooklyn,building characteristics,unitsres,6273,6273,0,10,0,6263,0,329.0,423.0
+field_specific,2019,brooklyn,building characteristics,yearalter1,6273,6273,0,5930,0,343,0,329.0,423.0
+field_specific,2019,brooklyn,building characteristics,yearalter2,6273,6273,0,6240,0,33,0,329.0,423.0
+field_specific,2019,brooklyn,construction year,yearbuilt,6273,6273,0,39,0,6234,0,329.0,423.0
+field_specific,2019,brooklyn,parcel geometry,lotarea,6273,6273,0,27,0,6246,0,343.0,452.0
+field_specific,2019,brooklyn,zoning,commfar,6273,6273,0,0,3709,2564,3709,306.0,362.0
+field_specific,2019,brooklyn,zoning,facilfar,6273,6273,0,0,3709,2564,3709,306.0,362.0
+field_specific,2019,brooklyn,zoning,residfar,6273,6273,0,0,3709,2564,3709,306.0,362.0
+field_specific,2019,brooklyn,zoning,zonedist1,6273,6273,0,0,3709,2564,3709,306.0,362.0
+field_specific,2019,manhattan,building characteristics,bldgarea,217,217,0,0,0,217,0,341.0,419.0
+field_specific,2019,manhattan,building characteristics,bldgclass,217,217,0,0,0,217,0,341.0,419.0
+field_specific,2019,manhattan,building characteristics,numfloors,217,217,0,3,0,214,0,341.0,419.0
+field_specific,2019,manhattan,building characteristics,unitsres,217,217,0,0,0,217,0,341.0,419.0
+field_specific,2019,manhattan,building characteristics,yearalter1,217,217,0,123,0,94,0,341.0,419.0
+field_specific,2019,manhattan,building characteristics,yearalter2,217,217,0,187,0,30,0,341.0,419.0
+field_specific,2019,manhattan,construction year,yearbuilt,217,217,0,3,0,214,0,341.0,419.0
+field_specific,2019,manhattan,parcel geometry,lotarea,217,217,0,2,0,215,0,358.0,448.0
+field_specific,2019,manhattan,zoning,commfar,217,217,0,0,153,64,153,301.0,349.0
+field_specific,2019,manhattan,zoning,facilfar,217,217,0,0,153,64,153,301.0,349.0
+field_specific,2019,manhattan,zoning,residfar,217,217,0,0,153,64,153,301.0,349.0
+field_specific,2019,manhattan,zoning,zonedist1,217,217,0,0,153,64,153,301.0,349.0
+field_specific,2019,queens,building characteristics,bldgarea,9707,9707,0,35,0,9672,0,329.0,430.0
+field_specific,2019,queens,building characteristics,bldgclass,9707,9707,0,15,0,9692,0,329.0,430.0
+field_specific,2019,queens,building characteristics,numfloors,9707,9707,0,96,0,9611,0,329.0,430.0
+field_specific,2019,queens,building characteristics,unitsres,9707,9707,0,37,0,9670,0,329.0,430.0
+field_specific,2019,queens,building characteristics,yearalter1,9707,9707,0,9212,0,495,0,329.0,430.0
+field_specific,2019,queens,building characteristics,yearalter2,9707,9707,0,9633,0,74,0,329.0,430.0
+field_specific,2019,queens,construction year,yearbuilt,9707,9707,0,94,0,9613,0,329.0,430.0
+field_specific,2019,queens,parcel geometry,lotarea,9707,9707,0,71,0,9636,0,341.0,459.0
+field_specific,2019,queens,zoning,commfar,9707,9707,0,0,5672,4035,5672,301.0,361.0
+field_specific,2019,queens,zoning,facilfar,9707,9707,0,0,5672,4035,5672,301.0,361.0
+field_specific,2019,queens,zoning,residfar,9707,9707,0,0,5672,4035,5672,301.0,361.0
+field_specific,2019,queens,zoning,zonedist1,9707,9707,0,0,5672,4035,5672,301.0,361.0
+field_specific,2019,staten_island,building characteristics,bldgarea,4435,4435,0,106,0,4329,0,329.0,430.0
+field_specific,2019,staten_island,building characteristics,bldgclass,4435,4435,0,4,0,4431,0,329.0,430.0
+field_specific,2019,staten_island,building characteristics,numfloors,4435,4435,0,187,0,4248,0,329.0,430.0
+field_specific,2019,staten_island,building characteristics,unitsres,4435,4435,0,106,0,4329,0,329.0,430.0
+field_specific,2019,staten_island,building characteristics,yearalter1,4435,4435,0,4282,0,153,0,329.0,430.0
+field_specific,2019,staten_island,building characteristics,yearalter2,4435,4435,0,4410,0,25,0,329.0,430.0
+field_specific,2019,staten_island,construction year,yearbuilt,4435,4435,0,194,0,4241,0,329.0,430.0
+field_specific,2019,staten_island,parcel geometry,lotarea,4435,4435,0,88,0,4347,0,340.0,459.0
+field_specific,2019,staten_island,zoning,commfar,4435,4435,0,4,2549,1882,2549,304.5,361.0
+field_specific,2019,staten_island,zoning,facilfar,4435,4435,0,4,2549,1882,2549,304.5,361.0
+field_specific,2019,staten_island,zoning,residfar,4435,4435,0,4,2549,1882,2549,304.5,361.0
+field_specific,2019,staten_island,zoning,zonedist1,4435,4435,0,4,2549,1882,2549,304.5,361.0
+field_specific,2020,bronx,building characteristics,bldgarea,2167,2167,0,1,0,2166,0,254.0,342.0
+field_specific,2020,bronx,building characteristics,bldgclass,2167,2167,0,1,0,2166,0,254.0,342.0
+field_specific,2020,bronx,building characteristics,numfloors,2167,2167,0,3,0,2164,0,254.0,342.0
+field_specific,2020,bronx,building characteristics,unitsres,2167,2167,0,2,0,2165,0,254.0,342.0
+field_specific,2020,bronx,building characteristics,yearalter1,2167,2167,0,2053,0,114,0,254.0,342.0
+field_specific,2020,bronx,building characteristics,yearalter2,2167,2167,0,2161,0,6,0,254.0,342.0
+field_specific,2020,bronx,construction year,yearbuilt,2167,2167,0,2,0,2165,0,254.0,342.0
+field_specific,2020,bronx,parcel geometry,lotarea,2167,2167,0,1,0,2166,0,257.0,340.4000000000001
+field_specific,2020,bronx,zoning,commfar,2167,2167,0,1,0,2166,0,252.0,337.0
+field_specific,2020,bronx,zoning,facilfar,2167,2167,0,1,0,2166,0,252.0,337.0
+field_specific,2020,bronx,zoning,residfar,2167,2167,0,1,0,2166,0,252.0,337.0
+field_specific,2020,bronx,zoning,zonedist1,2167,2167,0,1,0,2166,0,252.0,337.0
+field_specific,2020,brooklyn,building characteristics,bldgarea,4794,4794,0,3,0,4791,0,262.0,344.0
+field_specific,2020,brooklyn,building characteristics,bldgclass,4794,4794,0,1,0,4793,0,262.0,344.0
+field_specific,2020,brooklyn,building characteristics,numfloors,4794,4794,0,41,0,4753,0,262.0,344.0
+field_specific,2020,brooklyn,building characteristics,unitsres,4794,4794,0,3,0,4791,0,262.0,344.0
+field_specific,2020,brooklyn,building characteristics,yearalter1,4794,4794,0,4498,0,296,0,262.0,344.0
+field_specific,2020,brooklyn,building characteristics,yearalter2,4794,4794,0,4750,0,44,0,262.0,344.0
+field_specific,2020,brooklyn,construction year,yearbuilt,4794,4794,0,4,0,4790,0,262.0,344.0
+field_specific,2020,brooklyn,parcel geometry,lotarea,4794,4794,0,1,0,4793,0,265.0,341.6999999999998
+field_specific,2020,brooklyn,zoning,commfar,4794,4794,0,1,0,4793,0,260.0,339.0
+field_specific,2020,brooklyn,zoning,facilfar,4794,4794,0,1,0,4793,0,260.0,339.0
+field_specific,2020,brooklyn,zoning,residfar,4794,4794,0,1,0,4793,0,260.0,339.0
+field_specific,2020,brooklyn,zoning,zonedist1,4794,4794,0,1,0,4793,0,260.0,339.0
+field_specific,2020,manhattan,building characteristics,bldgarea,146,146,0,0,0,146,0,242.5,350.5
+field_specific,2020,manhattan,building characteristics,bldgclass,146,146,0,0,0,146,0,242.5,350.5
+field_specific,2020,manhattan,building characteristics,numfloors,146,146,0,1,0,145,0,242.5,350.5
+field_specific,2020,manhattan,building characteristics,unitsres,146,146,0,0,0,146,0,242.5,350.5
+field_specific,2020,manhattan,building characteristics,yearalter1,146,146,0,74,0,72,0,242.5,350.5
+field_specific,2020,manhattan,building characteristics,yearalter2,146,146,0,118,0,28,0,242.5,350.5
+field_specific,2020,manhattan,construction year,yearbuilt,146,146,0,0,0,146,0,242.5,350.5
+field_specific,2020,manhattan,parcel geometry,lotarea,146,146,0,0,0,146,0,245.5,345.5
+field_specific,2020,manhattan,zoning,commfar,146,146,0,0,0,146,0,240.5,343.5
+field_specific,2020,manhattan,zoning,facilfar,146,146,0,0,0,146,0,240.5,343.5
+field_specific,2020,manhattan,zoning,residfar,146,146,0,0,0,146,0,240.5,343.5
+field_specific,2020,manhattan,zoning,zonedist1,146,146,0,0,0,146,0,240.5,343.5
+field_specific,2020,queens,building characteristics,bldgarea,7410,7410,0,16,0,7394,0,270.5,344.0
+field_specific,2020,queens,building characteristics,bldgclass,7410,7410,0,7,0,7403,0,270.5,344.0
+field_specific,2020,queens,building characteristics,numfloors,7410,7410,0,21,0,7389,0,270.5,344.0
+field_specific,2020,queens,building characteristics,unitsres,7410,7410,0,16,0,7394,0,270.5,344.0
+field_specific,2020,queens,building characteristics,yearalter1,7410,7410,0,7031,0,379,0,270.5,344.0
+field_specific,2020,queens,building characteristics,yearalter2,7410,7410,0,7344,0,66,0,270.5,344.0
+field_specific,2020,queens,construction year,yearbuilt,7410,7410,0,19,0,7391,0,270.5,344.0
+field_specific,2020,queens,parcel geometry,lotarea,7410,7410,0,7,0,7403,0,273.5,342.0
+field_specific,2020,queens,zoning,commfar,7410,7410,0,7,0,7403,0,268.5,339.0
+field_specific,2020,queens,zoning,facilfar,7410,7410,0,7,0,7403,0,268.5,339.0
+field_specific,2020,queens,zoning,residfar,7410,7410,0,7,0,7403,0,268.5,339.0
+field_specific,2020,queens,zoning,zonedist1,7410,7410,0,8,0,7402,0,268.5,339.0
+field_specific,2020,staten_island,building characteristics,bldgarea,4203,4203,0,57,0,4146,0,288.0,345.0
+field_specific,2020,staten_island,building characteristics,bldgclass,4203,4203,0,9,0,4194,0,288.0,345.0
+field_specific,2020,staten_island,building characteristics,numfloors,4203,4203,0,70,0,4133,0,288.0,345.0
+field_specific,2020,staten_island,building characteristics,unitsres,4203,4203,0,61,0,4142,0,288.0,345.0
+field_specific,2020,staten_island,building characteristics,yearalter1,4203,4203,0,4029,0,174,0,288.0,345.0
+field_specific,2020,staten_island,building characteristics,yearalter2,4203,4203,0,4177,0,26,0,288.0,345.0
+field_specific,2020,staten_island,construction year,yearbuilt,4203,4203,0,67,0,4136,0,288.0,345.0
+field_specific,2020,staten_island,parcel geometry,lotarea,4203,4203,0,9,0,4194,0,285.0,345.0
+field_specific,2020,staten_island,zoning,commfar,4203,4203,0,9,0,4194,0,283.0,340.0
+field_specific,2020,staten_island,zoning,facilfar,4203,4203,0,9,0,4194,0,283.0,340.0
+field_specific,2020,staten_island,zoning,residfar,4203,4203,0,9,0,4194,0,283.0,340.0
+field_specific,2020,staten_island,zoning,zonedist1,4203,4203,0,9,0,4194,0,283.0,340.0
+field_specific,2021,bronx,building characteristics,bldgarea,2799,2799,0,0,0,2799,0,155.0,299.0
+field_specific,2021,bronx,building characteristics,bldgclass,2799,2799,0,0,0,2799,0,155.0,299.0
+field_specific,2021,bronx,building characteristics,numfloors,2799,2799,0,4,0,2795,0,155.0,299.0
+field_specific,2021,bronx,building characteristics,unitsres,2799,2799,0,1,0,2798,0,155.0,299.0
+field_specific,2021,bronx,building characteristics,yearalter1,2799,2799,0,2642,0,157,0,155.0,299.0
+field_specific,2021,bronx,building characteristics,yearalter2,2799,2799,0,2785,0,14,0,155.0,299.0
+field_specific,2021,bronx,construction year,yearbuilt,2799,2799,0,4,0,2795,0,155.0,299.0
+field_specific,2021,bronx,parcel geometry,lotarea,2799,2799,0,0,0,2799,0,164.0,310.0
+field_specific,2021,bronx,zoning,commfar,2799,2799,0,0,0,2799,0,159.0,304.0
+field_specific,2021,bronx,zoning,facilfar,2799,2799,0,0,0,2799,0,159.0,304.0
+field_specific,2021,bronx,zoning,residfar,2799,2799,0,0,0,2799,0,159.0,304.0
+field_specific,2021,bronx,zoning,zonedist1,2799,2799,0,0,0,2799,0,159.0,304.0
+field_specific,2021,brooklyn,building characteristics,bldgarea,7243,7243,0,3,0,7240,0,157.0,295.0
+field_specific,2021,brooklyn,building characteristics,bldgclass,7243,7243,0,0,0,7243,0,157.0,295.0
+field_specific,2021,brooklyn,building characteristics,numfloors,7243,7243,0,31,0,7212,0,157.0,295.0
+field_specific,2021,brooklyn,building characteristics,unitsres,7243,7243,0,5,0,7238,0,157.0,295.0
+field_specific,2021,brooklyn,building characteristics,yearalter1,7243,7243,0,6656,0,587,0,157.0,295.0
+field_specific,2021,brooklyn,building characteristics,yearalter2,7243,7243,0,7176,0,67,0,157.0,295.0
+field_specific,2021,brooklyn,construction year,yearbuilt,7243,7243,0,3,0,7240,0,157.0,295.0
+field_specific,2021,brooklyn,parcel geometry,lotarea,7243,7243,0,0,0,7243,0,167.0,306.0
+field_specific,2021,brooklyn,zoning,commfar,7243,7243,0,0,0,7243,0,161.0,300.0
+field_specific,2021,brooklyn,zoning,facilfar,7243,7243,0,0,0,7243,0,161.0,300.0
+field_specific,2021,brooklyn,zoning,residfar,7243,7243,0,0,0,7243,0,161.0,300.0
+field_specific,2021,brooklyn,zoning,zonedist1,7243,7243,0,0,0,7243,0,161.0,300.0
+field_specific,2021,manhattan,building characteristics,bldgarea,286,286,0,0,0,286,0,162.0,285.5
+field_specific,2021,manhattan,building characteristics,bldgclass,286,286,0,0,0,286,0,162.0,285.5
+field_specific,2021,manhattan,building characteristics,numfloors,286,286,0,1,0,285,0,162.0,285.5
+field_specific,2021,manhattan,building characteristics,unitsres,286,286,0,0,0,286,0,162.0,285.5
+field_specific,2021,manhattan,building characteristics,yearalter1,286,286,0,160,0,126,0,162.0,285.5
+field_specific,2021,manhattan,building characteristics,yearalter2,286,286,0,258,0,28,0,162.0,285.5
+field_specific,2021,manhattan,construction year,yearbuilt,286,286,0,0,0,286,0,162.0,285.5
+field_specific,2021,manhattan,parcel geometry,lotarea,286,286,0,0,0,286,0,173.0,296.5
+field_specific,2021,manhattan,zoning,commfar,286,286,0,0,0,286,0,167.0,290.5
+field_specific,2021,manhattan,zoning,facilfar,286,286,0,0,0,286,0,167.0,290.5
+field_specific,2021,manhattan,zoning,residfar,286,286,0,0,0,286,0,167.0,290.5
+field_specific,2021,manhattan,zoning,zonedist1,286,286,0,0,0,286,0,167.0,290.5
+field_specific,2021,queens,building characteristics,bldgarea,10350,10350,0,6,0,10344,0,156.0,293.0
+field_specific,2021,queens,building characteristics,bldgclass,10350,10350,0,0,0,10350,0,156.0,293.0
+field_specific,2021,queens,building characteristics,numfloors,10350,10350,0,12,0,10338,0,156.0,293.0
+field_specific,2021,queens,building characteristics,unitsres,10350,10350,0,7,0,10343,0,156.0,293.0
+field_specific,2021,queens,building characteristics,yearalter1,10350,10350,0,9770,0,580,0,156.0,293.0
+field_specific,2021,queens,building characteristics,yearalter2,10350,10350,0,10273,0,77,0,156.0,293.0
+field_specific,2021,queens,construction year,yearbuilt,10350,10350,0,8,0,10342,0,156.0,293.0
+field_specific,2021,queens,parcel geometry,lotarea,10350,10350,0,0,0,10350,0,166.0,304.0
+field_specific,2021,queens,zoning,commfar,10350,10350,0,0,0,10350,0,160.0,298.0
+field_specific,2021,queens,zoning,facilfar,10350,10350,0,0,0,10350,0,160.0,298.0
+field_specific,2021,queens,zoning,residfar,10350,10350,0,0,0,10350,0,160.0,298.0
+field_specific,2021,queens,zoning,zonedist1,10350,10350,0,0,0,10350,0,160.0,298.0
+field_specific,2021,staten_island,building characteristics,bldgarea,5799,5799,0,35,0,5764,0,156.0,293.0
+field_specific,2021,staten_island,building characteristics,bldgclass,5799,5799,0,4,0,5795,0,156.0,293.0
+field_specific,2021,staten_island,building characteristics,numfloors,5799,5799,0,46,0,5753,0,156.0,293.0
+field_specific,2021,staten_island,building characteristics,unitsres,5799,5799,0,36,0,5763,0,156.0,293.0
+field_specific,2021,staten_island,building characteristics,yearalter1,5799,5799,0,5486,0,313,0,156.0,293.0
+field_specific,2021,staten_island,building characteristics,yearalter2,5799,5799,0,5765,0,34,0,156.0,293.0
+field_specific,2021,staten_island,construction year,yearbuilt,5799,5799,0,35,0,5764,0,156.0,293.0
+field_specific,2021,staten_island,parcel geometry,lotarea,5799,5799,0,4,0,5795,0,165.0,304.0
+field_specific,2021,staten_island,zoning,commfar,5799,5799,0,0,0,5799,0,159.0,298.0
+field_specific,2021,staten_island,zoning,facilfar,5799,5799,0,0,0,5799,0,159.0,298.0
+field_specific,2021,staten_island,zoning,residfar,5799,5799,0,0,0,5799,0,159.0,298.0
+field_specific,2021,staten_island,zoning,zonedist1,5799,5799,0,0,0,5799,0,159.0,298.0
+field_specific,2022,bronx,building characteristics,bldgarea,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+field_specific,2022,bronx,building characteristics,bldgclass,2653,2653,0,0,0,2653,0,247.0,378.8000000000002
+field_specific,2022,bronx,building characteristics,numfloors,2653,2653,0,6,0,2647,0,247.0,378.8000000000002
+field_specific,2022,bronx,building characteristics,unitsres,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+field_specific,2022,bronx,building characteristics,yearalter1,2653,2653,0,2522,0,131,0,247.0,378.8000000000002
+field_specific,2022,bronx,building characteristics,yearalter2,2653,2653,0,2645,0,8,0,247.0,378.8000000000002
+field_specific,2022,bronx,construction year,yearbuilt,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+field_specific,2022,bronx,parcel geometry,lotarea,2653,2653,0,0,0,2653,0,242.0,368.8000000000002
+field_specific,2022,bronx,zoning,commfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+field_specific,2022,bronx,zoning,facilfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+field_specific,2022,bronx,zoning,residfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+field_specific,2022,bronx,zoning,zonedist1,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+field_specific,2022,brooklyn,building characteristics,bldgarea,6648,6648,0,5,0,6643,0,251.0,379.0
+field_specific,2022,brooklyn,building characteristics,bldgclass,6648,6648,0,0,0,6648,0,251.0,379.0
+field_specific,2022,brooklyn,building characteristics,numfloors,6648,6648,0,16,0,6632,0,251.0,379.0
+field_specific,2022,brooklyn,building characteristics,unitsres,6648,6648,0,5,0,6643,0,251.0,379.0
+field_specific,2022,brooklyn,building characteristics,yearalter1,6648,6648,0,6140,0,508,0,251.0,379.0
+field_specific,2022,brooklyn,building characteristics,yearalter2,6648,6648,0,6571,0,77,0,251.0,379.0
+field_specific,2022,brooklyn,construction year,yearbuilt,6648,6648,0,7,0,6641,0,251.0,379.0
+field_specific,2022,brooklyn,parcel geometry,lotarea,6648,6648,0,0,0,6648,0,243.0,369.0
+field_specific,2022,brooklyn,zoning,commfar,6648,6648,0,0,0,6648,0,246.0,374.0
+field_specific,2022,brooklyn,zoning,facilfar,6648,6648,0,0,0,6648,0,246.0,374.0
+field_specific,2022,brooklyn,zoning,residfar,6648,6648,0,0,0,6648,0,246.0,374.0
+field_specific,2022,brooklyn,zoning,zonedist1,6648,6648,0,0,0,6648,0,246.0,374.0
+field_specific,2022,manhattan,building characteristics,bldgarea,252,252,0,0,0,252,0,251.0,379.9
+field_specific,2022,manhattan,building characteristics,bldgclass,252,252,0,0,0,252,0,251.0,379.9
+field_specific,2022,manhattan,building characteristics,numfloors,252,252,0,0,0,252,0,251.0,379.9
+field_specific,2022,manhattan,building characteristics,unitsres,252,252,0,0,0,252,0,251.0,379.9
+field_specific,2022,manhattan,building characteristics,yearalter1,252,252,0,150,0,102,0,251.0,379.9
+field_specific,2022,manhattan,building characteristics,yearalter2,252,252,0,214,0,38,0,251.0,379.9
+field_specific,2022,manhattan,construction year,yearbuilt,252,252,0,0,0,252,0,251.0,379.9
+field_specific,2022,manhattan,parcel geometry,lotarea,252,252,0,0,0,252,0,242.5,369.9
+field_specific,2022,manhattan,zoning,commfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+field_specific,2022,manhattan,zoning,facilfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+field_specific,2022,manhattan,zoning,residfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+field_specific,2022,manhattan,zoning,zonedist1,252,252,0,0,0,252,0,246.0,374.90000000000003
+field_specific,2022,queens,building characteristics,bldgarea,9573,9573,0,21,0,9552,0,250.0,380.0
+field_specific,2022,queens,building characteristics,bldgclass,9573,9573,0,0,0,9573,0,250.0,380.0
+field_specific,2022,queens,building characteristics,numfloors,9573,9573,0,26,0,9547,0,250.0,380.0
+field_specific,2022,queens,building characteristics,unitsres,9573,9573,0,21,0,9552,0,250.0,380.0
+field_specific,2022,queens,building characteristics,yearalter1,9573,9573,0,9018,0,555,0,250.0,380.0
+field_specific,2022,queens,building characteristics,yearalter2,9573,9573,0,9482,0,91,0,250.0,380.0
+field_specific,2022,queens,construction year,yearbuilt,9573,9573,0,22,0,9551,0,250.0,380.0
+field_specific,2022,queens,parcel geometry,lotarea,9573,9573,0,0,0,9573,0,242.0,370.0
+field_specific,2022,queens,zoning,commfar,9573,9573,0,0,0,9573,0,245.0,375.0
+field_specific,2022,queens,zoning,facilfar,9573,9573,0,0,0,9573,0,245.0,375.0
+field_specific,2022,queens,zoning,residfar,9573,9573,0,0,0,9573,0,245.0,375.0
+field_specific,2022,queens,zoning,zonedist1,9573,9573,0,0,0,9573,0,245.0,375.0
+field_specific,2022,staten_island,building characteristics,bldgarea,4861,4861,0,101,0,4760,0,250.0,383.0
+field_specific,2022,staten_island,building characteristics,bldgclass,4861,4861,0,7,0,4854,0,250.0,383.0
+field_specific,2022,staten_island,building characteristics,numfloors,4861,4861,0,107,0,4754,0,250.0,383.0
+field_specific,2022,staten_island,building characteristics,unitsres,4861,4861,0,103,0,4758,0,250.0,383.0
+field_specific,2022,staten_island,building characteristics,yearalter1,4861,4861,0,4608,0,253,0,250.0,383.0
+field_specific,2022,staten_island,building characteristics,yearalter2,4861,4861,0,4831,0,30,0,250.0,383.0
+field_specific,2022,staten_island,construction year,yearbuilt,4861,4861,0,105,0,4756,0,250.0,383.0
+field_specific,2022,staten_island,parcel geometry,lotarea,4861,4861,0,7,0,4854,0,243.0,373.0
+field_specific,2022,staten_island,zoning,commfar,4861,4861,0,0,0,4861,0,245.0,378.0
+field_specific,2022,staten_island,zoning,facilfar,4861,4861,0,0,0,4861,0,245.0,378.0
+field_specific,2022,staten_island,zoning,residfar,4861,4861,0,0,0,4861,0,245.0,378.0
+field_specific,2022,staten_island,zoning,zonedist1,4861,4861,0,0,0,4861,0,245.0,378.0
+unrestricted,2019,bronx,building characteristics,bldgarea,2878,2878,0,2,0,2876,0,329.0,425.0
+unrestricted,2019,bronx,building characteristics,bldgclass,2878,2878,0,0,0,2878,0,329.0,425.0
+unrestricted,2019,bronx,building characteristics,numfloors,2878,2878,0,13,0,2865,0,329.0,425.0
+unrestricted,2019,bronx,building characteristics,unitsres,2878,2878,0,2,0,2876,0,329.0,425.0
+unrestricted,2019,bronx,building characteristics,yearalter1,2878,2878,0,2756,0,122,0,329.0,425.0
+unrestricted,2019,bronx,building characteristics,yearalter2,2878,2878,0,2868,0,10,0,329.0,425.0
+unrestricted,2019,bronx,construction year,yearbuilt,2878,2878,0,8,0,2870,0,329.0,425.0
+unrestricted,2019,bronx,parcel geometry,lotarea,2878,2878,0,0,0,2878,0,342.0,454.0
+unrestricted,2019,bronx,zoning,commfar,2878,2878,0,0,0,2878,1739,306.0,361.0
+unrestricted,2019,bronx,zoning,facilfar,2878,2878,0,0,0,2878,1739,306.0,361.0
+unrestricted,2019,bronx,zoning,residfar,2878,2878,0,0,0,2878,1739,306.0,361.0
+unrestricted,2019,bronx,zoning,zonedist1,2878,2878,0,0,0,2878,1739,306.0,361.0
+unrestricted,2019,brooklyn,building characteristics,bldgarea,6273,6273,0,9,0,6264,0,329.0,423.0
+unrestricted,2019,brooklyn,building characteristics,bldgclass,6273,6273,0,0,0,6273,0,329.0,423.0
+unrestricted,2019,brooklyn,building characteristics,numfloors,6273,6273,0,57,0,6216,0,329.0,423.0
+unrestricted,2019,brooklyn,building characteristics,unitsres,6273,6273,0,10,0,6263,0,329.0,423.0
+unrestricted,2019,brooklyn,building characteristics,yearalter1,6273,6273,0,5930,0,343,0,329.0,423.0
+unrestricted,2019,brooklyn,building characteristics,yearalter2,6273,6273,0,6240,0,33,0,329.0,423.0
+unrestricted,2019,brooklyn,construction year,yearbuilt,6273,6273,0,39,0,6234,0,329.0,423.0
+unrestricted,2019,brooklyn,parcel geometry,lotarea,6273,6273,0,27,0,6246,0,343.0,452.0
+unrestricted,2019,brooklyn,zoning,commfar,6273,6273,0,0,0,6273,3709,306.0,362.0
+unrestricted,2019,brooklyn,zoning,facilfar,6273,6273,0,0,0,6273,3709,306.0,362.0
+unrestricted,2019,brooklyn,zoning,residfar,6273,6273,0,0,0,6273,3709,306.0,362.0
+unrestricted,2019,brooklyn,zoning,zonedist1,6273,6273,0,0,0,6273,3709,306.0,362.0
+unrestricted,2019,manhattan,building characteristics,bldgarea,217,217,0,0,0,217,0,341.0,419.0
+unrestricted,2019,manhattan,building characteristics,bldgclass,217,217,0,0,0,217,0,341.0,419.0
+unrestricted,2019,manhattan,building characteristics,numfloors,217,217,0,3,0,214,0,341.0,419.0
+unrestricted,2019,manhattan,building characteristics,unitsres,217,217,0,0,0,217,0,341.0,419.0
+unrestricted,2019,manhattan,building characteristics,yearalter1,217,217,0,123,0,94,0,341.0,419.0
+unrestricted,2019,manhattan,building characteristics,yearalter2,217,217,0,187,0,30,0,341.0,419.0
+unrestricted,2019,manhattan,construction year,yearbuilt,217,217,0,3,0,214,0,341.0,419.0
+unrestricted,2019,manhattan,parcel geometry,lotarea,217,217,0,2,0,215,0,358.0,448.0
+unrestricted,2019,manhattan,zoning,commfar,217,217,0,0,0,217,153,301.0,349.0
+unrestricted,2019,manhattan,zoning,facilfar,217,217,0,0,0,217,153,301.0,349.0
+unrestricted,2019,manhattan,zoning,residfar,217,217,0,0,0,217,153,301.0,349.0
+unrestricted,2019,manhattan,zoning,zonedist1,217,217,0,0,0,217,153,301.0,349.0
+unrestricted,2019,queens,building characteristics,bldgarea,9707,9707,0,35,0,9672,0,329.0,430.0
+unrestricted,2019,queens,building characteristics,bldgclass,9707,9707,0,15,0,9692,0,329.0,430.0
+unrestricted,2019,queens,building characteristics,numfloors,9707,9707,0,96,0,9611,0,329.0,430.0
+unrestricted,2019,queens,building characteristics,unitsres,9707,9707,0,37,0,9670,0,329.0,430.0
+unrestricted,2019,queens,building characteristics,yearalter1,9707,9707,0,9212,0,495,0,329.0,430.0
+unrestricted,2019,queens,building characteristics,yearalter2,9707,9707,0,9633,0,74,0,329.0,430.0
+unrestricted,2019,queens,construction year,yearbuilt,9707,9707,0,94,0,9613,0,329.0,430.0
+unrestricted,2019,queens,parcel geometry,lotarea,9707,9707,0,71,0,9636,0,341.0,459.0
+unrestricted,2019,queens,zoning,commfar,9707,9707,0,0,0,9707,5672,301.0,361.0
+unrestricted,2019,queens,zoning,facilfar,9707,9707,0,0,0,9707,5672,301.0,361.0
+unrestricted,2019,queens,zoning,residfar,9707,9707,0,0,0,9707,5672,301.0,361.0
+unrestricted,2019,queens,zoning,zonedist1,9707,9707,0,0,0,9707,5672,301.0,361.0
+unrestricted,2019,staten_island,building characteristics,bldgarea,4435,4435,0,106,0,4329,0,329.0,430.0
+unrestricted,2019,staten_island,building characteristics,bldgclass,4435,4435,0,4,0,4431,0,329.0,430.0
+unrestricted,2019,staten_island,building characteristics,numfloors,4435,4435,0,187,0,4248,0,329.0,430.0
+unrestricted,2019,staten_island,building characteristics,unitsres,4435,4435,0,106,0,4329,0,329.0,430.0
+unrestricted,2019,staten_island,building characteristics,yearalter1,4435,4435,0,4282,0,153,0,329.0,430.0
+unrestricted,2019,staten_island,building characteristics,yearalter2,4435,4435,0,4410,0,25,0,329.0,430.0
+unrestricted,2019,staten_island,construction year,yearbuilt,4435,4435,0,194,0,4241,0,329.0,430.0
+unrestricted,2019,staten_island,parcel geometry,lotarea,4435,4435,0,88,0,4347,0,340.0,459.0
+unrestricted,2019,staten_island,zoning,commfar,4435,4435,0,4,0,4431,2549,304.5,361.0
+unrestricted,2019,staten_island,zoning,facilfar,4435,4435,0,4,0,4431,2549,304.5,361.0
+unrestricted,2019,staten_island,zoning,residfar,4435,4435,0,4,0,4431,2549,304.5,361.0
+unrestricted,2019,staten_island,zoning,zonedist1,4435,4435,0,4,0,4431,2549,304.5,361.0
+unrestricted,2020,bronx,building characteristics,bldgarea,2167,2167,0,1,0,2166,0,254.0,342.0
+unrestricted,2020,bronx,building characteristics,bldgclass,2167,2167,0,1,0,2166,0,254.0,342.0
+unrestricted,2020,bronx,building characteristics,numfloors,2167,2167,0,3,0,2164,0,254.0,342.0
+unrestricted,2020,bronx,building characteristics,unitsres,2167,2167,0,2,0,2165,0,254.0,342.0
+unrestricted,2020,bronx,building characteristics,yearalter1,2167,2167,0,2053,0,114,0,254.0,342.0
+unrestricted,2020,bronx,building characteristics,yearalter2,2167,2167,0,2161,0,6,0,254.0,342.0
+unrestricted,2020,bronx,construction year,yearbuilt,2167,2167,0,2,0,2165,0,254.0,342.0
+unrestricted,2020,bronx,parcel geometry,lotarea,2167,2167,0,1,0,2166,0,257.0,340.4000000000001
+unrestricted,2020,bronx,zoning,commfar,2167,2167,0,1,0,2166,0,252.0,337.0
+unrestricted,2020,bronx,zoning,facilfar,2167,2167,0,1,0,2166,0,252.0,337.0
+unrestricted,2020,bronx,zoning,residfar,2167,2167,0,1,0,2166,0,252.0,337.0
+unrestricted,2020,bronx,zoning,zonedist1,2167,2167,0,1,0,2166,0,252.0,337.0
+unrestricted,2020,brooklyn,building characteristics,bldgarea,4794,4794,0,3,0,4791,0,262.0,344.0
+unrestricted,2020,brooklyn,building characteristics,bldgclass,4794,4794,0,1,0,4793,0,262.0,344.0
+unrestricted,2020,brooklyn,building characteristics,numfloors,4794,4794,0,41,0,4753,0,262.0,344.0
+unrestricted,2020,brooklyn,building characteristics,unitsres,4794,4794,0,3,0,4791,0,262.0,344.0
+unrestricted,2020,brooklyn,building characteristics,yearalter1,4794,4794,0,4498,0,296,0,262.0,344.0
+unrestricted,2020,brooklyn,building characteristics,yearalter2,4794,4794,0,4750,0,44,0,262.0,344.0
+unrestricted,2020,brooklyn,construction year,yearbuilt,4794,4794,0,4,0,4790,0,262.0,344.0
+unrestricted,2020,brooklyn,parcel geometry,lotarea,4794,4794,0,1,0,4793,0,265.0,341.6999999999998
+unrestricted,2020,brooklyn,zoning,commfar,4794,4794,0,1,0,4793,0,260.0,339.0
+unrestricted,2020,brooklyn,zoning,facilfar,4794,4794,0,1,0,4793,0,260.0,339.0
+unrestricted,2020,brooklyn,zoning,residfar,4794,4794,0,1,0,4793,0,260.0,339.0
+unrestricted,2020,brooklyn,zoning,zonedist1,4794,4794,0,1,0,4793,0,260.0,339.0
+unrestricted,2020,manhattan,building characteristics,bldgarea,146,146,0,0,0,146,0,242.5,350.5
+unrestricted,2020,manhattan,building characteristics,bldgclass,146,146,0,0,0,146,0,242.5,350.5
+unrestricted,2020,manhattan,building characteristics,numfloors,146,146,0,1,0,145,0,242.5,350.5
+unrestricted,2020,manhattan,building characteristics,unitsres,146,146,0,0,0,146,0,242.5,350.5
+unrestricted,2020,manhattan,building characteristics,yearalter1,146,146,0,74,0,72,0,242.5,350.5
+unrestricted,2020,manhattan,building characteristics,yearalter2,146,146,0,118,0,28,0,242.5,350.5
+unrestricted,2020,manhattan,construction year,yearbuilt,146,146,0,0,0,146,0,242.5,350.5
+unrestricted,2020,manhattan,parcel geometry,lotarea,146,146,0,0,0,146,0,245.5,345.5
+unrestricted,2020,manhattan,zoning,commfar,146,146,0,0,0,146,0,240.5,343.5
+unrestricted,2020,manhattan,zoning,facilfar,146,146,0,0,0,146,0,240.5,343.5
+unrestricted,2020,manhattan,zoning,residfar,146,146,0,0,0,146,0,240.5,343.5
+unrestricted,2020,manhattan,zoning,zonedist1,146,146,0,0,0,146,0,240.5,343.5
+unrestricted,2020,queens,building characteristics,bldgarea,7410,7410,0,16,0,7394,0,270.5,344.0
+unrestricted,2020,queens,building characteristics,bldgclass,7410,7410,0,7,0,7403,0,270.5,344.0
+unrestricted,2020,queens,building characteristics,numfloors,7410,7410,0,21,0,7389,0,270.5,344.0
+unrestricted,2020,queens,building characteristics,unitsres,7410,7410,0,16,0,7394,0,270.5,344.0
+unrestricted,2020,queens,building characteristics,yearalter1,7410,7410,0,7031,0,379,0,270.5,344.0
+unrestricted,2020,queens,building characteristics,yearalter2,7410,7410,0,7344,0,66,0,270.5,344.0
+unrestricted,2020,queens,construction year,yearbuilt,7410,7410,0,19,0,7391,0,270.5,344.0
+unrestricted,2020,queens,parcel geometry,lotarea,7410,7410,0,7,0,7403,0,273.5,342.0
+unrestricted,2020,queens,zoning,commfar,7410,7410,0,7,0,7403,0,268.5,339.0
+unrestricted,2020,queens,zoning,facilfar,7410,7410,0,7,0,7403,0,268.5,339.0
+unrestricted,2020,queens,zoning,residfar,7410,7410,0,7,0,7403,0,268.5,339.0
+unrestricted,2020,queens,zoning,zonedist1,7410,7410,0,8,0,7402,0,268.5,339.0
+unrestricted,2020,staten_island,building characteristics,bldgarea,4203,4203,0,57,0,4146,0,288.0,345.0
+unrestricted,2020,staten_island,building characteristics,bldgclass,4203,4203,0,9,0,4194,0,288.0,345.0
+unrestricted,2020,staten_island,building characteristics,numfloors,4203,4203,0,70,0,4133,0,288.0,345.0
+unrestricted,2020,staten_island,building characteristics,unitsres,4203,4203,0,61,0,4142,0,288.0,345.0
+unrestricted,2020,staten_island,building characteristics,yearalter1,4203,4203,0,4029,0,174,0,288.0,345.0
+unrestricted,2020,staten_island,building characteristics,yearalter2,4203,4203,0,4177,0,26,0,288.0,345.0
+unrestricted,2020,staten_island,construction year,yearbuilt,4203,4203,0,67,0,4136,0,288.0,345.0
+unrestricted,2020,staten_island,parcel geometry,lotarea,4203,4203,0,9,0,4194,0,285.0,345.0
+unrestricted,2020,staten_island,zoning,commfar,4203,4203,0,9,0,4194,0,283.0,340.0
+unrestricted,2020,staten_island,zoning,facilfar,4203,4203,0,9,0,4194,0,283.0,340.0
+unrestricted,2020,staten_island,zoning,residfar,4203,4203,0,9,0,4194,0,283.0,340.0
+unrestricted,2020,staten_island,zoning,zonedist1,4203,4203,0,9,0,4194,0,283.0,340.0
+unrestricted,2021,bronx,building characteristics,bldgarea,2799,2799,0,0,0,2799,0,155.0,299.0
+unrestricted,2021,bronx,building characteristics,bldgclass,2799,2799,0,0,0,2799,0,155.0,299.0
+unrestricted,2021,bronx,building characteristics,numfloors,2799,2799,0,4,0,2795,0,155.0,299.0
+unrestricted,2021,bronx,building characteristics,unitsres,2799,2799,0,1,0,2798,0,155.0,299.0
+unrestricted,2021,bronx,building characteristics,yearalter1,2799,2799,0,2642,0,157,0,155.0,299.0
+unrestricted,2021,bronx,building characteristics,yearalter2,2799,2799,0,2785,0,14,0,155.0,299.0
+unrestricted,2021,bronx,construction year,yearbuilt,2799,2799,0,4,0,2795,0,155.0,299.0
+unrestricted,2021,bronx,parcel geometry,lotarea,2799,2799,0,0,0,2799,0,164.0,310.0
+unrestricted,2021,bronx,zoning,commfar,2799,2799,0,0,0,2799,0,159.0,304.0
+unrestricted,2021,bronx,zoning,facilfar,2799,2799,0,0,0,2799,0,159.0,304.0
+unrestricted,2021,bronx,zoning,residfar,2799,2799,0,0,0,2799,0,159.0,304.0
+unrestricted,2021,bronx,zoning,zonedist1,2799,2799,0,0,0,2799,0,159.0,304.0
+unrestricted,2021,brooklyn,building characteristics,bldgarea,7243,7243,0,3,0,7240,0,157.0,295.0
+unrestricted,2021,brooklyn,building characteristics,bldgclass,7243,7243,0,0,0,7243,0,157.0,295.0
+unrestricted,2021,brooklyn,building characteristics,numfloors,7243,7243,0,31,0,7212,0,157.0,295.0
+unrestricted,2021,brooklyn,building characteristics,unitsres,7243,7243,0,5,0,7238,0,157.0,295.0
+unrestricted,2021,brooklyn,building characteristics,yearalter1,7243,7243,0,6656,0,587,0,157.0,295.0
+unrestricted,2021,brooklyn,building characteristics,yearalter2,7243,7243,0,7176,0,67,0,157.0,295.0
+unrestricted,2021,brooklyn,construction year,yearbuilt,7243,7243,0,3,0,7240,0,157.0,295.0
+unrestricted,2021,brooklyn,parcel geometry,lotarea,7243,7243,0,0,0,7243,0,167.0,306.0
+unrestricted,2021,brooklyn,zoning,commfar,7243,7243,0,0,0,7243,0,161.0,300.0
+unrestricted,2021,brooklyn,zoning,facilfar,7243,7243,0,0,0,7243,0,161.0,300.0
+unrestricted,2021,brooklyn,zoning,residfar,7243,7243,0,0,0,7243,0,161.0,300.0
+unrestricted,2021,brooklyn,zoning,zonedist1,7243,7243,0,0,0,7243,0,161.0,300.0
+unrestricted,2021,manhattan,building characteristics,bldgarea,286,286,0,0,0,286,0,162.0,285.5
+unrestricted,2021,manhattan,building characteristics,bldgclass,286,286,0,0,0,286,0,162.0,285.5
+unrestricted,2021,manhattan,building characteristics,numfloors,286,286,0,1,0,285,0,162.0,285.5
+unrestricted,2021,manhattan,building characteristics,unitsres,286,286,0,0,0,286,0,162.0,285.5
+unrestricted,2021,manhattan,building characteristics,yearalter1,286,286,0,160,0,126,0,162.0,285.5
+unrestricted,2021,manhattan,building characteristics,yearalter2,286,286,0,258,0,28,0,162.0,285.5
+unrestricted,2021,manhattan,construction year,yearbuilt,286,286,0,0,0,286,0,162.0,285.5
+unrestricted,2021,manhattan,parcel geometry,lotarea,286,286,0,0,0,286,0,173.0,296.5
+unrestricted,2021,manhattan,zoning,commfar,286,286,0,0,0,286,0,167.0,290.5
+unrestricted,2021,manhattan,zoning,facilfar,286,286,0,0,0,286,0,167.0,290.5
+unrestricted,2021,manhattan,zoning,residfar,286,286,0,0,0,286,0,167.0,290.5
+unrestricted,2021,manhattan,zoning,zonedist1,286,286,0,0,0,286,0,167.0,290.5
+unrestricted,2021,queens,building characteristics,bldgarea,10350,10350,0,6,0,10344,0,156.0,293.0
+unrestricted,2021,queens,building characteristics,bldgclass,10350,10350,0,0,0,10350,0,156.0,293.0
+unrestricted,2021,queens,building characteristics,numfloors,10350,10350,0,12,0,10338,0,156.0,293.0
+unrestricted,2021,queens,building characteristics,unitsres,10350,10350,0,7,0,10343,0,156.0,293.0
+unrestricted,2021,queens,building characteristics,yearalter1,10350,10350,0,9770,0,580,0,156.0,293.0
+unrestricted,2021,queens,building characteristics,yearalter2,10350,10350,0,10273,0,77,0,156.0,293.0
+unrestricted,2021,queens,construction year,yearbuilt,10350,10350,0,8,0,10342,0,156.0,293.0
+unrestricted,2021,queens,parcel geometry,lotarea,10350,10350,0,0,0,10350,0,166.0,304.0
+unrestricted,2021,queens,zoning,commfar,10350,10350,0,0,0,10350,0,160.0,298.0
+unrestricted,2021,queens,zoning,facilfar,10350,10350,0,0,0,10350,0,160.0,298.0
+unrestricted,2021,queens,zoning,residfar,10350,10350,0,0,0,10350,0,160.0,298.0
+unrestricted,2021,queens,zoning,zonedist1,10350,10350,0,0,0,10350,0,160.0,298.0
+unrestricted,2021,staten_island,building characteristics,bldgarea,5799,5799,0,35,0,5764,0,156.0,293.0
+unrestricted,2021,staten_island,building characteristics,bldgclass,5799,5799,0,4,0,5795,0,156.0,293.0
+unrestricted,2021,staten_island,building characteristics,numfloors,5799,5799,0,46,0,5753,0,156.0,293.0
+unrestricted,2021,staten_island,building characteristics,unitsres,5799,5799,0,36,0,5763,0,156.0,293.0
+unrestricted,2021,staten_island,building characteristics,yearalter1,5799,5799,0,5486,0,313,0,156.0,293.0
+unrestricted,2021,staten_island,building characteristics,yearalter2,5799,5799,0,5765,0,34,0,156.0,293.0
+unrestricted,2021,staten_island,construction year,yearbuilt,5799,5799,0,35,0,5764,0,156.0,293.0
+unrestricted,2021,staten_island,parcel geometry,lotarea,5799,5799,0,4,0,5795,0,165.0,304.0
+unrestricted,2021,staten_island,zoning,commfar,5799,5799,0,0,0,5799,0,159.0,298.0
+unrestricted,2021,staten_island,zoning,facilfar,5799,5799,0,0,0,5799,0,159.0,298.0
+unrestricted,2021,staten_island,zoning,residfar,5799,5799,0,0,0,5799,0,159.0,298.0
+unrestricted,2021,staten_island,zoning,zonedist1,5799,5799,0,0,0,5799,0,159.0,298.0
+unrestricted,2022,bronx,building characteristics,bldgarea,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+unrestricted,2022,bronx,building characteristics,bldgclass,2653,2653,0,0,0,2653,0,247.0,378.8000000000002
+unrestricted,2022,bronx,building characteristics,numfloors,2653,2653,0,6,0,2647,0,247.0,378.8000000000002
+unrestricted,2022,bronx,building characteristics,unitsres,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+unrestricted,2022,bronx,building characteristics,yearalter1,2653,2653,0,2522,0,131,0,247.0,378.8000000000002
+unrestricted,2022,bronx,building characteristics,yearalter2,2653,2653,0,2645,0,8,0,247.0,378.8000000000002
+unrestricted,2022,bronx,construction year,yearbuilt,2653,2653,0,2,0,2651,0,247.0,378.8000000000002
+unrestricted,2022,bronx,parcel geometry,lotarea,2653,2653,0,0,0,2653,0,242.0,368.8000000000002
+unrestricted,2022,bronx,zoning,commfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+unrestricted,2022,bronx,zoning,facilfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+unrestricted,2022,bronx,zoning,residfar,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+unrestricted,2022,bronx,zoning,zonedist1,2653,2653,0,0,0,2653,0,244.0,373.8000000000002
+unrestricted,2022,brooklyn,building characteristics,bldgarea,6648,6648,0,5,0,6643,0,251.0,379.0
+unrestricted,2022,brooklyn,building characteristics,bldgclass,6648,6648,0,0,0,6648,0,251.0,379.0
+unrestricted,2022,brooklyn,building characteristics,numfloors,6648,6648,0,16,0,6632,0,251.0,379.0
+unrestricted,2022,brooklyn,building characteristics,unitsres,6648,6648,0,5,0,6643,0,251.0,379.0
+unrestricted,2022,brooklyn,building characteristics,yearalter1,6648,6648,0,6140,0,508,0,251.0,379.0
+unrestricted,2022,brooklyn,building characteristics,yearalter2,6648,6648,0,6571,0,77,0,251.0,379.0
+unrestricted,2022,brooklyn,construction year,yearbuilt,6648,6648,0,7,0,6641,0,251.0,379.0
+unrestricted,2022,brooklyn,parcel geometry,lotarea,6648,6648,0,0,0,6648,0,243.0,369.0
+unrestricted,2022,brooklyn,zoning,commfar,6648,6648,0,0,0,6648,0,246.0,374.0
+unrestricted,2022,brooklyn,zoning,facilfar,6648,6648,0,0,0,6648,0,246.0,374.0
+unrestricted,2022,brooklyn,zoning,residfar,6648,6648,0,0,0,6648,0,246.0,374.0
+unrestricted,2022,brooklyn,zoning,zonedist1,6648,6648,0,0,0,6648,0,246.0,374.0
+unrestricted,2022,manhattan,building characteristics,bldgarea,252,252,0,0,0,252,0,251.0,379.9
+unrestricted,2022,manhattan,building characteristics,bldgclass,252,252,0,0,0,252,0,251.0,379.9
+unrestricted,2022,manhattan,building characteristics,numfloors,252,252,0,0,0,252,0,251.0,379.9
+unrestricted,2022,manhattan,building characteristics,unitsres,252,252,0,0,0,252,0,251.0,379.9
+unrestricted,2022,manhattan,building characteristics,yearalter1,252,252,0,150,0,102,0,251.0,379.9
+unrestricted,2022,manhattan,building characteristics,yearalter2,252,252,0,214,0,38,0,251.0,379.9
+unrestricted,2022,manhattan,construction year,yearbuilt,252,252,0,0,0,252,0,251.0,379.9
+unrestricted,2022,manhattan,parcel geometry,lotarea,252,252,0,0,0,252,0,242.5,369.9
+unrestricted,2022,manhattan,zoning,commfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+unrestricted,2022,manhattan,zoning,facilfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+unrestricted,2022,manhattan,zoning,residfar,252,252,0,0,0,252,0,246.0,374.90000000000003
+unrestricted,2022,manhattan,zoning,zonedist1,252,252,0,0,0,252,0,246.0,374.90000000000003
+unrestricted,2022,queens,building characteristics,bldgarea,9573,9573,0,21,0,9552,0,250.0,380.0
+unrestricted,2022,queens,building characteristics,bldgclass,9573,9573,0,0,0,9573,0,250.0,380.0
+unrestricted,2022,queens,building characteristics,numfloors,9573,9573,0,26,0,9547,0,250.0,380.0
+unrestricted,2022,queens,building characteristics,unitsres,9573,9573,0,21,0,9552,0,250.0,380.0
+unrestricted,2022,queens,building characteristics,yearalter1,9573,9573,0,9018,0,555,0,250.0,380.0
+unrestricted,2022,queens,building characteristics,yearalter2,9573,9573,0,9482,0,91,0,250.0,380.0
+unrestricted,2022,queens,construction year,yearbuilt,9573,9573,0,22,0,9551,0,250.0,380.0
+unrestricted,2022,queens,parcel geometry,lotarea,9573,9573,0,0,0,9573,0,242.0,370.0
+unrestricted,2022,queens,zoning,commfar,9573,9573,0,0,0,9573,0,245.0,375.0
+unrestricted,2022,queens,zoning,facilfar,9573,9573,0,0,0,9573,0,245.0,375.0
+unrestricted,2022,queens,zoning,residfar,9573,9573,0,0,0,9573,0,245.0,375.0
+unrestricted,2022,queens,zoning,zonedist1,9573,9573,0,0,0,9573,0,245.0,375.0
+unrestricted,2022,staten_island,building characteristics,bldgarea,4861,4861,0,101,0,4760,0,250.0,383.0
+unrestricted,2022,staten_island,building characteristics,bldgclass,4861,4861,0,7,0,4854,0,250.0,383.0
+unrestricted,2022,staten_island,building characteristics,numfloors,4861,4861,0,107,0,4754,0,250.0,383.0
+unrestricted,2022,staten_island,building characteristics,unitsres,4861,4861,0,103,0,4758,0,250.0,383.0
+unrestricted,2022,staten_island,building characteristics,yearalter1,4861,4861,0,4608,0,253,0,250.0,383.0
+unrestricted,2022,staten_island,building characteristics,yearalter2,4861,4861,0,4831,0,30,0,250.0,383.0
+unrestricted,2022,staten_island,construction year,yearbuilt,4861,4861,0,105,0,4756,0,250.0,383.0
+unrestricted,2022,staten_island,parcel geometry,lotarea,4861,4861,0,7,0,4854,0,243.0,373.0
+unrestricted,2022,staten_island,zoning,commfar,4861,4861,0,0,0,4861,0,245.0,378.0
+unrestricted,2022,staten_island,zoning,facilfar,4861,4861,0,0,0,4861,0,245.0,378.0
+unrestricted,2022,staten_island,zoning,residfar,4861,4861,0,0,0,4861,0,245.0,378.0
+unrestricted,2022,staten_island,zoning,zonedist1,4861,4861,0,0,0,4861,0,245.0,378.0

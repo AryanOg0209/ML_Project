@@ -34,9 +34,9 @@ This document tracks all active and resolved blockers across all project phases.
 
 ---
 
-### Active Blockers Summary
-- **Current Blockers:** 0 Active Blockers.
-- **Phase 02 Completion Gate:** CLEAR TO PROCEED TO PHASE 02 SIGN-OFF.
+### Phase 02 checkpoint summary
+
+The earlier Phase 02 sign-off was reopened by the historical availability audit. The Phase 02B ledger and final checklist record the current blockers.
 
 ## Phase 02B active blockers
 
@@ -45,3 +45,11 @@ Verified PLUTO download and public availability coverage for 2019–2024, includ
 Phase 02B follow-up measured 130,012 frozen-screen candidates across all six partitions through a restricted aggregate. This count did not require model-development access to held-out prices. Verified eligible counts still require historical matching. Manual archive intake is documented in reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md.
 
 The audit confirmed the previously published pilot values directly from the persisted output. Expanded archive validation and development freshness checks remain in progress. The critical acquisition gaps are an appropriate 2023 release and early-2024 coverage. The archive index returned no payload captures for the official 22v3, 23v1, 23v2 and 23v3.1 ZIP URLs tried. The 2024 targets are stored separately by the restricted command, with a shared-OS-account limitation documented. Formal record and feature compliance remain pending Phase 03.
+
+## Current actions for Phase 02B
+
+- Archive restoration and the nine-release historical replay passed. The recovered files reside in `data/raw/nyc/pluto/historical/` and match all recorded SHA-256 digests. Training, validation, calibration and final years retain their frozen roles. [Replay evidence](../reports/phase02b/REPLAY_VERIFICATION.md)
+- Request an original citywide 2023 and early-2024 refresh from NYC Planning where feasible. Ten publisher CSV or unclipped geodatabase URLs returned 404 and the Wayback probes returned no exact captures. Use the measured age sensitivities and field-level availability discipline in the interim. An arbitrary 365-day cutoff is insufficient as a release gate. [Probes](../reports/phase02b/final_source_probes.csv) · [Manual download list](../reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md)
+- Complete the historical development-cohort feature audit and dated external joins. The 59-candidate roster demonstrates which sources can contribute, and 15 candidates have measured Census source profiles. The modelling count remains open. Mortgage stays excluded. [Feature feasibility](../reports/phase02b/FEATURE_FEASIBILITY.md)
+
+Application-level holdout checks passed. Assign a separate account and access-controlled vault if operating-system isolation becomes a project requirement. The current shared-account limitation is documented. [Access audit](../reports/phase02b/ACCESS_AND_MACRO.md)

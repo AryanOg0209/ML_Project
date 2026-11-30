@@ -399,7 +399,7 @@ def standardize_pluto_lots() -> None:
     logger.info(f"Saved {count} PLUTO parcels to {out_parquet.relative_to(ROOT)}")
 
 
-def run_point_in_time_integration() -> dict:
+def run_point_in_time_integration(*, write_reports: bool = True) -> dict:
     """Execute point-in-time join between sales, PLUTO lots, and macro data via DuckDB.
     
     Enforces point-in-time constraints:
@@ -546,9 +546,9 @@ def run_point_in_time_integration() -> dict:
     con.execute(f"COPY integrated_sales TO '{out_integrated.as_posix()}' (FORMAT PARQUET, COMPRESSION SNAPPY);")
     logger.info(f"Exported integrated sales dataset to {out_integrated.relative_to(ROOT)}")
     
-    # Compute coverage breakdown
-    coverage_df = compute_coverage_metrics(con)
-    eligibility_df, reconciliation_df = compute_eligibility_and_reconciliation(con, sales_count)
+    if write_reports:
+        compute_coverage_metrics(con)
+        compute_eligibility_and_reconciliation(con, sales_count)
     
     con.close()
     return {

@@ -54,7 +54,7 @@ Eligible property types are restricted to genuine residential housing:
 
 ### 2.3 Time Window & Volume Gate
 - **Observation Window:** Multi-year observation period spanning **2019 to 2024** (6 calendar years of complete NYC Department of Finance annualized sales).
-- **Volume Expectation:** Raw sales volume exceeds ~450,000 transactions; post-cleaning, deduplication, and residential filtering retains **150,000 to 200,000+ eligible transactions**, securely surpassing the authoritative course requirement of $\ge 100,000$ records.
+- **Volume evidence:** The frozen source files contain 499,775 transactions. Replaying the preliminary screen yields 130,012 candidates. Independent historical integration reproduced 129,760 exact matches and 128,815 with six measured core fields before final eligibility and cleaning. The $\ge 100,000$ record check is a Phase 03 gate. [Verification](../reports/phase02b/REPLAY_VERIFICATION.md)
 
 ### 2.4 Market Eligibility Criteria
 - Apply the preliminary price screen described in the Phase 02B amendment.
@@ -104,7 +104,7 @@ Time Horizon: 2019 ──> 2020 ──> 2021 ──> 2022 ──> 2023 ──> 2
 2. **Age & Structural Timeline:** Effective age ($\max(0, \text{YrSold} - \text{YearBuilt})$), renovation indicator ($\mathbb{I}(\text{YearAlter1} > 0)$), years since alteration ($\max(0, \text{YrSold} - \text{YearAlter1})$).
 3. **Zoning & Land Use:** Primary zoning district, commercial overlay, special district, built FAR (Floor Area Ratio), maximum permitted residential FAR, landmark flag, historic district flag.
 4. **Geographic & Spatial Coordinates:** Borough, neighborhood code, community district, census tract 2020, council district, postal code, spatial coordinates ($X, Y$ State Plane New York Long Island CRS / EPSG:2263 or WGS84 latitude/longitude).
-5. **Macroeconomic Market Context:** 30-year fixed mortgage interest rate lagged by release date, consumer price index (CPI) lagged by monthly publication schedule, regional housing price index (HPI).
+5. **Macroeconomic Market Context:** Candidate indicators include mortgage rates, inflation and regional house price indices. Require independently verified publication times or conservative availability bounds, and handle revisions before inclusion. The mortgage rate remains excluded.
 6. **Fold-Safe Historical Market Context:** Trailing neighborhood median sale price computed **strictly from sales occurring prior to date $t$ within the training partition**.
 
 ### 4.2 Forbidden & Leaking Attributes (Strictly Excluded)

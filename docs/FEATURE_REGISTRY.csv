@@ -88,7 +88,7 @@ Fence,AmesHousing.csv (Legacy Prototype),object,Amenities,False,False,Structural
 MiscFeature,AmesHousing.csv (Legacy Prototype),object,Amenities,False,False,Structural absence -> filled None,Row-wise / Pipeline,SAFE (available at prediction time),1
 SaleType,AmesHousing.csv (Legacy Prototype),object,Sale,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
 SaleCondition,AmesHousing.csv (Legacy Prototype),object,Sale,False,False,Mode/Median imputed if missing,Row-wise / Pipeline,SAFE (available at prediction time),1
-sale_price,NYC_DOF_Annualized_Sales,float64,Target,False,False,"Filtered for arm's length (>= $10,000)",Target variable,"EXCLUDED: target, identifier, or audit metadata",0
+sale_price,NYC_DOF_Annualized_Sales,float64,Target,False,False,"Frozen eligibility screen uses >= $10,000; arm's-length status still requires independent evidence",Target variable,"EXCLUDED: target, identifier, or audit metadata",0
 sale_date,NYC_DOF_Annualized_Sales,string,Transaction,False,False,ISO YYYY-MM-DD,Chronological split,"EXCLUDED: target, identifier, or audit metadata",0
 sale_year,NYC_DOF_Annualized_Sales,int64,Transaction,False,False,Integer year (2019-2024),Partition indexing,PENDING: availability or historical dependencies unverified,0
 partition,Prediction_Contract,string,Transaction,True,False,train / val / calibration / test,Holdout isolation,"EXCLUDED: target, identifier, or audit metadata",0
@@ -114,7 +114,7 @@ is_three_family,Integrated_Pipeline,bool,Property_Type,True,False,Binary flag: C
 is_one_to_three_family,Integrated_Pipeline,bool,Property_Type,True,False,Binary flag: Core 1-3 family residential,Binary,PENDING: availability or historical dependencies unverified,0
 is_condo,Integrated_Pipeline,bool,Property_Type,True,False,Binary flag: Condominium unit,Binary,PENDING: availability or historical dependencies unverified,0
 is_coop,Integrated_Pipeline,bool,Property_Type,True,False,Binary flag: Cooperative apartment,Binary,PENDING: availability or historical dependencies unverified,0
-mortgage_rate_30yr,FRED_MORTGAGE30US,float64,Macro,False,False,30-Year fixed mortgage rate (% ASOF sale date),Numerical,PENDING: ALFRED vintage route identified; release-time validation incomplete,0
+mortgage_rate_30yr,FRED_MORTGAGE30US,float64,Macro,False,False,30-year fixed mortgage rate in percent,Numerical,EXCLUDED: full ALFRED publication and revision coverage unverified,0
 mortgage_survey_date,FRED_MORTGAGE30US,date,Macro,False,False,Freddie Mac PMMS observation date,Date,"EXCLUDED: target, identifier, or audit metadata",0
 latitude,NYC_DCP_PLUTO,float64,Location,False,False,WGS84 Latitude,Numerical spatial,PENDING: requires verified historical release and field-level validation,0
 longitude,NYC_DCP_PLUTO,float64,Location,False,False,WGS84 Longitude,Numerical spatial,PENDING: requires verified historical release and field-level validation,0
@@ -146,14 +146,18 @@ yearalter1,NYC_DCP_PLUTO,int64,Age,False,False,Year of first major statutory bui
 yearalter2,NYC_DCP_PLUTO,int64,Age,False,False,Year of second major statutory building alteration,Numerical,PENDING: early archive recovered; year-by-year source and schema coverage incomplete,0
 zonedist1,NYC_DCP_PLUTO,string,Zoning,False,False,"Primary NYC zoning district (e.g. R3-2, R5, C1-2)",Categorical,PENDING: early archive recovered; year-by-year source and schema coverage incomplete,0
 landuse,NYC_DCP_PLUTO,int64,Zoning,False,False,"NYC DCP Land Use Category (1=One/Two Fam, 2=Multi-Fam Walkup)",Categorical,PENDING: early archive recovered; year-by-year source and schema coverage incomplete,0
-builtfar,NYC_DCP_PLUTO,float64,Zoning,False,False,Built Floor Area Ratio (total floor area / lot area),Numerical,PENDING: requires verified historical release and field-level validation,0
+builtfar,NYC_DCP_PLUTO,float64,Zoning,False,False,Built Floor Area Ratio (total floor area / lot area),Numerical,EXCLUDED from primary shortlist as an area recoding,0
 residfar,NYC_DCP_PLUTO,float64,Zoning,False,False,Maximum allowable residential FAR under zoning,Numerical,PENDING: requires verified historical release and field-level validation,0
 commfar,NYC_DCP_PLUTO,float64,Zoning,False,False,Maximum allowable commercial FAR under zoning,Numerical,PENDING: requires verified historical release and field-level validation,0
 facilfar,NYC_DCP_PLUTO,float64,Zoning,False,False,Maximum allowable community facility FAR,Numerical,PENDING: requires verified historical release and field-level validation,0
 histdist,NYC_DCP_PLUTO,string,Amenities,False,False,Designated NYC historic district name (or None),Categorical,PENDING: requires verified historical release and field-level validation,0
-landmark,NYC_DCP_PLUTO,string,Amenities,False,False,Individual landmark designation status,Categorical,PENDING: requires verified historical release and field-level validation,0
+landmark,NYC_DCP_PLUTO,string,Amenities,False,False,Individual landmark designation status,Categorical,PENDING: 28 populated development observations with one value; establish blank semantics and variation,0
 pluto_easements,NYC_DCP_PLUTO,int64,Zoning,False,False,Number of statutory easements encumbering lot,Numerical,PENDING: requires verified historical release and field-level validation,0
 ownertype,NYC_DCP_PLUTO,string,Valuation,False,False,"Ownership type (C=City, M=Mixed, P=Private)",Categorical,"EXCLUDED: valuation proxy, ownership metadata, or redundant representation",0
 assessland,NYC_DCP_PLUTO,int64,Valuation,False,False,Assessed statutory land value,Numerical,"EXCLUDED: valuation proxy, ownership metadata, or redundant representation",0
 assesstot,NYC_DCP_PLUTO,int64,Valuation,False,False,Total statutory assessed valuation,Numerical,"EXCLUDED: valuation proxy, ownership metadata, or redundant representation",0
 exempttot,NYC_DCP_PLUTO,int64,Valuation,False,False,Total property tax exempt amount,Numerical,"EXCLUDED: valuation proxy, ownership metadata, or redundant representation",0
+lotarea,NYC_DCP_PLUTO,float64,Size,False,False,Positive parcel land area in square feet,Numerical,PENDING: historical core candidate; verify development cohort profile,0
+bldgarea,NYC_DCP_PLUTO,float64,Size,False,False,Positive gross building floor area in square feet,Numerical,PENDING: historical core candidate; verify development cohort profile,0
+bldgclass,NYC_DCP_PLUTO,string,Property_Type,False,False,Historical parcel building class code,Categorical,PENDING: historical core candidate; harmonize codes and check redundancy,0
+unitsres,NYC_DCP_PLUTO,int64,Size,False,False,Positive residential unit count on the historical tax lot,Numerical,PENDING: historical core candidate; verify development cohort profile,0

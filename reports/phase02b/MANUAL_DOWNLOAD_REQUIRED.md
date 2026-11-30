@@ -1,5 +1,7 @@
 # Manual PLUTO archive retrieval
 
+The exact nine baseline archives have since been restored and replayed. The remaining acquisition work concerns fresher releases and new feature inputs. [Current replay](REPLAY_VERIFICATION.md)
+
 Skip any archive already present and validated. Save each remaining original ZIP under `data/raw/nyc/pluto/historical/` using the filename below. Retain the bundled documentation. Expect citywide parcel CSV data in one file or five borough files. GitHub source ZIPs, change-only files and contemporary exports are unsuitable. File sizes are unverified unless an acquisition report provides them.
 
 | Priority | Release and expected filename | Exact official URL | Archived evidence or alternative | Automated result | Period affected |
@@ -18,6 +20,8 @@ Skip any archive already present and validated. Save each remaining original ZIP
 | 12 | 24v2 · `nyc_pluto_24v2_csv.zip` | [Official ZIP](https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_24v2_csv.zip) | [Archive](https://web.archive.org/web/20240926113453id_/https://www.nyc.gov/site/planning/data-maps/open-data/dwn-pluto-mappluto.page) | Acquired via archive replay (70,919,884 bytes) | 2024 refresh |
 
 The acquired 18v1 predecessor covers the availability boundary for early 2019. The main remaining priority is newer 2023 property coverage and the early-2024 portion before the 24v2 availability bound. The remaining entries are a coverage-first pilot shortlist. Individual refreshes are optional where a verified replacement covers the relevant dates with acceptable age and coverage. Measure snapshot age and changed values before reducing the set further. For links that still fail, ask [NYC DCP](https://www.nyc.gov/content/planning/pages/resources/datasets/mappluto-pluto-change) for the exact ZIP or a replacement archival URL, reference date and publication evidence. The 24v4 listing was captured in January 2025. Use it for 2024 only if earlier public availability is independently established.
+
+For the replay in this checkout, copy the nine previously reviewed originals from the prior audited workspace and compare SHA-256 to the approved manifest. The publisher probes offered no new CSV or citywide unclipped MapPLUTO archive for the priority gap. NYC DCP lists `DCPOpendata@planning.nyc.gov` for data questions. Ask for 22v3 if needed for early 2023, an original 23v1 or 23v2, and 23v3.1 or 24v1.1 for early 2024. Include the request for dated publication evidence tied to the exact file. [Reviewed inputs](validated_local_archives.json) · [Latest probe results](final_source_probes.csv) · [Publisher contact in the readme](https://s-media.nyc.gov/agencies/dcp/assets/files/pdf/data-tools/bytes/PlutoReadme.pdf)
 
 ### Resume with the local files
 

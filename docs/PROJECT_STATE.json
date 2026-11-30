@@ -254,7 +254,22 @@
         "Independently reproduced prior pilot",
         "Refreshed nine-release development and restricted historical coverage",
         "Added restricted feature and target partition stores",
-        "Measured threshold retention and deterministic cached reruns"
+        "Measured threshold retention and deterministic cached reruns",
+        "Restored all 30 frozen DOF workbooks and reproduced 499775 raw rows and 130012 preliminary candidates",
+        "Restored and verified all 33 Phase 02 raw sources and regenerated the 499775-row provisional regression fixture without price distributions",
+        "Reproduced all standardized partition hashes and four restricted feature and target files byte for byte",
+        "Cross-reconciled the historical matched and six-core-field evidence and bounded annual borough coverage and quarterly age",
+        "Measured the full-period retention bounds for 180, 365 and 730 reference days",
+        "Probed ten publisher and archival paths for fresher PLUTO or MapPLUTO sources",
+        "Profiled 15 ACS features across 2327 NYC tracts and documented a 59-slot feature feasibility roster",
+        "Hardened development partition checks before label reads and verified feature-only restricted diagnostics",
+        "Confirmed the 2022-11-23 ALFRED vintage and retained mortgage exclusion",
+        "Measured earlier training-year candidates without changing the frozen roles",
+        "Recovered all nine original historical PLUTO ZIPs and validated their recorded sizes, hashes, schemas and BBL counts",
+        "Independently replayed the nine-release historical join across six years and reproduced the prior development Parquet hash",
+        "Measured exact reference-age and field-specific retained/core counts without holdout outcomes",
+        "Profiled all 59 roster slots and a Census reserve on the label-free development history",
+        "Verified the December 2018 extension pilot against the historical 18v1 snapshot without changing frozen roles"
       ],
       "tests": [
         {
@@ -277,6 +292,39 @@
           "passed": 46,
           "subtests_passed": 15,
           "seconds": 8.55
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest tests/test_nyc_access.py tests/test_phase02b.py tests/test_pluto_archive.py -q",
+          "exit_code": 0,
+          "passed": 25,
+          "seconds": 5.86
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q --tb=short",
+          "exit_code": 0,
+          "passed": 51,
+          "subtests_passed": 15,
+          "seconds": 12.98,
+          "summary": "All frozen Phase 02 sources matched SHA-256. The real nine-release historical replay is a separate blocked check."
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m src.pluto_archive --manifest reports/phase02b/validated_local_archives.json --restricted-inventory",
+          "exit_code": 1,
+          "status": "BLOCKED",
+          "summary": "The first reviewed ZIP nyc_pluto_18v1.zip is absent locally."
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m src.pluto_archive --manifest reports/phase02b/validated_local_archives.json --restricted-inventory --run-dir data/processed/nyc/phase02b/independent_replay",
+          "exit_code": 0,
+          "status": "PASS",
+          "summary": "130012 candidates, 129760 matches, 128815 complete core, zero future matches and byte-identical development Parquet on repeat."
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q --tb=short",
+          "exit_code": 0,
+          "passed": 53,
+          "subtests_passed": 15,
+          "seconds": 13.64
         }
       ],
       "artifacts": [
@@ -290,22 +338,46 @@
         "reports/phase02b/MILESTONE.md",
         "reports/phase02b/COVERAGE_VERIFICATION.md",
         "reports/phase02b/full_period_historical_reconciliation.csv",
-        "reports/phase02b/restricted_cohort_manifest.csv"
+        "reports/phase02b/restricted_cohort_manifest.csv",
+        "reports/phase02b/FINAL_VERIFICATION.md",
+        "reports/phase02b/final_sales_reproduction.json",
+        "reports/phase02b/final_baseline_reconciliation.csv",
+        "reports/phase02b/final_match_coverage_bounds.csv",
+        "reports/phase02b/final_snapshot_age_bounds.csv",
+        "reports/phase02b/final_retention_bounds.csv",
+        "reports/phase02b/earlier_training_feasibility.csv",
+        "reports/phase02b/final_source_probes.csv",
+        "reports/phase02b/FEATURE_FEASIBILITY.md",
+        "reports/phase02b/feature_eligibility_verification.csv",
+        "reports/phase02b/acs2021_source_manifest.csv",
+        "reports/phase02b/acs2021_feasibility_profile.csv",
+        "reports/phase02b/REPLAY_VERIFICATION.md",
+        "reports/phase02b/independent_replay_results.json",
+        "reports/phase02b/archive_restore_attempts.csv",
+        "reports/phase02b/archive_listing_recheck.csv",
+        "reports/phase02b/replayed_feature_roster.csv",
+        "reports/phase02b/replayed_historical_coverage_by_borough.csv",
+        "reports/phase02b/replayed_historical_age_by_quarter.csv",
+        "reports/phase02b/replayed_historical_freshness_retention.csv",
+        "reports/phase02b/replayed_historical_field_specific_core.csv",
+        "reports/phase02b/replayed_development_freshness_policy.csv",
+        "reports/phase02b/earlier_training_historical_pilot.csv"
       ],
       "blockers": [
-        "Verified fresher citywide releases for 2023 and early 2024",
-        "50 meaningful verified modelling features and full historical encoding harmonization",
-        "Separate OS-level permissions where required; full ALFRED validation or continued feature exclusion"
+        "Validate earlier Census releases with matching historical geography and at least five additional historically supportable features",
+        "Confirm harmonized coverage of the eventual feature schema; sparse PLUTO fields may widen the additional-feature requirement",
+        "Newer citywide 2023 and early-2024 PLUTO remains a source-quality gap, with an audited field-masking sensitivity available"
       ]
     }
   },
   "dataset_id": "NYC_DOF_SALES_2019_2024_PLUTO_PRIMARY",
   "dataset_sha256": "913a447814b7e8011f074d2fe9ae8080f339cf018a3ef1c099d300eb0e2aeeb1",
-  "dataset_compliance": "PENDING: 129760 historical matches and 128815 with six core fields before freshness and cleaning gates.",
+  "dataset_compliance": "PENDING: independent replay reproduced 130012 preliminary candidates, 129760 historical matches and 128815 with six core fields. The field-specific sensitivity retained 107007 complete-core rows. Formal Phase 03 eligibility and features remain open.",
+  "historical_development_replay_sha256": "7ab42da4dfa1a823ac3de6ce8c926961bdb7e7832cf3445ffe725e3a4b3f6761",
   "split_manifest_sha256": null,
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
   "last_verified_commit": "e917fc0",
-  "next_action": "Resolve Phase 02B historical availability and verification blockers. Phase 03 requires explicit authorization.",
-  "final_test_access_audit": "Historical integrity count read only restricted features. Prior frozen cohort ingestion created separate ignored feature and target stores. Original prices remain accessible to the same OS user."
+  "next_action": "Validate earlier dated Census joins, field harmonization and the priority LION/NCES additions in reports/phase02b/REPLAY_VERIFICATION.md. Phase 03 requires explicit authorization.",
+  "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user."
 }

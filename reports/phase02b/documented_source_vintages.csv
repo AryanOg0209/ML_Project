@@ -35,3 +35,14 @@ release,feature_group,source_agency,dataset,source_reference_date
 24v2,administrative geography,NYC DCP,Political and Administrative Districts,2024-05-06
 24v2,parcel geometry,NYC DOF,Digital Tax Map,2024-05-03
 24v2,building characteristics,NYC DOF,Mass Appraisal System,2024-04-25
+18v2.1,zoning,NYC DCP,NYC GIS Zoning Features,2018-12-21
+18v2.1,landmark and historic districts,NYC LPC,Historic Districts,2018-10-19
+19v2,landmark and historic districts,NYC LPC,Historic Districts,2019-07-08
+20v1,landmark and historic districts,NYC LPC,Historic Districts,2019-07-08
+20v7,zoning,NYC DCP,NYC GIS Zoning Features,2020-10-31
+20v7,administrative geography,NYC DCP,Political and Administrative Districts,2020-08-03
+20v7,parcel geometry,NYC DOF,Digital Tax Map,2020-10-31
+20v7,building characteristics,NYC DOF,Mass Appraisal System,2020-11-02
+20v7,landmark and historic districts,NYC LPC,Historic Districts,2020-08-12
+21v1,landmark and historic districts,NYC LPC,Historic Districts,2021-02-04
+21v2,landmark and historic districts,NYC LPC,Historic Districts,2021-04-14

@@ -1,0 +1,36 @@
+route,url,http_status,result
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_22v3_csv.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_22v3_csv.zip&timestamp=20221207,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_22v3_csv.zip&output=json&filter=status%3A200,404,application/json; charset=utf-8
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_mappluto_22v3_unclipped_fgdb.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_22v3_unclipped_fgdb.zip&timestamp=20221207,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_22v3_unclipped_fgdb.zip&output=json&filter=status%3A200,404,application/json; charset=utf-8
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v1_csv.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_23v1_csv.zip&timestamp=20230503,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_23v1_csv.zip&output=json&filter=status%3A200,504,text/html
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_mappluto_23v1_unclipped_fgdb.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_23v1_unclipped_fgdb.zip&timestamp=20230503,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_23v1_unclipped_fgdb.zip&output=json&filter=status%3A200,503,text/html
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v2_csv.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_23v2_csv.zip&timestamp=20230928,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_23v2_csv.zip&output=json&filter=status%3A200,404,application/json; charset=utf-8
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_mappluto_23v2_unclipped_fgdb.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_23v2_unclipped_fgdb.zip&timestamp=20230928,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_23v2_unclipped_fgdb.zip&output=json&filter=status%3A200,404,application/json; charset=utf-8
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v3_1_csv.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_23v3_1_csv.zip&timestamp=20240116,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_23v3_1_csv.zip&output=json&filter=status%3A200,404,application/json; charset=utf-8
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_mappluto_23v3_1_unclipped_fgdb.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_23v3_1_unclipped_fgdb.zip&timestamp=20240116,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_23v3_1_unclipped_fgdb.zip&output=json&filter=status%3A200,503,text/html
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_24v1_1_csv.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_24v1_1_csv.zip&timestamp=20240523,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_pluto_24v1_1_csv.zip&output=json&filter=status%3A200,503,text/html
+Publisher archive,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_mappluto_24v1_1_unclipped_fgdb.zip,404,
+Wayback availability,https://archive.org/wayback/available?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_24v1_1_unclipped_fgdb.zip&timestamp=20240523,200,No exact URL capture reported
+Common Crawl archive index,https://index.commoncrawl.org/CC-MAIN-2024-51-index?url=https%3A%2F%2Fs-media.nyc.gov%2Fagencies%2Fdcp%2Fassets%2Ffiles%2Fzip%2Fdata-tools%2Fbytes%2Fnyc_mappluto_24v1_1_unclipped_fgdb.zip&output=json&filter=status%3A200,503,text/html
+DOF old hostname,https://www.nyc.gov:443/assets/finance/downloads/pdf/rolling_sales/annualized-sales/2019/2019_manhattan.xlsx,403,text/html
+DOF Socrata aggregate,https://data.cityofnewyork.us/resource/w2pb-icbu.json,,"ReadTimeout: HTTPSConnectionPool(host='data.cityofnewyork.us', port=443): Read timed out. (read timeout=12)"
+ACS 2021 summary file,https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/5YRData/acsdt5y2021-b25024.dat,206,
+ACS 2017 API tract sample,https://api.census.gov/data/missing_key.html,206,text/html
+ALFRED daily vintage,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-23,206,application/csv

@@ -37,7 +37,7 @@ def test_source_manifest_integrity():
         p = ROOT / row["file_path"]
         assert p.exists(), f"Source file does not exist on disk: {p}"
         assert p.stat().st_size == row["file_size_bytes"], f"File size mismatch for {p}"
-        assert len(row["sha256_checksum"]) == 64, f"Invalid SHA-256 format for {row['source_id']}"
+        assert compute_sha256(p) == row["sha256_checksum"], f"SHA-256 mismatch for {p}"
         
     # Check total raw sales row count
     sales_df = df[df["source_id"].str.startswith("DOF_SALES")]
@@ -100,8 +100,8 @@ def test_point_in_time_join_cardinality():
     assert count == 499775, f"Cardinality violation: {count} integrated rows vs 499,775 expected"
 
 
-def test_point_in_time_temporal_precedence():
-    """Assert zero future macroeconomic leakage: mortgage_survey_date <= sale_date."""
+def test_provisional_macro_observation_precedence():
+    """Check that the legacy join's mortgage observation date never exceeds the sale date."""
     integrated_parquet = DATA_DIR / "processed" / "nyc" / "integrated_sales.parquet"
     con = duckdb.connect()
     
@@ -115,7 +115,7 @@ def test_point_in_time_temporal_precedence():
     """).fetchone()[0]
     con.close()
     
-    assert violations == 0, f"Detected {violations} future macro interest rate leakage violations!"
+    assert violations == 0, f"Detected {violations} legacy macro observations after the sale date"
 
 
 def test_condo_vs_residential_living_area_isolation():
@@ -144,8 +144,8 @@ def test_condo_vs_residential_living_area_isolation():
     assert condo_area_checks == 0, f"Condo living area mismatch in {condo_area_checks} records!"
 
 
-def test_core_residential_pool_exceeds_100k():
-    """Verify that verified clean 1–3 family properties cleanly surpass 100,000 samples."""
+def test_provisional_residential_pool_regression():
+    """Preserve the Phase 02 aggregate for audit without making a compliance claim."""
     recon_path = REPORTS_DIR / "reconciliation_report.csv"
     assert recon_path.exists(), f"Missing reconciliation report: {recon_path}"
     
@@ -154,7 +154,7 @@ def test_core_residential_pool_exceeds_100k():
     assert len(core_13_row) == 1
     
     core_13_count = int(core_13_row["count"].iloc[0])
-    assert core_13_count >= 100000, f"Failed sample size requirement: {core_13_count} < 100,000"
+    assert core_13_count == 129747
     
     total_pool_row = df[df["status"] == "FINAL_PHASE02_POOL"]
     total_pool_count = int(total_pool_row["count"].iloc[0])
@@ -180,18 +180,12 @@ def test_duckdb_memory_bounds():
     con.execute("PRAGMA max_memory='2GB';")
     
     res = con.execute(f"""
-        SELECT 
-            borough_name,
-            count(*) AS n,
-            round(avg(sale_price), 2) AS mean_price,
-            round(median(sale_price), 2) AS median_price,
-            round(avg(effective_living_area), 1) AS mean_sqft
+        SELECT borough_name, count(*) AS n
         FROM read_parquet('{integrated_parquet.as_posix()}')
-        WHERE is_one_to_three_family = true AND sale_price >= 10000
         GROUP BY borough_name
         ORDER BY borough_name;
     """).df()
     con.close()
     
     assert len(res) == 5, f"Expected 5 boroughs, got {len(res)}"
-    assert res["n"].sum() > 100000
+    assert res["n"].sum() == 499775

@@ -107,8 +107,10 @@ This registry records every external data source evaluated, piloted, or integrat
 
 ## Phase 02B source correction
 
-The local PLUTO 26v3 data and Change File are provisional audit evidence. Release-specific archive discovery is recorded in reports/phase02b/historical_source_discovery.csv. No entry has been accepted as historically available. Phase 02B excludes the latest FRED series pending vintage verification.
+The PLUTO 26v3 data and Change File are provisional audit evidence. The historical baseline uses nine reviewed releases with conservative availability bounds. Phase 02B excludes the latest FRED series pending vintage verification. [Historical release manifest](../reports/phase02b/verified_historical_manifest.csv)
 
 Archived DCP listings yielded exact ZIP URLs, including an 18v1 binary capture dated November 30, 2018. The prioritized recovery manifest is reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md. Archived pages are availability leads, with separate binary validation and reference-date evidence required.
 
 Historic PLUTO acquisition and publication evidence are tracked in reports/phase02b. Some records carry a month-end README proxy for snapshot reference age. The dated listing or binary capture is recorded independently as conservative availability, with actual publication date unknown. Source-group reference dates are recorded where independently available. Read release and per-source vintages separately.
+
+The final blocker audit independently matched all 30 annualized workbook hashes and reproduced the frozen sales candidates. The 2021 ACS estimates cover 2017–2021 and were released on December 8, 2022. The tract profile uses the NY 2021 Gazetteer with matching 2020 tract identifiers. Use older ACS releases and their geography for archived sales before this release. [Sales reproduction](../reports/phase02b/final_sales_reproduction.json) · [Census sources and hashes](../reports/phase02b/acs2021_source_manifest.csv) · [Dated feature sources](../reports/phase02b/FEATURE_FEASIBILITY.md)

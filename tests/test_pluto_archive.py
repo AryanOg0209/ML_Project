@@ -37,6 +37,7 @@ def test_local_resume_runs_historical_join_without_output_prices(tmp_path, monke
     import duckdb
 
     from src import pluto_archive
+    from src.pluto_comparison import profile_historical_fields
 
     path = tmp_path / "release.zip"
     with ZipFile(path, "w") as archive:
@@ -55,25 +56,35 @@ def test_local_resume_runs_historical_join_without_output_prices(tmp_path, monke
     def fixture_sales(con, directory):
         con.execute("""
             CREATE TABLE development AS SELECT 'sale' AS transaction_id, '1000010001' AS bbl,
-            DATE '2021-01-01' AS sale_date, TIMESTAMPTZ '2021-01-01T05:00:00Z' AS prediction_timestamp,
+            DATE '2021-01-01' AS sale_date, 2021 AS sale_year,
+            TIMESTAMPTZ '2021-01-01T05:00:00Z' AS prediction_timestamp,
             NULL::VARCHAR AS exclusion_reason, 100000 AS sale_price
         """)
 
     monkeypatch.setattr(pluto_archive, "development_sales", fixture_sales)
     monkeypatch.setattr(pluto_archive, "PHASE", tmp_path)
     output = tmp_path / "matches.parquet"
+    output_hashes = []
     for attempt in range(2):
         if attempt:
             def unexpected_normalization(*args):
                 pytest.fail("Validated archive should reuse its verified cache")
             monkeypatch.setattr(pluto_archive, "normalize_archive", unexpected_normalization)
         pluto_archive.resume(tmp_path, manifest, output)
+        output_hashes.append(hashlib.sha256(output.read_bytes()).hexdigest())
         with duckdb.connect() as con:
             rows = con.read_parquet(str(output))
             assert "sale_price" not in rows.columns
             assert rows.project("release_id, join_status, bldgarea").fetchall() == [
                 ("20v7", "matched_exact_bbl", "50")
             ]
+            rows.create_view("hist")
+            profile = profile_historical_fields(con).filter("field IN ('bldgarea', 'yearbuilt')").fetchall()
+            assert profile == [
+                (2021, "bldgarea", 1, 0, 1, 50.0, 50.0, 1),
+                (2021, "yearbuilt", 1, 1, 0, None, None, None),
+            ]
+    assert output_hashes[0] == output_hashes[1]
 
 
 def test_rejects_non_zip(tmp_path):

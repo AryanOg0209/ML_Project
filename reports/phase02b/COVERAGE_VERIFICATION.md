@@ -1,5 +1,7 @@
 # Phase 02B historical coverage verification
 
+The subsequent verification reproduced the frozen sales input and narrowed full-period age and retention bounds. The updated checklist documents the distinction between reproduced sales, reconciled historical aggregates and the still-blocked independent parcel replay. [Latest verification](FINAL_VERIFICATION.md)
+
 **Blocked on late-period freshness and feature eligibility.** The archived payloads and published pilot were independently checked. The original Parquet reproduced 92,796 development candidates, 92,380 matched, zero future-snapshot joins, 7,704 building-area differences among 91,766 comparable records and a 1,032-day 2022 median reference age. The restricted operational recount reproduced 130,012 preliminary records. This covers four logical roles over six calendar years.
 
 The refreshed run used nine reviewed releases. It matched 92,694 of 92,796 development records and reduced the 2022 median reference age to 215 days. Restricted 2023 and 2024 matching read the separate feature stores and emitted counts only. Across all years, 129,760 of 130,012 candidates matched, with zero future-snapshot joins. Of these, 128,815 have six measured core fields. This is an operational core-field count before a freshness policy and Phase 03 feature/cleaning gates. At least 76.92% of preliminary candidates must survive all gates to reach 100,000.

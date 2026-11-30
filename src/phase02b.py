@@ -8,16 +8,25 @@ from src.config import DATA_DIR, REPORTS_DIR
 NYC = DATA_DIR / "processed" / "nyc"
 PHASE = REPORTS_DIR / "phase02b"
 PROPERTY_TYPES = {"01": "single_family", "02": "two_family", "03": "three_family"}
+CORE_FIELDS_PRESENT = """try_cast(bldgarea AS DOUBLE) > 0
+    AND try_cast(lotarea AS DOUBLE) > 0 AND try_cast(yearbuilt AS INTEGER) > 0
+    AND try_cast(unitsres AS INTEGER) > 0 AND bldgclass IS NOT NULL AND zonedist1 IS NOT NULL"""
 
 
 def development_sales(con, directory):
     from src.nyc_access import sales_paths
 
     files = sales_paths(directory, "train") + sales_paths(directory, "validation")
-    classify_sales(con, files)
-    invalid, = con.sql("SELECT count(*) FROM development WHERE sale_year IS NULL OR sale_year NOT BETWEEN 2019 AND 2022").fetchall()[0]
+    dates = con.read_parquet(files, filename=True).project("filename, sale_year, sale_date")
+    invalid = dates.filter("""
+        sale_year IS DISTINCT FROM try_cast(regexp_extract(replace(filename, chr(92), '/'),
+            'year=([0-9]{4})/borough=[^/]+/data.parquet$', 1) AS INTEGER)
+        OR sale_year IS NULL OR sale_year NOT BETWEEN 2019 AND 2022
+        OR year(try_cast(sale_date AS DATE)) >= 2023
+    """).limit(1).fetchall()
     if invalid:
         raise PermissionError("Development partition contains rows outside its permitted years")
+    classify_sales(con, files)
 
 
 def classify_sales(con, files):

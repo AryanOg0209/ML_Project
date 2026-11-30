@@ -169,3 +169,16 @@ This log records every architectural, statistical, and operational decision made
 - Preserve separate calibration and final feature/target artifacts under the ignored restricted root. Ordinary development can open training and validation only. Direct filesystem access under the same OS account remains outside this boundary.
 - Exclude mortgage rates pending complete reviewed release and revision timestamps. Keep the boundary-tested vintage selector independent of the modelling input.
 - Phase 04 may run a controlled historical-versus-contemporary leakage experiment on development data. The contaminated arm cannot select a final model or provide production training features.
+
+## Phase 02B final blocker decisions
+
+- Keep exact matches to evidenced pre-cutoff snapshots in the preliminary inventory. Use 180-, 365- and 730-day ages for sensitivity analysis, and mask unsupported time-sensitive fields. A 365-day cap retains an estimated 100,571–101,032 records with all six core fields before cleaning and disproportionately affects calibration and final evaluation. [Retention and rationale](../reports/phase02b/FINAL_VERIFICATION.md)
+- Continue to exclude mortgage rates. A verified single-day ALFRED sample resolves the 2022 Thanksgiving-week example, while historical release and revision coverage across all years remains unverified. For other date-only sources use the next New York midnight when release time is unavailable. [Availability audit](../reports/phase02b/ACCESS_AND_MACRO.md)
+- Keep 2019–2021 training, 2022 validation, 2023 calibration and 2024 final evaluation. An extension needs its own publication-verified parcel predecessor, frozen screen and deduplication audit. [Earlier-year evidence](../reports/phase02b/earlier_training_feasibility.csv)
+- Qualify each candidate on dated provenance, distinct meaning, transaction coverage and variation before counting it. Defer learned neighbourhood features to fold-safe development with verifiable recording and publication lags. [Feature feasibility](../reports/phase02b/FEATURE_FEASIBILITY.md)
+
+## Independent Phase 02B replay decisions
+
+- Retain the verified match cohort for feature-level investigation. The exact 365-day cap leaves only 898 complete-core rows of margin before cleaning. The field-specific 730-day sensitivity retains all matched records with 7,007 rows of complete-core margin under the masked view. Keep the age policy as a development experiment. [Exact policy counts](../reports/phase02b/REPLAY_VERIFICATION.md)
+- Use the restored raw ZIPs and the recorded public availability bounds. Keep the 2026 snapshot confined to the change diagnostic. [Archive provenance](../reports/phase02b/validated_local_archives.json)
+- Verify earlier Census vintages and archive-derived coverage for the five priority geography features before counting 50. The December 2022 ACS window measures the available later vintage and cannot establish earlier-period coverage. [Roster](../reports/phase02b/replayed_feature_roster.csv)

@@ -1,0 +1,29 @@
+{
+  "frozen_source_files": {
+    "DOF_workbooks_SHA256_matched": 30,
+    "FRED_snapshots_SHA256_matched": 1
+  },
+  "reproduced_waterfall": true,
+  "standardized_partition_byte_sha256_identical": true,
+  "restricted_feature_target_store_byte_sha256_identical": true,
+  "raw_count": 499775,
+  "candidates": {
+    "2019": 23562,
+    "2020": 18733,
+    "2021": 26489,
+    "2022": 24012,
+    "2023": 18299,
+    "2024": 18917
+  },
+  "ordinary_development_candidates": 92796,
+  "calibration": {
+    "feature_rows": 18299,
+    "target_ids_matched": 18299,
+    "target_values_projected": 0
+  },
+  "final": {
+    "feature_rows": 18917,
+    "target_ids_matched": 18917,
+    "target_values_projected": 0
+  }
+}

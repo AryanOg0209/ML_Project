@@ -83,11 +83,25 @@ def validate_provenance(record):
     return available, reference
 
 
-def resume(raw, manifest, output, restricted_inventory=False):
+def resume(raw, manifest, output, restricted_inventory=False, *, reports=None):
     records = json.loads(manifest.read_text(encoding="utf-8-sig"))
     if not records:
         raise ValueError("No releases with reviewed publication evidence")
+    reports = PHASE if reports is None else reports
+    filenames = set()
+    for record in records:
+        filename = record["filename"]
+        if Path(filename).name != filename or not re.fullmatch(r"\d{2}v\d+(?:\.\d+)?", record["release_id"]):
+            raise ValueError("Invalid filename or release ID")
+        if filename in filenames:
+            raise ValueError(f"Duplicate manifest filename: {filename}")
+        filenames.add(filename)
+        validate_provenance(record)
+    missing = sorted(filename for filename in filenames if not (raw / filename).is_file())
+    if missing:
+        raise FileNotFoundError(f"Historical archives absent from {raw}: {', '.join(missing)}")
     output.parent.mkdir(parents=True, exist_ok=True)
+    reports.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".tmp.parquet")
     inventory = []
     with duckdb.connect(config={"memory_limit":"384MB", "threads":2}) as con:
@@ -96,10 +110,10 @@ def resume(raw, manifest, output, restricted_inventory=False):
         con.execute(f"CREATE TABLE parcels(release_id VARCHAR, bbl VARCHAR, {columns})")
         for record in records:
             release, filename = record["release_id"], record["filename"]
-            if Path(filename).name != filename or not re.fullmatch(r"\d{2}v\d+(?:\.\d+)?", release):
-                raise ValueError("Invalid filename or release ID")
             path = raw / filename
             available, reference = validate_provenance(record)
+            if "size_bytes" in record and path.stat().st_size != record["size_bytes"]:
+                raise ValueError(f"Size mismatch for {filename}")
             with path.open("rb") as handle:
                 digest = file_digest(handle, "sha256").hexdigest()
             if digest != record["sha256"]:
@@ -114,6 +128,10 @@ def resume(raw, manifest, output, restricted_inventory=False):
             if not metadata.exists() or not parquet.exists():
                 normalize_archive(con, path, release, invalid, parquet, metadata)
             info = json.loads(metadata.read_text(encoding="utf-8"))
+            if "usable_parcels" in record and info["usable_parcels"] != record["usable_parcels"]:
+                raise ValueError(f"Parcel count differs from the reviewed dataset for {release}")
+            if "schema" in record and info["schema"] != record["schema"]:
+                raise ValueError(f"CSV schema differs from the reviewed dataset for {release}")
             with parquet.open("rb") as stream:
                 if file_digest(stream, "sha256").hexdigest() != info["normalized_sha256"]:
                     raise ValueError(f"Cached parcel data is corrupt for {release}")
@@ -124,10 +142,12 @@ def resume(raw, manifest, output, restricted_inventory=False):
         con.sql("SELECT * EXCLUDE(sale_price) FROM matched ORDER BY transaction_id").write_parquet(str(temporary))
         if restricted_inventory:
             from src.nyc_access import historical_inventory
-            historical_inventory(con, NYC / "restricted", PHASE)
+            historical_inventory(con, NYC / "restricted", reports, include_development=True)
     temporary.replace(output)
-    manifest_output = PHASE / "validated_local_archives.json"
-    manifest_output.write_text(json.dumps(inventory, indent=2) + "\n",encoding="utf-8")
+    manifest_output = reports / "validated_local_archives.json"
+    manifest_tmp = manifest_output.with_suffix(".tmp")
+    manifest_tmp.write_text(json.dumps(inventory, indent=2) + "\n", encoding="utf-8")
+    manifest_tmp.replace(manifest_output)
 
 
 def normalize_archive(con, path, release, invalid, parquet, metadata):
@@ -177,6 +197,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--restricted-inventory", action="store_true")
+    parser.add_argument("--run-dir", type=Path,
+                        help="Write this replay's output, normalization cache and reports to a separate directory.")
     args = parser.parse_args()
-    resume(RAW, args.manifest, NYC / "phase02b" / "historical_development.parquet",
-           restricted_inventory=args.restricted_inventory)
+    directory = args.run_dir or NYC / "phase02b"
+    resume(RAW, args.manifest, directory / "historical_development.parquet",
+           restricted_inventory=args.restricted_inventory, reports=args.run_dir)

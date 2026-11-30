@@ -17,6 +17,7 @@ catboost_info/
 *.log
 logs/
 scratch/
+/.tmp/
 
 # Large raw datasets (track manifests, not raw data dumps)
 data/raw/nyc/
