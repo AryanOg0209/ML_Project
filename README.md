@@ -94,3 +94,7 @@ Dataset: De Cock, D. (2011). *Ames, Iowa: Alternative to the Boston Housing Data
 ## Project handoff
 
 The NYC research track is currently at Phase 02B. Start with the [AI and contributor handoff](docs/AI_HANDOFF.md) for the current evidence, reproduction commands and remaining gates.
+
+## Phase 03 release
+
+The cleaned NYC data gate passed with 106,270 unique transactions and 59 useful predictors. See the [Phase 03 report](reports/phases/phase_03.md) for reconciliation, local reproduction and holdout safeguards. NYC replaces Ames as the primary coursework modelling dataset because the official property and Census sources provide sufficient records, verified predictors and point-in-time coverage. Ames remains the legacy application.

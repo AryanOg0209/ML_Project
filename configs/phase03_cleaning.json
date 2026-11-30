@@ -1,0 +1,12 @@
+{
+  "version": "phase03-v1",
+  "scope": ["single_family", "two_family", "three_family"],
+  "minimum_price_usd": 10000,
+  "minimum_records": 100000,
+  "minimum_features": 50,
+  "minimum_feature_coverage_per_development_year": 0.8,
+  "near_constant_max_share": 0.995,
+  "nyc_bounds": [-74.3, 40.4, -73.65, 41.0],
+  "unit_counts": [1, 2, 3],
+  "core_features": ["lotarea", "bldgarea", "yearbuilt", "unitsres", "bldgclass", "zonedist1"]
+}

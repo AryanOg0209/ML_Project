@@ -1,0 +1,4 @@
+first,second,correlation
+residfar,facilfar,0.9078895075921761
+tract_large_unit_share,tract_median_rooms,0.9435949665810527
+tract_housing_density,tract_population_density,0.9733388826545813

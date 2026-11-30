@@ -41,3 +41,7 @@ The checked-in JSON can be used as-is for an isolated replay of the restored bas
 ```
 
 The archive command validates and caches inputs, then writes a price-free development audit Parquet. The separate restricted steps are documented in the access audit. Confirm launch-time paths, Git state and the current phase ledger before making changes.
+
+## Latest handoff — Phase 03
+
+Phase 03 is complete. Start with [Phase 03 verification](../reports/phases/phase_03.md) and [project state](PROJECT_STATE.json). The local phase output contains 106,270 verified rows and 59 predictors with deterministic checksums. The earlier Phase 02B material above documents source acquisition and the historical baseline. Phase 04 requires explicit authorization. Keep evaluation target access restricted.

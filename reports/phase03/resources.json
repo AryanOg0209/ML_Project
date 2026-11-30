@@ -1,0 +1,10 @@
+{
+  "free_ram_before_kib": "2067540",
+  "peak_working_set_bytes": 1118572544,
+  "persisted_output_bytes": 36259751,
+  "phase03_worker_processes": 0,
+  "wall_seconds": [
+    162.84108319997904,
+    136.79744880000362
+  ]
+}

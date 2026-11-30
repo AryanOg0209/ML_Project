@@ -1,0 +1,7 @@
+{
+  "free_ram_kib_before_phase03": 2038164,
+  "sampled_peak_working_set_bytes": 971931648,
+  "sampled_child_peak_working_set_bytes": 0,
+  "observed_staging_and_spill_bytes": 30050444.0,
+  "sample_count": 55
+}

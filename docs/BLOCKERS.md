@@ -48,3 +48,7 @@ Archive restoration, point-in-time replay and the record and feature feasibility
 - Fresher PLUTO data for 2023 and early 2024 would reduce stale dynamic fields. The reviewed archives and source-age mask support the present feasibility result. The exact publisher and archive gaps remain documented if recovery becomes necessary. [Source probes](../reports/phase02b/final_source_probes.csv) · [Archive recovery paths](../reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md)
 - The 2018 extension is a contingency. Moving past the December pilot requires a publication-verified predecessor release and deduplication across years.
 - Operating-system isolation requires a separate account or access-controlled vault if the project owner adopts that protection requirement. The application currently confines restricted access to feature-only operational checks and aggregate output.
+
+## Phase 03 status
+
+The record and feature minimums passed. Remaining data limitations include nonuniform 2019 and 2024 source freshness, lack of reliable deed-level distress labels, mortgage vintage availability, and OS-level access for shared accounts. These are documented limitations of the verified scope. Phase 04 awaits explicit authorization.

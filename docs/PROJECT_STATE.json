@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "02B",
+  "active_phase": "03",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -143,10 +143,51 @@
     },
     "03": {
       "name": "Cleaning, feature registry, EDA and leakage audit",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Replayed Phase 02B input roster and all six aggregate hashes independently",
+        "Restored 64 missing ACS resources from checksum-pinned Census manifests",
+        "Ran the complete 127-test prerequisite suite",
+        "Implemented deterministic cleaning, development diagnostics and restricted partition verification",
+        "Verified 106270 unique persisted transactions and 59 meaningful features",
+        "Verified bit-for-bit partition reproduction and policy hashes",
+        "Published development EDA and feature leakage audit"
+      ],
+      "tests": [
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
+          "exit_code": 0,
+          "passed": 127,
+          "subtests_passed": 15,
+          "seconds": 14.79,
+          "scope": "before Phase 03 code changes"
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
+          "exit_code": 0,
+          "passed": 144,
+          "subtests_passed": 15,
+          "seconds": 6.8
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
+          "exit_code": 0,
+          "passed": 144,
+          "subtests_passed": 15,
+          "seconds": 7.27,
+          "scope": "final checkpoint including formal dataset gate"
+        }
+      ],
+      "artifacts": [
+        "configs/phase03_cleaning.json",
+        "src/phase03_clean.py",
+        "src/phase03_eda.py",
+        "src/phase03_verify.py",
+        "reports/phases/phase_03.md",
+        "reports/phase03/verification.json",
+        "reports/phase03/partition_manifest.csv",
+        "reports/phase03/"
+      ],
       "blockers": []
     },
     "04": {
@@ -407,13 +448,13 @@
   },
   "dataset_id": "NYC_DOF_SALES_2019_2024_PLUTO_PRIMARY",
   "dataset_sha256": "913a447814b7e8011f074d2fe9ae8080f339cf018a3ef1c099d300eb0e2aeeb1",
-  "dataset_compliance": "PENDING formal Phase 03 verification. Phase 02B demonstrated 107007 freshness-qualified core records and 56 meaningful usable features before cleaning.",
+  "dataset_compliance": "PASS: 106270 persisted unique real transactions and 59 eligible modelling features verified in Phase 03.",
   "historical_development_replay_sha256": "7ab42da4dfa1a823ac3de6ce8c926961bdb7e7832cf3445ffe725e3a4b3f6761",
   "split_manifest_sha256": null,
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
   "last_verified_commit": "e7eecaf216f7ea2c7cdaeffe204fc951d1f23c03",
-  "next_action": "Await explicit authorization for Phase 03 cleaning and formal compliance checks.",
+  "next_action": "Phase 03 complete. Wait for explicit authorization before Phase 04.",
   "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

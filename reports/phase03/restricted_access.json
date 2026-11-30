@@ -1,0 +1,11 @@
+{
+  "input": "restricted feature stores",
+  "roles": [
+    "calibration",
+    "final"
+  ],
+  "operation": "frozen cleaning and compliance counts",
+  "target_access": false,
+  "upstream_manifest_sha256": "2c0160af9f4696ea4547286b5969003bcfb8e46c3aa840c62999fcf468a24f0c",
+  "policy_sha256": "54071ed698e6dc0229901f08eab6bb2bf63792f422982fc4488c9ef1d73e6ec7"
+}

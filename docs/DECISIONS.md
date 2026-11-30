@@ -190,3 +190,7 @@ This log records every architectural, statistical, and operational decision made
 - Qualify features using measured coverage and variation on the matched development cohort and the freshness-qualified development subset. Use feature-only aggregate coverage for restricted periods and fix the candidate rules using development data. Require source lineage, distinct interpretation and feasible inference. [Compliance evidence](../reports/phase02b/COMPLIANCE_PREPARATION.md)
 - Use the latest already released edition from the pinned 2017–2021 ACS set compatible with a parcel's native historical tract. Leave unresolved tracts or estimates missing. Preserve valid archived coordinates, using the documented State Plane transformation where available. Defer modern GIS sources and learned sales aggregates until their timing and serving conditions are established. [Feature availability contract](../reports/phase02b/feature_availability_contract.csv)
 - Keep Phase 03 awaiting explicit authorization. Cleaning, final feature selection, model development and holdout evaluation remain subsequent work.
+
+## Phase 03 cleaning policy
+
+Apply the frozen DOF candidate screen and source-group freshness policy. Preserve genuine repeat sales and investigate ambiguous same-BBL, date and price tuples as possible duplicate representations. Keep nonessential nulls and valid extremes. Apply row-wise transformations with explicit dependencies and no fitted preprocessing. Use the 100,000-record and 50-feature requirements as distinct dataset-level gates.

@@ -71,15 +71,21 @@ class Phase01FeasibilityTests(unittest.TestCase):
         self.assertEqual(res[0][0], 1000)
         self.assertEqual(res[0][1], 999)
 
-    def test_dataset_compliance_status_is_pending(self):
+    def test_dataset_compliance_requires_verified_phase03(self):
         state_path = ROOT / "docs" / "PROJECT_STATE.json"
         self.assertTrue(state_path.exists())
         with open(state_path, "r", encoding="utf-8") as f:
             state = json.load(f)
         
-        # Distinction test: Ames is legacy, overall compliance MUST remain PENDING
         compliance = state.get("dataset_compliance", "")
-        self.assertTrue(
-            compliance.startswith("PENDING"),
-            f"dataset_compliance must be PENDING until Phase 03 data acquisition, got: '{compliance}'"
-        )
+        if state["phases"]["03"]["status"] == "COMPLETE":
+            proof = json.loads((ROOT / "reports/phase03/verification.json").read_text(encoding="utf-8"))
+            self.assertTrue(compliance.startswith("PASS"))
+            self.assertTrue(proof["records_pass"] and proof["features_pass"])
+            self.assertGreaterEqual(proof["records"], 100_000)
+            self.assertGreaterEqual(proof["features"], 50)
+            self.assertTrue(proof["deterministic_partitions"])
+            self.assertFalse(proof["protected_targets_opened"])
+            self.assertEqual(sum(proof["records_by_year"].values()), proof["records"])
+        else:
+            self.assertTrue(compliance.startswith("PENDING"), compliance)

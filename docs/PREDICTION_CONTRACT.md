@@ -146,3 +146,5 @@ The system is engineered for property valuation teams, residential real estate a
 2. **Temporal Support:** Valid for historical valuations within the observed economic cycle (2019–2024). Future market regimes require model recalibration.
 3. **Interior Cosmetic Details:** Public tax-lot records (PLUTO) capture exterior physical dimensions, zoning, and structural age, but omit unrecorded luxury interior renovations (e.g. Italian marble countertops, custom smart-home automation).
 4. **Piecewise Constant Extrapolation:** Tree-based ensemble estimators (Random Forest, CatBoost, XGBoost) cannot extrapolate linear trends beyond the maximum square footage or age observed in training data.
+
+The Phase 03 cleaned input roster uses 59 eligible predictors under configs/phase03_cleaning.json and the published frozen policy hash. The 2019–2021, 2022, 2023 and 2024 roles remain fixed. The Phase 03 report documents modelling eligibility, valid extremes, separate target stores and the restricted use of calibration and final feature data.

@@ -269,7 +269,7 @@ def write_reports(dev, protected, specs, decisions, core_decisions, selected, re
     }
 
 
-def run(history, out, reports):
+def prepare_cohorts(history):
     manifest = json.loads((PHASE / "validated_local_archives.json").read_text(encoding="utf-8"))
     previous = json.loads((PHASE / "independent_replay_results.json").read_text(encoding="utf-8"))
     with history.open("rb") as stream:
@@ -293,9 +293,15 @@ def run(history, out, reports):
     dev = annotate_core_cohort(pd.DataFrame.from_records(build_matrix(development, parcels, census)), source_vintages)
     held_out = annotate_core_cohort(
         pd.DataFrame.from_records(build_matrix(protected, parcels, census)), source_vintages
-    ).drop(columns="transaction_id")
+    )
+    return dev, held_out, len(development)
+
+
+def run(history, out, reports):
+    dev, held_out, expected_development = prepare_cohorts(history)
+    held_out = held_out.drop(columns="transaction_id")
     expected = {int(row["year"]): int(row["matched"]) for row in rows(PHASE / "replayed_restricted_historical_counts.csv")}
-    if len(dev) != len(development) or held_out["sale_year"].value_counts().to_dict() != expected:
+    if len(dev) != expected_development or held_out["sale_year"].value_counts().to_dict() != expected:
         raise ValueError("Feature input cohorts differ from the verified historical match counts")
     specs = list(definitions())
     decisions, selected = audit_features(dev, specs)

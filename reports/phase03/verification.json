@@ -1,0 +1,29 @@
+{
+  "records_by_year": {
+    "2019": 9515,
+    "2020": 18492,
+    "2021": 26260,
+    "2022": 23668,
+    "2023": 17962,
+    "2024": 10373
+  },
+  "records": 106270,
+  "features": 59,
+  "records_pass": true,
+  "features_pass": true,
+  "sha256": {
+    "train/2019_features.parquet": "b6035b735c84eee3fb962695dba242663b43cf05d7756776a42bda92bc5f75c7",
+    "train/2019_targets.parquet": "82e24bc49267e8aa38c06dfed1a610f39fe9837d3394a49f2b0132fb33c1a8ac",
+    "train/2020_features.parquet": "f9e154c5c753a84797b73d29698e3c5142df2e0858d5777bbbfe17a5b609afe8",
+    "train/2020_targets.parquet": "32a258924cb738c04c1ebdce2433976f5b796de80bcc1ef8bae71b63c5d3a5cc",
+    "train/2021_features.parquet": "dc3e8efb5c5d53a97aaceeabc3617295f7ec37c81522dcf5f4daf8cbffd3c5cb",
+    "train/2021_targets.parquet": "96fcf5b05070e8ca9479d2b0ae33d18f958798d138f1cd49ffb040d62a04ce71",
+    "validation/2022_features.parquet": "0a9d6d75610ef5bfb1a1675974d33d72e180f7f492b45a0efbca2a3b635005ff",
+    "validation/2022_targets.parquet": "4e6fb28ae65adf6143a20a162381e392dfe2ca6d6f6d2b2acb9f14e84fbb30d4",
+    "calibration/2023_features.parquet": "8231dd225c1dfd38ac0a8e01fa87b92816ba2e2571c40e72f06893331b4899e6",
+    "final/2024_features.parquet": "55018dbe5ce8905eebf11fb02a4fa871407668398d0318dbf9479b7ab87090b0"
+  },
+  "policy_sha256": "54071ed698e6dc0229901f08eab6bb2bf63792f422982fc4488c9ef1d73e6ec7",
+  "protected_targets_opened": false,
+  "deterministic_partitions": true
+}

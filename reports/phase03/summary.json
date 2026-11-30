@@ -1,0 +1,10 @@
+{
+  "records": 106270,
+  "meaningful_features": 59,
+  "records_pass": true,
+  "features_pass": true,
+  "policy_sha256": "54071ed698e6dc0229901f08eab6bb2bf63792f422982fc4488c9ef1d73e6ec7",
+  "clean_and_engineer_seconds": 140.7784798000066,
+  "eda_seconds": 20.13598649998312,
+  "holdout_targets_read": false
+}

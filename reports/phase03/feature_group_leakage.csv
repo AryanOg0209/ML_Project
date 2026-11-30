@@ -1,0 +1,8 @@
+source_group,verdict,features
+,excluded,3
+,forbidden as predictor,2
+ACS,eligible,29
+PLUTO,eligible,26
+calendar,eligible,1
+engineered,eligible,3
+engineered,near-duplicate of existing modelling information,1
