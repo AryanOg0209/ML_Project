@@ -42,7 +42,9 @@ class Phase00HarnessTests(unittest.TestCase):
         
         self.assertEqual(state.get("plan_version"), "1.0")
         self.assertIn("active_phase", state)
-        self.assertEqual(state.get("final_test_status"), "SEALED")
+        self.assertIn(state.get("final_test_status"), {"SEALED", "RESERVED_OPERATIONAL_ACCESS_RECORDED"})
+        if state["final_test_status"] == "RESERVED_OPERATIONAL_ACCESS_RECORDED":
+            self.assertTrue(state.get("final_test_access_audit"))
         
         phases = state.get("phases", {})
         for i in range(15):

@@ -1,0 +1,11 @@
+version,release_notes_published_utc,evidence_url,linked_csv_zip,artifact_status,availability_verified
+21v3,2021-10-06T15:41:52Z,https://github.com/NYCPlanning/db-pluto/releases/tag/21v3,,NO_CSV_ASSET,False
+21v2,2021-07-12T13:32:10Z,https://github.com/NYCPlanning/db-pluto/releases/tag/21v2,,NO_CSV_ASSET,False
+21v1,2021-03-05T15:01:51Z,https://github.com/NYCPlanning/db-pluto/releases/tag/21v1,,NO_CSV_ASSET,False
+20v8,2021-02-02T14:22:33Z,https://github.com/NYCPlanning/db-pluto/releases/tag/20v8,,NO_CSV_ASSET,False
+20v7,2020-12-15T19:27:54Z,https://github.com/NYCPlanning/db-pluto/releases/tag/20v7,https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyc_pluto_20v7_csv.zip,HTTP_403,False
+20v6,2020-10-05T17:36:15Z,https://github.com/NYCPlanning/db-pluto/releases/tag/20v6,,NO_CSV_ASSET,False
+20v5,2020-07-27T15:08:16Z,https://github.com/NYCPlanning/db-pluto/releases/tag/20v5,,NO_CSV_ASSET,False
+20v4,2020-06-06T15:08:31Z,https://github.com/NYCPlanning/db-pluto/releases/tag/20v4,,NO_CSV_ASSET,False
+20v3,2020-04-24T13:47:48Z,https://github.com/NYCPlanning/db-pluto/releases/tag/20v3,,NO_CSV_ASSET,False
+20v2,2020-02-28T01:36:13Z,https://github.com/NYCPlanning/db-pluto/releases/tag/20v2,,NO_CSV_ASSET,False

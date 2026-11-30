@@ -886,4 +886,7 @@ def run_pipeline() -> None:
 
 
 if __name__ == "__main__":
-    run_pipeline()
+    raise SystemExit(
+        "The Phase 02 integration is provisional and uses future property data. "
+        "Run python -m src.phase02b for the development audit."
+    )

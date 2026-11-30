@@ -1,0 +1,10 @@
+# Historical source availability and holdout access
+
+The repository defines four logical roles over six years. Train is 2019–2021, validation is 2022, calibration is 2023 and final evaluation is 2024. The ordinary NYC loader resolves only explicit training and validation partition paths and rejects requests for calibration, final features, or final targets. Development matching also checks the actual years and excludes prices from its output. The restricted inventory command applies frozen rules and emits aggregate reconciliation rows, hashes and an access log. A separate explicit historical-inventory operation emits aggregate historical integrity counts only.
+
+The original 2024 XLSX files and standardized sales Parquets contain sale prices. The provisional integrated Parquet includes multiple years and contains sale prices. Phase 02 accessed those labels for operational ingestion and eligibility summaries. They remain physically present for audit preservation. A filesystem user who can directly open those originals can bypass the application guard. Restricted ingestion has materialized separate feature and target stores for calibration and final. Historical integrity checks read the restricted feature store only. The same OS account still has access to both stores, and a separately permissioned vault remains open. No holdout performance was calculated.
+
+The mortgage feature remains excluded. The tested selector uses the latest observable period and latest observable revision at or before the timezone-aware prediction instant. It rejects ambiguous release keys. The ALFRED November 2022 probe confirmed daily-vintage behavior and the Wednesday holiday release. Daily vintage dates need reviewed intraday evidence or a conservative next-midnight policy before production use. Freddie Mac changed from surveyed lenders to application data on 17 November 2022. The selective ALFRED probe does not establish complete historical vintage coverage.
+
+- [ALFRED vintage series](https://alfred.stlouisfed.org/series?seid=MORTGAGE30US)
+- [Freddie Mac PMMS](https://www.freddiemac.com/pmms)

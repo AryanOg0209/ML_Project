@@ -148,3 +148,24 @@ This log records every architectural, statistical, and operational decision made
 - **Consequences:**
   Guarantees robust, uncompromised model training while fulfilling the project specification.
 
+
+## Phase 02B decisions
+
+- Supersede the Phase 02 point-in-time and transaction-status claims. Quarantine the contemporary integration for audit and prohibit use for training.
+- Set the date-only prediction cutoff to midnight in New York. Select the latest evidenced public release at or before that instant. Leave missing historical BBLs unmatched and reject duplicated parcel keys.
+- Use DOF categories 01–03 with condo and cooperative exclusions for the development inventory. Keep the price heuristic and deed status separate.
+- Reopen the historical record and feature gates. Preserve the original chronological evaluation years.
+
+## Phase 02B acquisition follow-up decisions
+
+- Count all six partitions for the 100,000-record gate under frozen rules. Export only annual aggregate counts when screened labels belong to calibration or final evaluation.
+- Require a dated publisher listing or archived binary evidence tied to the exact dataset, with distinct source reference dates. Require SHA-256 and schema validation before accepting local archives for matching.
+- Evaluate PLUTO-independent and UK routes as contingency options. The NYC historical contract remains active.
+
+## Phase 02B historical coverage verification decisions
+
+- The four logical dataset roles remain training (2019–2021), validation (2022), calibration (2023) and final evaluation (2024). Operational year-level counts do not create modelling partitions.
+- Historical snapshot-age thresholds are development diagnostics. Keep the age field as audit metadata. Freeze a freshness policy only after measuring strata and eligible retention with a defensible source inventory.
+- Preserve separate calibration and final feature/target artifacts under the ignored restricted root. Ordinary development can open training and validation only. Direct filesystem access under the same OS account remains outside this boundary.
+- Exclude mortgage rates pending complete reviewed release and revision timestamps. Keep the boundary-tested vintage selector independent of the modelling input.
+- Phase 04 may run a controlled historical-versus-contemporary leakage experiment on development data. The contaminated arm cannot select a final model or provide production training features.

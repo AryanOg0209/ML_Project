@@ -1,0 +1,7 @@
+stage,previous_rows,excluded_rows,surviving_rows
+outside_primary_scope,345121,185985,159136
+invalid_sale_date,159136,0,159136
+invalid_bbl,159136,0,159136
+invalid_price,159136,0,159136
+below_preliminary_price_threshold,159136,66332,92804
+possible_duplicate,92804,8,92796

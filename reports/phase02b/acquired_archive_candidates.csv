@@ -1,0 +1,4 @@
+release,filename,bytes,sha256,archive_capture,documented_release_month,csv_columns,total_rows,invalid_bbl,duplicate_bbl,selected_for_pilot
+18v1,nyc_pluto_18v1.zip,48263311,545e0dfb0899012bae49d2c6ec3c038dcd9876bf81133d69260a31a60dd34848,https://web.archive.org/web/20181130230345id_/https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyc_pluto_18v1.zip,2018-06,87,859212,1,0,True
+18v1.1,nyc_pluto_18v1_1_csv.zip,76185085,15f498e8789d192fa50d15fb8e6145a355299d1042528cab9117c0528b3f14d0,https://web.archive.org/web/20190809083613id_/https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyc_pluto_18v1_1_csv.zip,2018-11,87,859212,1,0,False
+18v2.1,nyc_pluto_18v2_1_csv.zip,82994022,2795fb53e6474100b5787638183e5a02c097e1631f8a7f050a499a2bff975098,https://web.archive.org/web/20190809091754id_/https://www1.nyc.gov/assets/planning/download/zip/data-maps/open-data/nyc_pluto_18v2_1_csv.zip,2019-03,96,858982,9,0,True

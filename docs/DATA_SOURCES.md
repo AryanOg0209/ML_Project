@@ -104,3 +104,11 @@ This registry records every external data source evaluated, piloted, or integrat
 - **Discovery Page:** https://get-energy-performance-data.communities.gov.uk/
 - **Coverage:** Energy ratings, floor area (m²), room count, building characteristics
 - **Licensing:** Non-commercial / open research with terms acceptance.
+
+## Phase 02B source correction
+
+The local PLUTO 26v3 data and Change File are provisional audit evidence. Release-specific archive discovery is recorded in reports/phase02b/historical_source_discovery.csv. No entry has been accepted as historically available. Phase 02B excludes the latest FRED series pending vintage verification.
+
+Archived DCP listings yielded exact ZIP URLs, including an 18v1 binary capture dated November 30, 2018. The prioritized recovery manifest is reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md. Archived pages are availability leads, with separate binary validation and reference-date evidence required.
+
+Historic PLUTO acquisition and publication evidence are tracked in reports/phase02b. Some records carry a month-end README proxy for snapshot reference age. The dated listing or binary capture is recorded independently as conservative availability, with actual publication date unknown. Source-group reference dates are recorded where independently available. Read release and per-source vintages separately.

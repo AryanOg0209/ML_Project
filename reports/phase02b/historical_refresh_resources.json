@@ -1,0 +1,19 @@
+{
+  "seconds": [
+    469.7400884000235,
+    13.010570200014627
+  ],
+  "output_sha256": [
+    "7f8356d920d990b136c80a6344c90c1dff27de7097f7196687c7f6024de0ee97",
+    "7f8356d920d990b136c80a6344c90c1dff27de7097f7196687c7f6024de0ee97"
+  ],
+  "deterministic": true,
+  "peak_working_set_bytes": 629243904,
+  "output_bytes": 8111560,
+  "cache_bytes": 103318548,
+  "children": 0,
+  "records_per_second": [
+    197.54754233574448,
+    7132.354583498245
+  ]
+}

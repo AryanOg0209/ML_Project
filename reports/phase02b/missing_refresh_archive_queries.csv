@@ -1,0 +1,21 @@
+filename,query_url,status,result
+nyc_pluto_22v3_csv.zip,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_22v3_csv.zip,200,"[]
+"
+nyc_pluto_22v3_csv.zip,s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_22v3_csv.zip,200,"[]
+"
+nyc_pluto_22v3_csv.zip,*.nyc.gov/*nyc_pluto_22v3_csv.zip,ERROR,"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out."
+nyc_pluto_23v1_csv.zip,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v1_csv.zip,200,"[]
+"
+nyc_pluto_23v1_csv.zip,s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v1_csv.zip,200,"[]
+"
+nyc_pluto_23v1_csv.zip,*.nyc.gov/*nyc_pluto_23v1_csv.zip,ERROR,"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out."
+nyc_pluto_23v2_csv.zip,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v2_csv.zip,200,"[]
+"
+nyc_pluto_23v2_csv.zip,s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v2_csv.zip,200,"[]
+"
+nyc_pluto_23v2_csv.zip,*.nyc.gov/*nyc_pluto_23v2_csv.zip,ERROR,"HTTPSConnectionPool(host='web.archive.org', port=443): Read timed out."
+nyc_pluto_23v3_1_csv.zip,https://s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v3_1_csv.zip,200,"[]
+"
+nyc_pluto_23v3_1_csv.zip,s-media.nyc.gov/agencies/dcp/assets/files/zip/data-tools/bytes/nyc_pluto_23v3_1_csv.zip,200,"[]
+"
+nyc_pluto_23v3_1_csv.zip,*.nyc.gov/*nyc_pluto_23v3_1_csv.zip,ERROR,Response ended prematurely

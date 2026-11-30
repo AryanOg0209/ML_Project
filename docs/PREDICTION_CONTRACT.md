@@ -2,10 +2,18 @@
 
 **Version:** 1.0  
 **Phase:** Phase 01 (Dataset Selection and Prediction Contract)  
-**Status:** FROZEN & RATIFIED  
+**Status:** Scope and eligibility amended in Phase 02B. Historical verification pending.
 **Authoritative Standards:** `Topic7_Real_Estate_Prices.pdf` and `CasaCast_Implementation_Masterplan.md`
 
 ---
+
+## Phase 02B amendment
+
+The primary cohort consists of NYC one-, two- and three-family dwellings (DOF categories 01, 02 and 03), excluding condo and cooperative records. Commercial, industrial and vacant parcels are outside scope. DOF classifications are cohort evidence pending historical corroboration. Gross building area is a building-level measure and is excluded as a condominium unit-area proxy.
+
+Use midnight in America/New_York on the recorded sale date as the prediction cutoff. Only use property snapshots with documented public availability at or before that instant. An unmatched BBL remains unmatched. Calendar partitions retain their original years.
+
+The $10,000 threshold is a preliminary candidate screen. Arm's length status requires independent evidence. Transaction status remains uncertain for nominal and zero-price records. Distress, luxury, market status and non-market transfers require separate evidence. Genuine repeat sales remain eligible. Same-BBL, same-date, same-price repeats are possible duplicates pending deed-level evidence.
 
 ## 1. Problem Formulation & Prediction Objective
 
@@ -40,7 +48,6 @@ Eligible property types are restricted to genuine residential housing:
 - **01 ONE FAMILY DWELLINGS:** Detached and semi-detached single-family homes.
 - **02 TWO FAMILY DWELLINGS:** Duplexes and two-family converted structures.
 - **03 THREE FAMILY DWELLINGS:** Triplexes and three-family residential structures.
-- **04 TAX CLASS 1 CONDOS & SINGLE RESIDENTIAL CONDOS:** Individual residential apartment units mapped with valid unit/parcel associations.
 - **Statutory Parcel Identifier:** Borough-Block-Lot (BBL), the official 10-digit tax lot key linking transaction records to cadastral physical attributes.
 
 *Excluded Classes:* Non-residential properties (commercial offices, retail, factories, warehouses, public utilities, vacant commercial parcels, and institutional properties) are excluded from the primary valuation model to avoid domain distortion.
@@ -50,7 +57,7 @@ Eligible property types are restricted to genuine residential housing:
 - **Volume Expectation:** Raw sales volume exceeds ~450,000 transactions; post-cleaning, deduplication, and residential filtering retains **150,000 to 200,000+ eligible transactions**, securely surpassing the authoritative course requirement of $\ge 100,000$ records.
 
 ### 2.4 Market Eligibility Criteria
-- **Arm's Length Transactions:** Transactions with recorded sale price $\ge \$10,000$ are retained as valid market sales. Transactions with price $<\$10,000$ (nominal \$0 or \$1 transfers between family members, court-ordered deed redistributions, foreclosure transfers to lienholders) are quarantined and excluded from training to prevent distortion of market value planes.
+- Apply the preliminary price screen described in the Phase 02B amendment.
 - **Extreme Luxury Outliers:** Valid luxury market sales are preserved in the training distribution to avoid artificial truncation, but evaluated separately under the tail percentile rubric.
 
 ---
@@ -86,7 +93,7 @@ Time Horizon: 2019 ──> 2020 ──> 2021 ──> 2022 ──> 2023 ──> 2
 4. **Partition 4: Sealed Final Evaluation (~20% of timeline, ~30,000–40,000 records):**
    - Spans 2024-01-01 to 2024-12-31.
    - **STRICTLY SEALED** until Phase 12.
-   - Zero labels or features are inspected during development. Evaluated once and only once in Phase 12 to generate verified, unbiased benchmark metrics.
+   - Reserve 2024 for final evaluation. Phase 02 accessed these prices operationally during ingestion and eligibility reporting. Phase 02B development audits use 2019–2022 only.
 
 ---
 

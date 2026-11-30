@@ -37,3 +37,11 @@ This document tracks all active and resolved blockers across all project phases.
 ### Active Blockers Summary
 - **Current Blockers:** 0 Active Blockers.
 - **Phase 02 Completion Gate:** CLEAR TO PROCEED TO PHASE 02 SIGN-OFF.
+
+## Phase 02B active blockers
+
+Verified PLUTO download and public availability coverage for 2019–2024, including a predecessor for early 2019, are required. The discovered 20v7 CSV URL returns HTTP 403 from this environment. Its GitHub notes timestamp does not independently establish when the dataset bytes were public. See reports/phase02b/AUDIT.md for exact source and manual steps. Historical comparison, coverage, meaningful feature and record gates remain open. Further gates include mortgage vintages and restricted label storage.
+
+Phase 02B follow-up measured 130,012 frozen-screen candidates across all six partitions through a restricted aggregate. This count did not require model-development access to held-out prices. Verified eligible counts still require historical matching. Manual archive intake is documented in reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md.
+
+The audit confirmed the previously published pilot values directly from the persisted output. Expanded archive validation and development freshness checks remain in progress. The critical acquisition gaps are an appropriate 2023 release and early-2024 coverage. The archive index returned no payload captures for the official 22v3, 23v1, 23v2 and 23v3.1 ZIP URLs tried. The 2024 targets are stored separately by the restricted command, with a shared-OS-account limitation documented. Formal record and feature compliance remain pending Phase 03.

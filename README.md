@@ -90,3 +90,7 @@ The trained models are committed in `models/`, so you can skip the training step
 - Tree models can't extrapolate beyond the range of the training data, for example very large or very new houses.
 
 Dataset: De Cock, D. (2011). *Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project.* Journal of Statistics Education 19(3).
+
+## Project handoff
+
+The NYC research track is currently at Phase 02B. Start with the [AI and contributor handoff](docs/AI_HANDOFF.md) for the current evidence, reproduction commands and remaining gates.

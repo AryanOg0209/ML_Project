@@ -1,0 +1,7 @@
+requested_vintage,observation_date,rate_percent,source_url
+2022-11-16,2022-11-10,7.08,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-16
+2022-11-17,2022-11-10,7.08,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-17
+2022-11-17,2022-11-17,6.61,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-17
+2022-11-23,2022-11-10,7.08,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-23
+2022-11-23,2022-11-17,6.61,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-23
+2022-11-23,2022-11-23,6.58,https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=MORTGAGE30US&cosd=2022-11-10&coed=2022-11-24&vintage_date=2022-11-23

@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "02",
+  "active_phase": "02B",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -84,7 +84,8 @@
     },
     "02": {
       "name": "Source acquisition and point-in-time integration",
-      "status": "COMPLETE",
+      "status": "BLOCKED",
+      "verification_reopened_by": "02B",
       "completed_tasks": [
         "Acquired 30 NYC DOF Annualized Sales spreadsheets across all 5 boroughs for 2019–2024 (499,775 raw transactions)",
         "Acquired NYC DCP PLUTO primary tax lot dataset (858,312 parcels, 108 columns) and PLUTO Change File (42,987 historical modifications)",
@@ -234,14 +235,77 @@
       "tests": [],
       "artifacts": [],
       "blockers": []
+    },
+    "02B": {
+      "name": "Historical integration audit, remediation and verification",
+      "status": "BLOCKED",
+      "completed_tasks": [
+        "Baseline regression suite",
+        "Development-only provisional exposure and reconciliation",
+        "Historical matching with adversarial fixtures",
+        "Dated archive and binary capture discovery",
+        "Manual ZIP validation and development resume command",
+        "Restricted full-cohort pre-historical count",
+        "Historical fallback feasibility review",
+        "Recovered three early PLUTO ZIPs and measured parcel-key integrity",
+        "Integrated a development pilot using three validated historical releases with zero future snapshots",
+        "Validated 24v2 archive separately",
+        "Probed actual ALFRED daily vintages",
+        "Independently reproduced prior pilot",
+        "Refreshed nine-release development and restricted historical coverage",
+        "Added restricted feature and target partition stores",
+        "Measured threshold retention and deterministic cached reruns"
+      ],
+      "tests": [
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q",
+          "exit_code": 0,
+          "passed": 31,
+          "subtests_passed": 15,
+          "seconds": 3.73
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q",
+          "exit_code": 0,
+          "passed": 37,
+          "subtests_passed": 15,
+          "seconds": 5.96
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q",
+          "exit_code": 0,
+          "passed": 46,
+          "subtests_passed": 15,
+          "seconds": 8.55
+        }
+      ],
+      "artifacts": [
+        "reports/phase02b/AUDIT.md",
+        "src/phase02b.py",
+        "reports/phase02b/MANUAL_DOWNLOAD_REQUIRED.md",
+        "reports/phase02b/FALLBACK_FEASIBILITY.md",
+        "reports/phase02b/restricted_partition_counts.csv",
+        "src/pluto_archive.py",
+        "reports/phase02b/acquired_archive_candidates.csv",
+        "reports/phase02b/MILESTONE.md",
+        "reports/phase02b/COVERAGE_VERIFICATION.md",
+        "reports/phase02b/full_period_historical_reconciliation.csv",
+        "reports/phase02b/restricted_cohort_manifest.csv"
+      ],
+      "blockers": [
+        "Verified fresher citywide releases for 2023 and early 2024",
+        "50 meaningful verified modelling features and full historical encoding harmonization",
+        "Separate OS-level permissions where required; full ALFRED validation or continued feature exclusion"
+      ]
     }
   },
   "dataset_id": "NYC_DOF_SALES_2019_2024_PLUTO_PRIMARY",
   "dataset_sha256": "913a447814b7e8011f074d2fe9ae8080f339cf018a3ef1c099d300eb0e2aeeb1",
-  "dataset_compliance": "PENDING (NYC DOF + PLUTO acquired with 129,747 clean 1-3 family residential market properties; final compliance gate to be verified in Phase 03 cleaning)",
+  "dataset_compliance": "PENDING: 129760 historical matches and 128815 with six core fields before freshness and cleaning gates.",
   "split_manifest_sha256": null,
   "locked_config_sha256": null,
-  "final_test_status": "SEALED",
+  "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
   "last_verified_commit": "e917fc0",
-  "next_action": "Phase 02 COMPLETE. Awaiting explicit user instruction to proceed to Phase 03: Cleaning, feature registry, EDA and leakage audit."
+  "next_action": "Resolve Phase 02B historical availability and verification blockers. Phase 03 requires explicit authorization.",
+  "final_test_access_audit": "Historical integrity count read only restricted features. Prior frozen cohort ingestion created separate ignored feature and target stores. Original prices remain accessible to the same OS user."
 }

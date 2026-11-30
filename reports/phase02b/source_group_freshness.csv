@@ -1,0 +1,40 @@
+sale_year,release_id,feature_group,dataset,records,min_days,mean_days,median_days,p90_days,p95_days,max_days
+2019,18v1,assessment inputs,RPAD Master File,13822,228,341.4657068441615,343.0,430.0,439.0,448
+2019,18v1,building characteristics,Mass Appraisal System,13822,242,355.4657068441615,357.0,444.0,453.0,462
+2019,18v1,parcel geometry,Digital Tax Map,13822,271,384.4657068441615,386.0,473.0,482.0,491
+2019,18v2.1,assessment inputs,RPAD Master File,9688,247,318.2494838976053,320.0,376.0,382.0,390
+2019,18v2.1,building characteristics,Mass Appraisal System,9688,234,305.2494838976053,307.0,363.0,369.0,377
+2019,18v2.1,parcel geometry,Digital Tax Map,9688,232,303.2494838976053,305.0,361.0,367.0,375
+2020,18v2.1,assessment inputs,RPAD Master File,51,392,392.0,392.0,392.0,392.0,392
+2020,18v2.1,building characteristics,Mass Appraisal System,51,379,379.0,379.0,379.0,379.0,379
+2020,18v2.1,parcel geometry,Digital Tax Map,51,377,377.0,377.0,377.0,377.0,377
+2020,19v2,administrative geography,Political and Administrative Districts,12825,46,177.08124756335283,172.0,303.0,315.0,324
+2020,19v2,building characteristics,Mass Appraisal System,12825,66,197.08124756335283,192.0,323.0,335.0,344
+2020,19v2,parcel geometry,Digital Tax Map,12825,69,200.08124756335283,195.0,326.0,338.0,347
+2020,19v2,zoning,NYC GIS Zoning Features,12825,64,195.08124756335283,190.0,321.0,333.0,342
+2020,20v1,administrative geography,Political and Administrative Districts,5844,325,368.83350444900753,368.0,401.0,407.0,409
+2020,20v1,building characteristics,Mass Appraisal System,5844,283,326.83350444900753,326.0,359.0,365.0,367
+2020,20v1,parcel geometry,Digital Tax Map,5844,278,321.83350444900753,321.0,354.0,360.0,362
+2020,20v1,zoning,NYC GIS Zoning Features,5844,276,319.83350444900753,319.0,352.0,358.0,360
+2021,20v1,administrative geography,Political and Administrative Districts,204,412,414.1029411764706,414.0,415.0,415.0,415
+2021,20v1,building characteristics,Mass Appraisal System,204,370,372.1029411764706,372.0,373.0,373.0,373
+2021,20v1,parcel geometry,Digital Tax Map,204,365,367.1029411764706,367.0,368.0,368.0,368
+2021,20v1,zoning,NYC GIS Zoning Features,204,363,365.1029411764706,365.0,366.0,366.0,366
+2021,21v1,administrative geography,Political and Administrative Districts,20020,143,278.0638361638362,276.0,385.0,398.0,409
+2021,21v1,building characteristics,Mass Appraisal System,20020,58,193.06383616383616,191.0,300.0,313.0,324
+2021,21v1,parcel geometry,Digital Tax Map,20020,69,204.06383616383616,202.0,311.0,324.0,335
+2021,21v1,zoning,NYC GIS Zoning Features,20020,63,198.06383616383616,196.0,305.0,318.0,329
+2022,21v1,administrative geography,Political and Administrative Districts,413,410,414.3462469733656,414.0,416.0,416.0,416
+2022,21v1,building characteristics,Mass Appraisal System,413,325,329.3462469733656,329.0,331.0,331.0,331
+2022,21v1,parcel geometry,Digital Tax Map,413,336,340.3462469733656,340.0,342.0,342.0,342
+2022,21v1,zoning,NYC GIS Zoning Features,413,330,334.3462469733656,334.0,336.0,336.0,336
+2022,21v2,administrative geography,Political and Administrative Districts,13181,236,328.11486230179804,328.0,402.0,408.0,420
+2022,21v2,building characteristics,Mass Appraisal System,13181,228,320.11486230179804,320.0,394.0,400.0,412
+2022,21v2,parcel geometry,Digital Tax Map,13181,218,310.11486230179804,310.0,384.0,390.0,402
+2022,21v2,zoning,NYC GIS Zoning Features,13181,223,315.11486230179804,315.0,389.0,395.0,407
+2022,22v1,administrative geography,Political and Administrative Districts,10393,141,220.47618589435197,218.0,294.0,302.0,312
+2022,22v1,assessment inputs,Property Tax System,10393,58,137.47618589435197,135.0,211.0,219.0,229
+2022,22v1,building characteristics,Mass Appraisal System,10393,76,155.47618589435197,153.0,229.0,237.0,247
+2022,22v1,landmark and historic districts,Historic Districts,10393,366,445.47618589435194,443.0,519.0,527.0,537
+2022,22v1,parcel geometry,Digital Tax Map,10393,75,154.47618589435197,152.0,228.0,236.0,246
+2022,22v1,zoning,NYC GIS Zoning Features,10393,74,153.47618589435197,151.0,227.0,235.0,245
