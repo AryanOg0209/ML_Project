@@ -242,6 +242,6 @@
   "split_manifest_sha256": null,
   "locked_config_sha256": null,
   "final_test_status": "SEALED",
-  "last_verified_commit": "0f72236",
+  "last_verified_commit": "e917fc0",
   "next_action": "Phase 02 COMPLETE. Awaiting explicit user instruction to proceed to Phase 03: Cleaning, feature registry, EDA and leakage audit."
 }
