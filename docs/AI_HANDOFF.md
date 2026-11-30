@@ -49,3 +49,7 @@ Phase 03 is complete. Start with [Phase 03 verification](../reports/phases/phase
 ## Latest handoff — Phase 04
 
 Phase 04 is complete. Start with the [split diagnostics](../reports/split_diagnostics.md) and [split verification](../reports/phase04/deterministic_verification.json). Use the frozen chronological unseen-parcel protocol, and label the auxiliary folds explicitly. Row-level manifests are under the ignored data/splits directory. Phase 05 requires explicit authorization.
+
+## Latest handoff - Phase 05
+
+Phase 05 passed its gate. Start with [Phase 05 evidence](../reports/phases/phase_05.md), [preprocessing decisions](../reports/preprocessing_decisions.md) and [verification](../reports/phase05/verification.json). The common benchmark uses training-only Box-Cox, fold median and a sparse-compatible one-hot preprocessing recipe. The ACRIS evidence is private local data distinguished by its checksum in the aggregate report. Use only eligible prior references within the fold and keep the 2023 and 2024 targets sealed.

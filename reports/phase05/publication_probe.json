@@ -1,0 +1,14 @@
+[
+  [
+    "2019_deeds_total",
+    "https://data.cityofnewyork.us/resource/bnx9-e6tj.json?%24where=doc_type%3D%27DEED%27+AND+recorded_datetime+between+%272019-01-01T00%3A00%3A00%27+and+%272019-12-31T23%3A59%3A59%27&%24select=count%28%2A%29",
+    503,
+    "{\"message\":\"Service unavailable\",\"errorCode\":\"service-unavailable\",\"data\":{}}"
+  ],
+  [
+    "2019_deeds_no_post_2019_modification",
+    "https://data.cityofnewyork.us/resource/bnx9-e6tj.json?%24where=doc_type%3D%27DEED%27+AND+recorded_datetime+between+%272019-01-01T00%3A00%3A00%27+and+%272019-12-31T23%3A59%3A59%27+AND+modified_date%3C%272020-01-01T00%3A00%3A00%27&%24select=count%28%2A%29",
+    200,
+    "[{\"count\":\"56159\"}]\n"
+  ]
+]

@@ -4,7 +4,7 @@ REQ-DATA-02,EDA & Preprocessing,2,At least 50 meaningful features available for 
 REQ-DATA-03,EDA & Preprocessing,2,Data from genuine registry or government agency,Topic7 p1,Phase 01-02,reports/source_manifest.csv,PASS,"NYC DOF sales, NYC DCP PLUTO and U.S. Census ACS inputs verified by SHA-256."
 REQ-DATA-04,EDA & Preprocessing,2,Exclusion of toy/small benchmark datasets as primary,Topic7 p1,Phase 00-01,docs/DECISIONS.md,PASS,DEC-001 isolates Ames prototype; DEC-006 ratifies NYC primary dataset
 REQ-TASK-01,EDA & Preprocessing,2,Explicit definition of hedonic point-in-time valuation,Topic7 p2,Phase 01,docs/PREDICTION_CONTRACT.md,PASS,Frozen and ratified in docs/PREDICTION_CONTRACT.md
-REQ-TASK-02,EDA & Preprocessing,2,Target transformation (log-price) justified and evaluated,Topic7 p2/p4,Phase 05,reports/target_transform.md,PENDING,Log1p established in legacy & prediction contract; comparison Phase 05
+REQ-TASK-02,EDA & Preprocessing,2,Target transformation (log-price) justified and evaluated,Topic7 p2/p4,Phase 05,reports/phase05/target_comparison.csv,PASS,"Raw, log1p and training-only Box-Cox compared in five matching expanding folds."
 REQ-LEAK-01,EDA & Preprocessing,2,Target leakage audit table of every feature group,Topic7 p3/p6,Phase 03,reports/phase03/feature_leakage_audit.csv,PASS,Individual and group audits with a frozen point-in-time roster
 REQ-LEAK-02,EDA & Preprocessing,2,Repeat sales and near-duplicate handling,Topic7 p3,Phase 03-04,reports/split_diagnostics.md,PASS,Earlier parcel overlap purged across roles and folds with known-property sensitivity separate
 REQ-SPLIT-01,EDA & Preprocessing,2,Chronological or walk-forward validation splits,Topic7 p3,Phase 01/04,reports/split_diagnostics.md,PASS,Frozen chronological protocol and five verified expanding windows
@@ -14,10 +14,10 @@ REQ-BASE-02,Model Benchmarking,5,Neighborhood-median price baseline,Topic7 p3/p6
 REQ-BASE-03,Model Benchmarking,5,Simple OLS linear model on core features,Topic7 p3/p6,Phase 06,reports/baselines.csv,PENDING,To be implemented in Phase 06
 REQ-BASE-04,Model Benchmarking,5,Regularized linear model (Ridge or Lasso),Topic7 p6,Phase 06-07,reports/cv_benchmark.csv,PENDING,Ridge benchmarked in legacy; to run on new data
 REQ-EDA-01,EDA & Preprocessing,2,Full EDA on distributions regions property types and time,Topic7 p5-6,Phase 03,reports/phases/phase_03.md,PASS,"Development numeric, categorical, spatial and temporal EDA"
-REQ-EDA-02,EDA & Preprocessing,2,Pattern of missingness & compare >= 2 imputation methods,Topic7 p4,Phase 03/05,reports/phase03/METHODS.md,IN_PROGRESS,Missingness analyzed; fitted imputation experiments deferred to Phase 05
+REQ-EDA-02,EDA & Preprocessing,2,Pattern of missingness & compare >= 2 imputation methods,Topic7 p4,Phase 03/05,reports/phase05/imputation_comparison.csv,PASS,"Median, mean, indicators and categorical mode compared. Masking and group median are separate artifacts."
 REQ-EDA-03,EDA & Preprocessing,2,Faulty records detection without deleting genuine luxury/distressed,Topic7 p4,Phase 03,reports/phase03/sequential_waterfall.csv,PASS,Deterministic rule exclusions and preservation of valid extremes
-REQ-EDA-04,EDA & Preprocessing,2,Multicollinearity diagnosis (correlation matrix & VIF),Topic7 p4,Phase 03/05,reports/phase03/vif_complete_cases.csv,IN_PROGRESS,"Complete-case VIF, rank and correlations produced; predictive comparisons deferred"
-REQ-EDA-05,EDA & Preprocessing,2,Categorical and spatial structure encoding,Topic7 p4,Phase 05,reports/encoding_study.md,PENDING,Target encoding / one-hot / spatial coordinates
+REQ-EDA-04,EDA & Preprocessing,2,Multicollinearity diagnosis (correlation matrix & VIF),Topic7 p4,Phase 03/05,reports/phase05/fold_collinearity.csv,PASS,"Training-only numeric VIF, rank and conditioning, with fold 5 correlation matrix."
+REQ-EDA-05,EDA & Preprocessing,2,Categorical and spatial structure encoding,Topic7 p4,Phase 05,reports/preprocessing_decisions.md,PASS,"Aligned one-hot, frequency, CatBoost native and strictly prior ACRIS zoning trials."
 REQ-MOD-01,Model Benchmarking,1,PCA fit on training only with and without comparison,Topic7 p6,Phase 07,reports/pca_sweep.csv,PENDING,Legacy evaluated PCA+Ridge; full comparison required
 REQ-MOD-02,Model Benchmarking,1,Decision Tree Regressor benchmarking,Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data
 REQ-MOD-03,Model Benchmarking,1,Random Forest Regressor benchmarking,Topic7 p6,Phase 07,reports/cv_benchmark.csv,PENDING,Legacy completed on Ames; to run on new data

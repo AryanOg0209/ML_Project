@@ -1,0 +1,11 @@
+{
+  "dollar": {
+    "rank_correlation": 0.38944024804648775,
+    "nominal_p_value": 2.9394534173247066e-231
+  },
+  "log1p": {
+    "rank_correlation": 0.06548097053046108,
+    "nominal_p_value": 1.5376196759989873e-07
+  },
+  "assumption": "Nominal Spearman tests treat observations as independent. Property, time and geography dependence can invalidate these p-values. Rank correlations remain descriptive."
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "fold_scheme": "expanding_primary",
+  "split_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+  "numeric_imputation": "median",
+  "scale_numeric": true,
+  "missing_indicators": false,
+  "categorical_imputation": "__MISSING__",
+  "nominal_encoder": "onehot",
+  "min_category_count": 10,
+  "unknown_category": "ignore",
+  "training_target": "boxcox",
+  "model_selection_metric": "rmsle",
+  "target_reporting_unit": "nominal USD",
+  "seed": 42,
+  "threads_per_estimator": 2
+}

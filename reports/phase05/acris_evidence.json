@@ -1,0 +1,11 @@
+{
+  "source": "NYC ACRIS master and legals",
+  "master": "https://data.cityofnewyork.us/resource/bnx9-e6tj.json",
+  "legals": "https://data.cityofnewyork.us/resource/8h5j-fqxa.json",
+  "date_bound": "Midnight after the later of recorded and modified. Full single-parcel DEED only.",
+  "matched_training_ids": 36717,
+  "candidate_training_ids_four_boroughs": 39879,
+  "ambiguous_master_document_ids_excluded": 121,
+  "sha256": "89b78df164d86497abd78aca77d063f6b7573b8130af14fa10e5d515811b3135",
+  "protected_targets_opened": false
+}

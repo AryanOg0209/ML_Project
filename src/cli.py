@@ -34,6 +34,8 @@ def parse_args():
             "split",
             "validate-splits",
             "eda",
+            "preprocess-study",
+            "target-study",
         ],
         help="Command to execute",
     )
@@ -235,6 +237,10 @@ def main():
         sys.exit(cmd_verify_phase(args))
     elif args.command == "verify-all":
         sys.exit(cmd_test(args))
+    elif args.command in {"preprocess-study", "target-study"}:
+        if not args.dry_run:
+            from src.phase05_study import run
+            run("preprocess" if args.command == "preprocess-study" else "target")
     elif args.command in {"split", "validate-splits", "eda"}:
         if args.dry_run:
             print("Dry run. No Phase 04 artifacts written.")

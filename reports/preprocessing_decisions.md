@@ -1,0 +1,29 @@
+# Phase 05 preprocessing decisions
+
+The controlled study used the five frozen expanding folds, with 34,201 scored development transactions per recipe. Each estimator, imputer, vocabulary, frequency map, numeric scaler and Box-Cox power was fitted on its own training fold. Only development labels for 2019 through 2022 were opened.
+
+## Common preprocessing
+
+Use numeric median imputation with scaling, explicit categorical missingness, sparse one-hot encoding where the estimator supports it, rare levels grouped below ten training observations, and all-zero coding for unseen levels. Leave structurally valid zero values as zero and keep missing source fields null until the fold transformer runs. PLUTO zoning is nominal and there is no defensible global code order. Coordinate values retain their continuous meaning. Static frequency encoding is available as a diagnostic, with a zero fallback for unseen levels.
+
+At log1p, compared with median, mean improved RMSLE from 0.39752 to 0.39745 for common-input CatBoost and from 0.43739 to 0.43713 for the tree. Ridge changed from 0.42297 to 0.42291. These changes are small relative to the model differences. Missingness indicators improved Ridge to 0.42279 and made little difference for the other screening models. Switching the categorical missing placeholder to mode had no observed scoring effect. Median gives a stable common reference under skew and matches the target experiment recipe. Frequency-only categorical inputs increased Ridge RMSLE to 0.42917. On this budget CatBoost native ranked below common one-hot at 0.39875 and used 104.8 versus 23.3 summed seconds for the equivalent median recipe. The native pipeline remains a separate experiment for Phase 07.
+
+The reconstruction CSV compares paired 5%, 10% and 20% uniform and cohort-weighted masks on observed values field by field. Weighting emphasizes later-quarter, Queens and other property-type records. Reconstruction on observed values leaves the true missingness mechanism unidentified. KNN and iterative imputation were optional and were not run. The system had approximately 2.17 GiB free at the start of monitoring while the screened workload reached a sampled 1.63 GiB working set. The prediction cache used about 42 MiB. Decisions use observed downstream scoring and subgroup diagnostics.
+
+## Target scale
+
+Use training-only Box-Cox and return original nominal USD for all valuations. Pooled CatBoost RMSLE was 0.39623 with Box-Cox, 0.39752 with log1p and 0.41820 with raw USD. The corresponding Ridge scores were 0.42250, 0.42297 and 1.15664. Box-Cox also gave the lowest USD MAE and RMSE among the evaluated transforms for both families. Raw Ridge produced 202 zero predictions under the nonnegative clipping rule. The fold residual outputs and price segment tables quantify remaining error scale and underprediction. Small log1p errors approximate dollar error divided by one plus actual price. Taking the inverse of an expected transformed value generally changes the estimand relative to the expected dollar price.
+
+Numeric VIF diagnostics use training medians only after dropping constants. In fold 1 the 49-column design had full rank with correlation condition number 742. Lot area VIF was 23.10 and building area VIF was 18.49. Collinearity makes individual OLS coefficients sensitive to the design. Ridge stabilizes the fitted problem with a penalty. Correlated inputs can share importance or lead trees to choose interchangeable split variables.
+
+Fold-local median imputation by borough and property type with minimum support of 20 changed pooled Ridge RMSLE from 0.422974 to 0.422970. Adding building area divided by positive lot area and lot frontage times depth improved it to 0.422646. The dependency graph contains only historical PLUTO geometry. Maintain the frozen feature set for the primary comparison and carry the interaction sensitivity to Phase 07. On the four folds with eligible earlier train-only OOF residuals, multiplying the log1p inverse by the smearing factor with the unit offset handled changed RMSLE from 0.41386 to 0.40940 and USD MAE from 267,650 to 253,249. This result applies to log1p Ridge. The common Box-Cox benchmark will use its uncorrected inverse.
+
+For the last fold with Box-Cox CatBoost, the rank association of fitted values and absolute errors was 0.389 in dollars and 0.065 on log1p. The nominal Spearman p-values assume independent observations. Dependence across properties, dates and neighborhoods limits inference.
+
+## Time-aware zoning comparison
+
+The official NYC ACRIS master and legal records established exact full-deed matches for 36,717 of 39,879 eligible training sales across the four covered boroughs. The bound is midnight after the later of the recording and modification dates. Eligible reference rows come only from the training fold and must precede the query sale day. The smoothed zoning price delta has a neutral fallback for unknown zones. The data are retrospective and incomplete, so the availability construction remains conservative. Staten Island is outside the covered boroughs and later corrections can remove otherwise usable matches.
+
+The historical zoning delta replaced zoning one-hot for Ridge on the same 34,201 cases. Eligible zone history existed for 34,180 cases. Pooled RMSLE was 0.42521 with historical zoning and 0.42297 with one-hot. USD MAE was 273,862 versus 266,335. Retain one-hot for the common feature pipeline. Carry only the verified dated reference source to the historical baseline experiment.
+
+Official sources include the [ACRIS Real Property Master](https://data.cityofnewyork.us/City-Government/ACRIS-Real-Property-Master/bnx9-e6tj), [ACRIS Real Property Legals](https://data.cityofnewyork.us/City-Government/ACRIS-Real-Property-Legals/8h5j-fqxa), and [NYC DOF recording guidance](https://www.nyc.gov/site/finance/taxes/property-recording-property-related-documents.page).

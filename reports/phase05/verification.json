@@ -1,0 +1,50 @@
+{
+  "dataset_split_verification": {
+    "sha256": {
+      "manifest.parquet": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+      "folds.parquet": "4f00b24fd4e39c3c9d70153663e74f75e61d6948591f94162bc526613757e4ea",
+      "fold_purges.parquet": "11a8a54a0f1c3d45fb87f487e7b1035cbacd94ba8e639c29c4efd6879b69e0ed"
+    },
+    "dataset_sha256": "7226186ec7ed5e057e076a779bc1abf1fe746ee9ac99d55024da6251ad4203ea",
+    "config_sha256": "c8aae3e2d04fcd4d2c8c42b7108e1524f52f9c391af8448f0e335e93f6e1518d",
+    "primary_role_counts": {
+      "calibration": 17377,
+      "final": 10373,
+      "train": 50906,
+      "validation": 22393
+    },
+    "folds": 40,
+    "protected_targets_opened": false
+  },
+  "development_source_rows": 77935,
+  "active_development_rows": 73299,
+  "feature_count": 59,
+  "completed_fold_trials": {
+    "imputation_comparison": 70,
+    "encoding_comparison": 70,
+    "target_comparison": 30,
+    "historical_target_encoding": 10,
+    "supplemental_comparison": 19
+  },
+  "preprocessing_config_sha256": "72e26fcfb6724b8b9acb48e1da29ab57b5940da2446f3f0379d2effa067a16ef",
+  "protected_targets_opened": false,
+  "report_sha256": {
+    "acris_evidence.json": "f3dcd01a9b3c8af6ee8a6a2110fd5952f108bdf58d71719db1c12b79bb603c2e",
+    "encoding_comparison.csv": "1b6a666511e13d9aeadfe518ded6ac02c514983df68fd283698fd015c3389214",
+    "fold_collinearity.csv": "cf090b4a9716f286498830b215088234bd81b0aa6e100aa6d5fdbf0e68940518",
+    "historical_target_encoding.csv": "404ce28399107f5dc1ebecfbffce40cfa0a5b76385cbb6f1292bd1d5e4f7c359",
+    "imputation_comparison.csv": "1b6a666511e13d9aeadfe518ded6ac02c514983df68fd283698fd015c3389214",
+    "masking_reconstruction.csv": "6037407f70887dd7a4d62adf8197486d8a3670a0fc4249bf0e0e695982e8f0dd",
+    "preprocess_by_price_segment.csv": "2980940a378ca177b767311b4bc90d0576d431813b4ffb122c756be01c6ea40e",
+    "preprocessing_pooled.csv": "c7bdb5009c56a30cf51f89d33153fba12913774716d7bf38607696967141db17",
+    "publication_probe.json": "96fff24264cb754f897a61658784975a8cc6ff11a1e2f0d14a5a5f655cf2aaa2",
+    "residual_diagnostic.json": "cbc1ad403244858dd04281240e148d7b51e8f553ca885473a447f0f155f3de41",
+    "resources.json": "91a643286e73be3105134d4de1aa868a358ab19908dff8569196a3ce543b53ff",
+    "supplemental_comparison.csv": "b8a6ad18a7eb7776c4ff8270176c15451be577f1a1addafeb52aad1a0254b072",
+    "target_by_price_segment.csv": "a3dc9f6a49e89ccc115cbc553931c3caaf310ce575f1d75a923d11a242f365f4",
+    "target_comparison.csv": "0d087f3639a990dd5855889e5becd9b838243873203813c1b36fd563cc1b08ff",
+    "target_pooled.csv": "f87aad6067065898cf250a76696ea416e7a0f437e84f148c35e11cadde9a0e82",
+    "target_residuals.png": "59e7c2d7d44990d98d5dacf53d48ed6e87fa39cf49779786f9146ab16472fad5",
+    "training_numeric_correlation_fold5.csv": "38bb88db5cb7b19a6fd16cfbb939a445e38f2ce205a87024b485ed0fc3a8b57b"
+  }
+}
