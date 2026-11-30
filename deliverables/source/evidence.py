@@ -1,4 +1,4 @@
-"""Values, tables and greyscale figures for the report and slides, read from saved results.
+"""Values, tables and colour figures for the report and slides, read from saved results.
 
 Nothing is refitted. Only the price histogram reads row-level data, and it is limited to 2019-2022.
 """
@@ -281,7 +281,6 @@ def figures():
         fig.tight_layout(pad=0.3, w_pad=1)
         fig.savefig(FIG / f"{name}.png", dpi=300, facecolor="white")
         plt.close(fig)
-        Image.open(FIG / f"{name}.png").convert("L").save(FIG / f"{name}.png", dpi=(300, 300))
 
     base = ROOT / "data/processed/nyc/phase03/verified_v1"
     prices = pd.concat([pd.read_parquet(base / ("train" if y < 2022 else "validation") / f"{y}_targets.parquet",
@@ -294,13 +293,13 @@ def figures():
     boro = facts.merge(roles, on="transaction_id", validate="one_to_one").groupby("borough_name").sale_price.median() / 1e6
     boro = boro.sort_values()
     fig, ax = plt.subplots(1, 3, figsize=(6.9, 1.7), gridspec_kw={"width_ratios": [1, 1.1, 1]})
-    ax[0].hist(np.log10(prices), bins=70, color="0.6", edgecolor="0.3", linewidth=0.2)
-    ax[0].axvline(np.log10(prices.median()), color="black", ls="--", lw=1)
+    ax[0].hist(np.log10(prices), bins=70, color="#4C9AC7", edgecolor="#2B6C94", linewidth=0.2)
+    ax[0].axvline(np.log10(prices.median()), color="#D1495B", ls="--", lw=1.3)
     ax[0].set(xlabel="log10 sale price (USD)", ylabel="Sales", title="(a) Sale prices")
-    ax[1].plot(range(len(q)), q["median"] / 1000, "k-o", ms=3, lw=1)
+    ax[1].plot(range(len(q)), q["median"] / 1000, "-o", color="#E07A1F", ms=3.5, lw=1.5)
     ax[1].set_xticks(range(0, len(q), 4), [str(a) for a in q.sale_year[::4]])
     ax[1].set(ylabel="Median price ($ thousands)", title="(b) Median by quarter")
-    ax[2].barh([x.replace("_", " ").title() for x in boro.index], boro, color="0.6", edgecolor="black", lw=.5)
+    ax[2].barh([x.replace("_", " ").title() for x in boro.index], boro, color=["#2A9D8F", "#4C9AC7", "#8E6BBF", "#E9A23B", "#D1495B"])
     for i, value in enumerate(boro):
         ax[2].text(value + .08, i, f"{value:.2f}", va="center", fontsize=8)
     ax[2].set(xlabel="Median ($ millions)", title="(c) Median by borough", xlim=(0, boro.max() * 1.2))
@@ -310,33 +309,33 @@ def figures():
     conds = {"minus_size_and_units": "Size", "minus_location_coords": "Location", "minus_acs_tract_context": "Census",
              "minus_location_and_acs": "Location\n+ Census", "minus_zoning": "Zoning", "minus_engineered_ratios": "Area\nratios"}
     fig, ax = plt.subplots(1, 2, figsize=(6.7, 1.9), gridspec_kw={"width_ratios": [1.5, 1]})
-    for i, (m, hatch, shade) in enumerate((("ridge", "///", "white"), ("lightgbm", "", "0.65"), ("gbm", "", "0.15"))):
+    for i, (m, hatch, shade) in enumerate((("ridge", "", "#E9A23B"), ("lightgbm", "", "#2A9D8F"), ("gbm", "", "#2F5D9B"))):
         ax[0].bar(np.arange(len(conds)) + (i - 1) * .27, [a[m, c] - a[m, "full_59"] for c in conds], .27,
-                  hatch=hatch, color=shade, edgecolor="black", lw=.5, label=NAMES[m])
+                  hatch=hatch, color=shade, edgecolor="white", lw=.4, label=NAMES[m])
     ax[0].axhline(0, color="black", lw=.6)
     ax[0].set_xticks(range(len(conds)), conds.values())
     ax[0].set(ylabel="Change in 2022 RMSLE", title="(a) Error after removing a feature group")
     ax[0].set_ylim(-.003, .062)
     ax[0].legend(frameon=False, fontsize=8, ncol=3, loc="upper center", columnspacing=1, handlelength=1.6)
     fs = csv("feature_selection.csv").query("partition == 'independent_2022' and tuned_for_subset == False")
-    for m, ls, mk in (("ridge", ":", "s"), ("lightgbm", "--", "^"), ("gbm", "-", "o")):
+    for m, ls, mk, tone in (("ridge", ":", "s", "#E9A23B"), ("lightgbm", "--", "^", "#2A9D8F"), ("gbm", "-", "o", "#2F5D9B")):
         part = fs[fs.model.eq(m)].drop_duplicates("k").sort_values("k")
-        ax[1].plot(part.k, part.rmsle, color="black", ls=ls, marker=mk, ms=3.5, mfc="white", lw=1, label=NAMES[m])
+        ax[1].plot(part.k, part.rmsle, color=tone, ls=ls, marker=mk, ms=4, lw=1.5, label=NAMES[m])
     ax[1].set(xlabel="Number of features kept", ylabel="2022 RMSLE", title="(b) Feature selection")
     ax[1].legend(frameon=False, fontsize=8)
     save(fig, "ablation")
 
     ro = csv("robustness.csv").astype({"perturbation_level": str})
     fig, ax = plt.subplots(1, 2, figsize=(6.7, 1.7))
-    style = (("huber_log_stack_top5", "Five-model stack", "-", "o"), ("gbm", "Gradient Boosting", "--", "^"),
-             ("catboost", "CatBoost", "-.", "D"), ("ridge", "Ridge", ":", "s"))
+    style = (("huber_log_stack_top5", "Five-model stack", "-", "o", "#D1495B"), ("gbm", "Gradient Boosting", "--", "^", "#2F5D9B"),
+             ("catboost", "CatBoost", "-.", "D", "#8E6BBF"), ("ridge", "Ridge", ":", "s", "#E9A23B"))
     for j, (kind, title) in enumerate((("random_missingness", "(a) Random missing values"), ("numeric_noise", "(b) Numeric noise"))):
-        for m, label, ls, mk in style:
+        for m, label, ls, mk, tone in style:
             part = ro[ro.perturbation_kind.eq(kind) & ro.model.eq(m)].copy()
             part["x"] = part.perturbation_level.astype(float) * 100
             clean = ro[ro.perturbation_kind.eq("clean") & ro.model.eq(m)].rmsle.iloc[0]
             part = part.sort_values("x")
-            ax[j].plot([0, *part.x], [clean, *part.rmsle], color="black", ls=ls, marker=mk, ms=3.5, mfc="white", lw=1, label=label)
+            ax[j].plot([0, *part.x], [clean, *part.rmsle], color=tone, ls=ls, marker=mk, ms=4, lw=1.5, label=label)
         ax[j].set(xlabel="Level (%)", ylabel="2022 RMSLE", title=title)
     ax[1].set_yscale("log")
     ax[1].set_yticks([.5, 1, 2], ["0.5", "1", "2"])
@@ -344,8 +343,8 @@ def figures():
     ax[0].set_ylim(.425, .585)
     ax[0].legend(frameon=False, fontsize=7.5, ncol=2, loc="upper center", columnspacing=1)
     save(fig, "robustness")
-    Image.open(R / "phase12/figures/observed_vs_predicted.png").convert("L").save(FIG / "observed_predicted.png", dpi=(200, 200))
-    Image.open(R / "phase12/figures/quarterly_residuals.png").convert("L").save(FIG / "quarterly.png", dpi=(200, 200))
+    Image.open(R / "phase12/figures/observed_vs_predicted.png").convert("RGB").save(FIG / "observed_predicted.png", dpi=(200, 200))
+    Image.open(R / "phase12/figures/quarterly_residuals.png").convert("RGB").save(FIG / "quarterly.png", dpi=(200, 200))
 
 
 if __name__ == "__main__":

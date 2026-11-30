@@ -6,7 +6,7 @@
 
 | Check | Result |
 |---|---|
-| Report | Eight A4 pages in Times New Roman. Every rendered page is greyscale and was inspected |
+| Report | Eight A4 pages in Times New Roman. Figures are in colour, as requested by the team |
 | Report details | Names, roll numbers, PID 7, Nexus, GitHub link, and captions checked. The reference list and citations were removed at the team's request |
 | Report values | Values inserted from saved results appear in the PDF and Word files. Other fixed facts were checked separately |
 | Fresh setup, Python 3.14 | All packages installed and all 10 app data files verified |

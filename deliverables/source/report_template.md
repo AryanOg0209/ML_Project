@@ -151,7 +151,7 @@ Figure 1 shows why the target needed transformation and why time matters. Figure
 
 </div>
 
-<p class="caption"><b>Figure 3.</b> Original 2024 results in greyscale. Left: actual and predicted prices; shade shows the number of sales. Right: median estimate minus sale price by quarter.</p>
+<p class="caption"><b>Figure 3.</b> 2024 test results. Left: actual and predicted prices; colour shows the number of sales. Right: median estimate minus sale price by quarter.</p>
 
 ## 7. Additional Analysis: Robustness, Errors and Efficiency
 
@@ -213,7 +213,7 @@ The working web application uses the saved final models through a FastAPI servic
 
 ![](figures/app.png)
 
-<p class="caption"><b>Figure 5.</b> Estimate page in the CasaCast application, shown in greyscale.</p>
+<p class="caption"><b>Figure 5.</b> Estimate page in the CasaCast application.</p>
 
 ## 9. Discussion, Limitations and Conclusion
 
