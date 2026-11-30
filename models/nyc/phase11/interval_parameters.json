@@ -1,0 +1,48 @@
+{
+  "full": {
+    "rows": 17377,
+    "coverage": 0.8,
+    "global": 0.2988359748631346,
+    "adaptive": 1.7604965622859015,
+    "borough": {
+      "bronx": 0.2844899855916996,
+      "brooklyn": 0.3664385852852732,
+      "queens": 0.2804235307689833,
+      "staten_island": 0.22184339434190115
+    },
+    "borough_rows": {
+      "bronx": 1882,
+      "brooklyn": 4940,
+      "manhattan": 174,
+      "queens": 6980,
+      "staten_island": 3401
+    },
+    "signed_empirical": [
+      -0.40405211930705326,
+      0.21111694736690967
+    ]
+  },
+  "limited": {
+    "rows": 17377,
+    "coverage": 0.8,
+    "global": 0.31213865618897607,
+    "adaptive": 2.6011554682414673,
+    "borough": {
+      "bronx": 0.28971711104546394,
+      "brooklyn": 0.392497883101143,
+      "queens": 0.29400397661669153,
+      "staten_island": 0.2511910089426088
+    },
+    "borough_rows": {
+      "bronx": 1882,
+      "brooklyn": 4940,
+      "manhattan": 174,
+      "queens": 6980,
+      "staten_island": 3401
+    },
+    "signed_empirical": [
+      -0.33690413615142667,
+      0.29693567767847245
+    ]
+  }
+}

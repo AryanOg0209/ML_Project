@@ -1,0 +1,8 @@
+{
+  "rows": 22393,
+  "rmsle": 0.4319153861917607,
+  "expected_rounded_rmsle": 0.431915,
+  "sha256": "42eae328dceb1c52f0b5aeaea0f8717697bbb251ae614e843d85f053295d7c11",
+  "original_forecast_cache_verified": false,
+  "final_targets_opened": false
+}

@@ -1,0 +1,18 @@
+{
+  "version": "nyc-phase11-v1",
+  "checkpoints": ["50ea1b2", "70b6e57"],
+  "coverage": 0.8,
+  "minimum_segment_rows": 300,
+  "practical_gap_fraction": 0.1,
+  "adaptive_floor": 0.12,
+  "recency_half_life_days": 365,
+  "near_tie_rmsle": 0.001,
+  "geometry_ratio_bounds": [0.2, 5.0],
+  "limited_fields": ["lotarea", "bldgarea", "unitsres", "yearbuilt", "numfloors", "latitude", "longitude"],
+  "minimum_valuation_date": "2019-01-01",
+  "maximum_valuation_date": "2024-12-31",
+  "prospective_calibration_check_start": "2023-10-01",
+  "comparable_radius_km": 1.2,
+  "comparable_max_age_days": 1095,
+  "minimum_comparables": 5
+}

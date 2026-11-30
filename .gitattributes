@@ -1,0 +1,9 @@
+# Evidence hashed byte for byte in the Phase 09 and 10 verification manifests.
+configs/phase09_analysis.json text eol=lf
+configs/phase10_analysis.json text eol=lf
+reports/phase09/analysis_*.md text eol=lf
+reports/phase10/analysis_*.md text eol=lf
+reports/phases/phase_09.md text eol=lf
+reports/phases/phase_10.md text eol=lf
+reports/interpret_summary.md text eol=lf
+reports/viz_summary.md text eol=lf

@@ -1,0 +1,5 @@
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_phase08.py::test_phase08_persisted_deliverables_hashes_and_roundtrip
+1 failed, 214 passed, 3 warnings, 15 subtests passed in 39.49s

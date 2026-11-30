@@ -1,0 +1,16 @@
+[
+  {
+    "segment": "low_25k_or_less",
+    "screened_scope": "NYC DOF 1\u20133 family",
+    "reviewed": 9,
+    "sufficient_public_comparables": 9,
+    "median_observed_to_comparable_median": 0.021238938053097345
+  },
+  {
+    "segment": "luxury_over_2m",
+    "screened_scope": "NYC DOF 1\u20133 family",
+    "reviewed": 20,
+    "sufficient_public_comparables": 18,
+    "median_observed_to_comparable_median": 2.293379951084191
+  }
+]

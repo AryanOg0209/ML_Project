@@ -1,0 +1,12 @@
+{
+  "predictor_lock_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+  "parameters_sha256": "0390b2ac27fb18acd5b67b1499ad72f6450ad512703d375f9666581c16b25beb",
+  "calibration_access_utc": "2026-11-30T16:22:11.064148+00:00",
+  "calibration_rows": 17377,
+  "calibration_id_sha256": "47402d28fa7992c22b0e01569f8d69a6fafaca4e6e053d750c4230b16fa359ad",
+  "prospective_fit_rows": 13016,
+  "prospective_eval_rows": 4361,
+  "diagnostics_sha256": "08ed053f0cf9dd463e98ee5221e8232bfdbda3ee1c0b8e368a009c71c41b717b",
+  "final_targets_opened": false,
+  "point_correction": "none"
+}

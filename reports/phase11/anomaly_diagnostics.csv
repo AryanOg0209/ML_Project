@@ -1,0 +1,13 @@
+period,mode,sample,segment,rows,potentially_above,potentially_below,review_required,median_gap_usd,median_gap_percent
+2023_q4,full,observed_sale,overall,4361,211,544,201,-6672.784888850059,-0.8365066630539703
+2023_q4,full,observed_sale,low_25k_or_less,9,0,9,0,-706849.021700777,-98.24591695163411
+2023_q4,full,observed_sale,luxury_over_2m,205,68,4,59,597152.8276324039,25.037250636700243
+development_synthetic,full,synthetic_low,overall,6412,0,6412,0,-485350.28052938846,-60.0
+development_synthetic,full,synthetic_high,overall,6412,6412,0,0,606687.8506617355,75.0
+development_synthetic,full,synthetic_no_gap,overall,6412,0,0,0,0.0,0.0
+2023_q4,limited,observed_sale,overall,4361,411,427,37,55420.69191147352,7.166945677138241
+2023_q4,limited,observed_sale,low_25k_or_less,9,0,9,0,-659926.2616194317,-97.98771476832769
+2023_q4,limited,observed_sale,luxury_over_2m,205,111,5,16,797173.5786552955,41.150318860605786
+development_synthetic,limited,synthetic_low,overall,6412,0,6412,0,-458596.06391388795,-60.0
+development_synthetic,limited,synthetic_high,overall,6412,6412,0,0,573245.0798923599,75.0
+development_synthetic,limited,synthetic_no_gap,overall,6412,0,0,0,0.0,0.0

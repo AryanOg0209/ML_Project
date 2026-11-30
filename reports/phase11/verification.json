@@ -1,0 +1,42 @@
+{
+  "phase": "11",
+  "prerequisite_checkpoints": {
+    "09": "50ea1b2e8a60781ad5d4b8cc82ed6818e7897228",
+    "10": "70b6e573e285487f65d4197a83dc28801ebf4e29"
+  },
+  "T19": "PASS",
+  "T20": "PASS",
+  "predictor_lock_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+  "nominal_coverage": 0.8,
+  "observed_2023_q4_coverage": {
+    "full": 0.8085301536344875,
+    "limited": 0.804861270350837
+  },
+  "training_rows": 73299,
+  "calibration_rows": 17377,
+  "calibration_target_access": "Authorized 2023 only, after verifying the frozen predictor lock",
+  "final_targets_opened": false,
+  "phase12_started": false,
+  "full_suite": "1 failed, 214 passed, 3 warnings, 15 subtests passed in 39.49s",
+  "full_suite_notes": "The full regression suite has one historical Phase 08 test blocked by missing ignored forecast caches. Phase 08's committed outputs and the previously approved verification remain available.",
+  "aggregate_artifact_canonical_sha256": {
+    "reports/selection_lock.json": "037ab0fd0edc98c35f8b8dbeaa16e35fe9e7692e20249e0c9167d269cf15ad1b",
+    "docs/INFERENCE_CONTRACT.md": "5b656760143e8a4c1f0309c45be0c3f44b2e29264ccf2958fed010875d6b8a05",
+    "reports/calibration_report.md": "1dadc4dbca7d9854f9a1847dabcaf4a35600414dbedccb52b39eaf89068ced47",
+    "reports/limited_input_study.csv": "8888f30729d05be27477116493f2f092e4e5007657e3e17b307372637c9be1a4",
+    "reports/anomaly_validation.md": "b048ecb6f5d6274f99beda066cf8f24abccbcecaf8def257ed4e7e5405556739",
+    "reports/comparables_study.md": "8b88f9d8b31fb66f47e761a8b5d98d637da2d73cbff58df0a0f46f9b3e28a279",
+    "reports/phase11/anomaly_diagnostics.csv": "f7a36663b51f51c6f1b8abd225129ff9d794de9214e6ea31f036a716e8a3bdf7",
+    "reports/phase11/calibration_binding.json": "a2896dea432305506d9390d5fa19c97a72f0b0a9652eb6090b2ec093b993ae0b",
+    "reports/phase11/calibration_diagnostics.csv": "32782630aac8521d0ed7101178274512ec6791d2b49d347cce86fc706c426ef2",
+    "reports/phase11/candidate_comparison.csv": "cbc60fea2557d3a8055e7c43fdb1e189837012df2dade0c8524cbe7020b4a6c8",
+    "reports/phase11/comparable_distances.csv": "5caa51f4d93ea8dceb25456aa035602890f721a0fe19a8d00603c60ecde7927b",
+    "reports/phase11/development_interval_simulation.csv": "efaf2a41908b862380c10817b1a2d765351ca12c97ad3934f0db071fd4f6af9d",
+    "reports/phase11/final_candidate_registry.json": "1f687a70e9e2c1524e1b53562e045d3b988091ce14e8d5bbf026805710475138",
+    "reports/phase11/gate_tests.txt": "8e5ba3a563d7b4cf82f240d0afd5dd79a0444375280a2a0536a88519ae1369e1",
+    "reports/phase11/phase08_served_replay.json": "f9544bf32c86f643ece16bfd5627176dfeaae127ba2f2851e66e21e1bbc5023a",
+    "reports/phase11/prerequisites.json": "6eb367f003c2c3df4fba5db069cd7aedd9830b6c71025718b259c4f883937ae0",
+    "reports/phase11/regression_tests.txt": "7a34a38ec80134812eee783554503fb434165a441387d8a00f69559151250f52",
+    "reports/phase11/tail_context_review.json": "bc7e414c957d86a6ecfcec64d993c4cf9c62b21408a758c22f726def64e93f00"
+  }
+}

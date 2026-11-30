@@ -73,7 +73,7 @@ def resolve(sales, deeds, legals):
     return candidates[["transaction_id","available_at","document_id","recorded","modified"]].sort_values("transaction_id")
 
 
-def run(out):
+def run(out, report_path=Path("reports/phase05/acris_evidence.json")):
     CACHE.mkdir(parents=True,exist_ok=True)
     verify(SPLITS)
     population = pd.read_parquet(SPLITS/"manifest.parquet",columns=["transaction_id","role","purge_reason"])
@@ -114,11 +114,13 @@ def run(out):
               "matched_training_ids":len(evidence),"candidate_training_ids_four_boroughs":len(sales),
               "ambiguous_master_document_ids_excluded":ambiguous,
               "sha256":digest(out),"protected_targets_opened":False}
-    Path("reports/phase05/acris_evidence.json").write_text(json.dumps(report,indent=2),encoding="utf8")
+    report_path.write_text(json.dumps(report,indent=2),encoding="utf8")
     print(json.dumps(report,indent=2),flush=True)
 
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,default=Path("data/processed/nyc/acris/reference.parquet"))
-    run(parser.parse_args().output)
+    parser.add_argument("--report",type=Path,default=Path("reports/phase05/acris_evidence.json"))
+    args = parser.parse_args()
+    run(args.output, args.report)

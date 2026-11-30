@@ -1,0 +1,42 @@
+{
+  "predictor_lock_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+  "primary": "geometry_acs_reduced_no_lightgbm",
+  "secondary": "limited_gbm",
+  "models": {
+    "models/nyc/phase11/full_ridge.joblib": "7c19dadfd003f9e1e7b3972d71e2424550fc0c349d89ab55bc83a19fa1fee5b8",
+    "models/nyc/phase11/full_pca_ridge.joblib": "1e1dc18f8f89bc63799dd778b7d05328214125de2cbedc6805e961ee350dd845",
+    "models/nyc/phase11/full_tree.joblib": "f7e235377f502688de17bd6e6aa771be4f3dce9d8be0e977ba972d17bd037d27",
+    "models/nyc/phase11/full_forest.joblib": "a441fed3e1a0ed9621f5613637e9d9c0f3a0fcf29e4d779cfee8e0378aec10c4",
+    "models/nyc/phase11/full_adaboost.joblib": "009877a844a9327728479f258282084147b3187157fb8b8306e3e70b27f90ab7",
+    "models/nyc/phase11/full_gbm.joblib": "5a03d747daa91ce87fa62a88159abb39726f14cb97c3aad03198bf837b058b43",
+    "models/nyc/phase11/full_xgboost.joblib": "44cb22ee8309f7adf5caa4de0307a2305c19d7ee1cc5300cc8cc33a04d548b38",
+    "models/nyc/phase11/full_lightgbm.joblib": "34da31e122e18e3cc56a30da81a083bc13557bc530ae710fa49056b97711d679",
+    "models/nyc/phase11/full_catboost.joblib": "27c1f377a74624b18ad696d9fc71af6c9cb8990760642f490a883b57622a3bdf",
+    "models/nyc/phase11/geometry_gbm.joblib": "a206040ca92fc1550fab38a3201e78e19db5cd420893f6e77ab2d4955a2e9d54",
+    "models/nyc/phase11/geometry_xgboost.joblib": "1eecacc54980c957a855a5c12ba19bb597e87af47ff695f1cb3fa31aae92d060",
+    "models/nyc/phase11/geometry_forest.joblib": "1c1d55ef05feba77dfd2e1bf8c6ca4b59e9dad215a769fd2aea44a852e64bada",
+    "models/nyc/phase11/geometry_catboost.joblib": "5576d453735a4afe37c9cb786628389dd4c84255f9cef96d5643bcd3c0e6b665",
+    "models/nyc/phase11/limited_gbm.joblib": "97dd451692e1161a478ec5e23eff9dbf5f6d067f391f6edbfafc91f1feea0f2f",
+    "models/nyc/phase11/fitted_policy.json": "afd12e29a591bf7026274cb04a9fb99c1c145b6250a2084bd5cf31d7785378be",
+    "data/processed/nyc/phase11/comparable_reference.parquet": "e5a0583bae72fac61cd343192bcf80744dc2be81e553708a4284cf34d071911c"
+  },
+  "point_comparison": "reports/phase11/candidate_comparison.csv",
+  "calibration": {
+    "predictor_lock_sha256": "2ed5ee8d82b8e2863a30a224fdbb30d3a0d474023d036c979a84b2a852e7e41c",
+    "parameters_sha256": "0390b2ac27fb18acd5b67b1499ad72f6450ad512703d375f9666581c16b25beb",
+    "calibration_access_utc": "2026-11-30T16:22:11.064148+00:00",
+    "calibration_rows": 17377,
+    "calibration_id_sha256": "47402d28fa7992c22b0e01569f8d69a6fafaca4e6e053d750c4230b16fa359ad",
+    "prospective_fit_rows": 13016,
+    "prospective_eval_rows": 4361,
+    "diagnostics_sha256": "08ed053f0cf9dd463e98ee5221e8232bfdbda3ee1c0b8e368a009c71c41b717b",
+    "final_targets_opened": false,
+    "point_correction": "none"
+  },
+  "comparison_roles": [
+    "train",
+    "validation"
+  ],
+  "calibration_role": "2023 only",
+  "final_targets_opened": false
+}

@@ -50,6 +50,10 @@ def parse_args():
             "learning-curve",
             "analysis-robustness",
             "analysis-interpret",
+            "lock-models",
+            "fit-final-development",
+            "calibrate",
+            "inference-smoke",
         ],
         help="Command to execute",
     )
@@ -310,6 +314,16 @@ def main():
                 from src.phase10_interpret import run_interpretability_analysis
                 res = run_interpretability_analysis(args.profile)
         print(json.dumps(res, indent=2))
+    elif args.command in {"lock-models", "fit-final-development", "calibrate", "inference-smoke"}:
+        if args.dry_run:
+            return
+        from threadpoolctl import threadpool_limits
+        from src.phase11_training import compare, fit_final
+        from src.phase11_inference import smoke
+        from src.phase11_calibrate import calibrate
+        with threadpool_limits(limits=2):
+            {"lock-models": compare, "fit-final-development": fit_final,
+             "calibrate": calibrate, "inference-smoke": smoke}[args.command]()
     elif args.command in {"baseline", "evaluate"}:
         if not args.dry_run:
             from src.phase06_baseline import evaluate, run_baseline

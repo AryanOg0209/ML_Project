@@ -1,0 +1,17 @@
+{
+  "09": {
+    "commit": "50ea1b2e8a60781ad5d4b8cc82ed6818e7897228",
+    "verified_artifacts": 42,
+    "calibration_and_final_targets_closed": true
+  },
+  "10": {
+    "commit": "70b6e573e285487f65d4197a83dc28801ebf4e29",
+    "verified_artifacts": 35,
+    "calibration_and_final_targets_closed": true
+  },
+  "reproduced_strict_split_hashes": {
+    "manifest.parquet": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+    "folds.parquet": "4f00b24fd4e39c3c9d70153663e74f75e61d6948591f94162bc526613757e4ea",
+    "fold_purges.parquet": "11a8a54a0f1c3d45fb87f487e7b1035cbacd94ba8e639c29c4efd6879b69e0ed"
+  }
+}
