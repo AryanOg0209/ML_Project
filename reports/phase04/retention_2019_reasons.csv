@@ -1,0 +1,13 @@
+release_id,primary_reason,rows
+18v1,invalid_bldgarea,65
+18v1,invalid_lotarea,127
+18v1,invalid_unitsres,85
+18v1,invalid_yearbuilt,41
+18v1,invalid_zoning,26
+18v1,missing_or_stale_core,13478
+18v2.1,invalid_bldgarea,35
+18v2.1,invalid_lotarea,61
+18v2.1,invalid_unitsres,52
+18v2.1,invalid_yearbuilt,12
+18v2.1,invalid_zoning,13
+18v2.1,retained,9515

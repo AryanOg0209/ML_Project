@@ -1,6 +1,6 @@
 {
   "plan_version": "1.0",
-  "active_phase": "03",
+  "active_phase": "04",
   "phases": {
     "00": {
       "name": "Repository audit and reproducibility harness",
@@ -192,11 +192,50 @@
     },
     "04": {
       "name": "Temporal, spatial and grouped validation",
-      "status": "NOT_STARTED",
-      "completed_tasks": [],
-      "tests": [],
-      "artifacts": [],
-      "blockers": []
+      "status": "COMPLETE",
+      "completed_tasks": [
+        "Verified Phase 03 checkpoint and all partition hashes",
+        "Froze chronological unseen-parcel roles and five expanding tuning windows",
+        "Reproduced three split manifests byte for byte across 40 named fold scenarios",
+        "Analyzed ratio trade-offs and 2019 source-retention bias and registered modelling sensitivities",
+        "Tested fold-only fitting and past-publication reference guards. Protected target stores remained closed."
+      ],
+      "tests": [
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
+          "scope": "pre-change",
+          "exit_code": 0,
+          "passed": 144,
+          "subtests_passed": 15,
+          "seconds": 6.27
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
+          "scope": "Phase 04 including fold and access safeguards",
+          "exit_code": 0,
+          "passed": 151,
+          "subtests_passed": 15,
+          "seconds": 8.06
+        },
+        {
+          "command": ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider",
+          "exit_code": 0,
+          "passed": 151,
+          "subtests_passed": 15,
+          "seconds": 6.08,
+          "scope": "final checkpoint"
+        }
+      ],
+      "artifacts": [
+        "configs/phase04_splits.json",
+        "reports/split_diagnostics.md",
+        "reports/phase04/deterministic_verification.json",
+        "reports/phases/phase_04.md",
+        "data/splits/phase04/verified/manifest.parquet"
+      ],
+      "blockers": [],
+      "dataset_sha256": "7226186ec7ed5e057e076a779bc1abf1fe746ee9ac99d55024da6251ad4203ea",
+      "config_sha256": "c8aae3e2d04fcd4d2c8c42b7108e1524f52f9c391af8448f0e335e93f6e1518d"
     },
     "05": {
       "name": "Preprocessing, encoding and target experiments",
@@ -450,11 +489,11 @@
   "dataset_sha256": "913a447814b7e8011f074d2fe9ae8080f339cf018a3ef1c099d300eb0e2aeeb1",
   "dataset_compliance": "PASS: 106270 persisted unique real transactions and 59 eligible modelling features verified in Phase 03.",
   "historical_development_replay_sha256": "7ab42da4dfa1a823ac3de6ce8c926961bdb7e7832cf3445ffe725e3a4b3f6761",
-  "split_manifest_sha256": null,
+  "split_manifest_sha256": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
   "locked_config_sha256": null,
   "final_test_status": "RESERVED_OPERATIONAL_ACCESS_RECORDED",
-  "last_verified_commit": "e7eecaf216f7ea2c7cdaeffe204fc951d1f23c03",
-  "next_action": "Phase 03 complete. Wait for explicit authorization before Phase 04.",
-  "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage.",
+  "last_verified_commit": "7f656b2",
+  "next_action": "Phase 04 complete. Await specific authorization for Phase 05.",
+  "final_test_access_audit": "Replayed the frozen screen operationally and rebuilt separate calibration and final stores byte for byte. Parity checks projected only IDs from the targets. Date metadata guards reject misfiled development inputs before label classification. Original prices remain accessible to the same OS user. The Phase 02B feature feasibility run opened only the restricted feature stores and published aggregate coverage. Phase 04 read only restricted features and metadata. It preserved all 10,373 final-feature rows and published only aggregate integrity counts.",
   "historical_feature_matrix_sha256": "a2c7a7b080b4593337569dfe493897289cc5c190d8bac89f424db181f139f630"
 }

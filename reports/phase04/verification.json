@@ -1,0 +1,17 @@
+{
+  "sha256": {
+    "manifest.parquet": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+    "folds.parquet": "4f00b24fd4e39c3c9d70153663e74f75e61d6948591f94162bc526613757e4ea",
+    "fold_purges.parquet": "11a8a54a0f1c3d45fb87f487e7b1035cbacd94ba8e639c29c4efd6879b69e0ed"
+  },
+  "dataset_sha256": "7226186ec7ed5e057e076a779bc1abf1fe746ee9ac99d55024da6251ad4203ea",
+  "config_sha256": "c8aae3e2d04fcd4d2c8c42b7108e1524f52f9c391af8448f0e335e93f6e1518d",
+  "primary_role_counts": {
+    "calibration": 17377,
+    "final": 10373,
+    "train": 50906,
+    "validation": 22393
+  },
+  "folds": 40,
+  "protected_targets_opened": false
+}

@@ -31,6 +31,9 @@ def parse_args():
             "test",
             "verify-phase",
             "verify-all",
+            "split",
+            "validate-splits",
+            "eda",
         ],
         help="Command to execute",
     )
@@ -63,6 +66,12 @@ def parse_args():
         default=None,
         help="Execution run identifier",
     )
+    parser.add_argument("--cleaned", type=Path, default=ROOT / "data/processed/nyc/phase03/verified_v1")
+    parser.add_argument("--split-dir", type=Path, default=ROOT / "data/splits/phase04/verified")
+    parser.add_argument("--repeat", type=Path)
+    parser.add_argument("--split-config", type=Path, default=ROOT / "configs/phase04_splits.json")
+    parser.add_argument("--reports", type=Path, default=ROOT / "reports/phase04")
+    parser.add_argument("--partition", choices=["development"], default="development")
     return parser.parse_args()
 
 
@@ -226,6 +235,19 @@ def main():
         sys.exit(cmd_verify_phase(args))
     elif args.command == "verify-all":
         sys.exit(cmd_test(args))
+    elif args.command in {"split", "validate-splits", "eda"}:
+        if args.dry_run:
+            print("Dry run. No Phase 04 artifacts written.")
+            return
+        if args.command == "split":
+            from src.phase04_split import run
+            run(args.cleaned, args.split_dir, args.split_config)
+        elif args.command == "validate-splits":
+            from src.phase04_verify import run
+            print(json.dumps(run(args.split_dir,args.repeat),indent=2))
+        else:
+            from src.phase04_diagnostics import run
+            run(args.split_dir,args.cleaned,args.reports)
     else:
         print(f"Unknown command: {args.command}")
         sys.exit(1)

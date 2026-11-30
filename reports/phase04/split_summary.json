@@ -1,0 +1,55 @@
+{
+  "dataset_sha256": "7226186ec7ed5e057e076a779bc1abf1fe746ee9ac99d55024da6251ad4203ea",
+  "config_sha256": "c8aae3e2d04fcd4d2c8c42b7108e1524f52f9c391af8448f0e335e93f6e1518d",
+  "config": {
+    "version": "phase04-v1",
+    "seed": 42,
+    "embargo_days": 0,
+    "expanding_boundaries": [
+      "2020-07-01",
+      "2021-01-01",
+      "2021-04-01",
+      "2021-07-01",
+      "2021-10-01",
+      "2022-01-01"
+    ],
+    "train_ratios": [
+      0.7,
+      0.8,
+      0.9
+    ],
+    "minimum_fold_validation_rows": 100,
+    "minimum_price_segment_rows": 10
+  },
+  "rows": 106270,
+  "roles": {
+    "calibration": {
+      "input_rows": 17962,
+      "retained": 17377
+    },
+    "final": {
+      "input_rows": 10373,
+      "retained": 10373
+    },
+    "train": {
+      "input_rows": 54267,
+      "retained": 50906
+    },
+    "validation": {
+      "input_rows": 23668,
+      "retained": 22393
+    }
+  },
+  "training_price_quintile_boundaries_usd": [
+    530000.0,
+    670000.0,
+    828000.0,
+    1100000.0
+  ],
+  "protected_targets_opened": false,
+  "sha256": {
+    "manifest.parquet": "4bc32f1ad664d42f2d3fd14fa806392ef98a3125e67bbb64bcc35ab1017a6150",
+    "folds.parquet": "4f00b24fd4e39c3c9d70153663e74f75e61d6948591f94162bc526613757e4ea",
+    "fold_purges.parquet": "11a8a54a0f1c3d45fb87f487e7b1035cbacd94ba8e639c29c4efd6879b69e0ed"
+  }
+}

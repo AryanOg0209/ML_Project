@@ -194,3 +194,7 @@ This log records every architectural, statistical, and operational decision made
 ## Phase 03 cleaning policy
 
 Apply the frozen DOF candidate screen and source-group freshness policy. Preserve genuine repeat sales and investigate ambiguous same-BBL, date and price tuples as possible duplicate representations. Keep nonessential nulls and valid extremes. Apply row-wise transformations with explicit dependencies and no fitted preprocessing. Use the 100,000-record and 50-feature requirements as distinct dataset-level gates.
+
+## Phase 04 validation decisions
+
+Chronological unseen-parcel evaluation remains primary. Reserve later parcel properties and purge earlier overlap without moving calendar roles. Use the five expanding windows for tuning and keep the 2022 block for model selection. Reserve random, price-stratified, spatial block and borough splits for explicitly named diagnostics. Preserve 2024 test membership. The 2019 source-coverage break and known-property scenario have separate registered development sensitivities. Compare predictive results only in the authorized modelling phases.

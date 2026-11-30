@@ -148,3 +148,7 @@ The system is engineered for property valuation teams, residential real estate a
 4. **Piecewise Constant Extrapolation:** Tree-based ensemble estimators (Random Forest, CatBoost, XGBoost) cannot extrapolate linear trends beyond the maximum square footage or age observed in training data.
 
 The Phase 03 cleaned input roster uses 59 eligible predictors under configs/phase03_cleaning.json and the published frozen policy hash. The 2019–2021, 2022, 2023 and 2024 roles remain fixed. The Phase 03 report documents modelling eligibility, valid extremes, separate target stores and the restricted use of calibration and final feature data.
+
+## Phase 04 split freeze
+
+The four calendar roles are unchanged. The active strict cohort has 50,906 training, 22,393 validation, 17,377 calibration and 10,373 final records after earlier parcel purges. Use the audited, checksum-verified chronological folds for development tuning. [Split diagnostics](../reports/split_diagnostics.md)

@@ -52,3 +52,7 @@ Archive restoration, point-in-time replay and the record and feature feasibility
 ## Phase 03 status
 
 The record and feature minimums passed. Remaining data limitations include nonuniform 2019 and 2024 source freshness, lack of reliable deed-level distress labels, mortgage vintage availability, and OS-level access for shared accounts. These are documented limitations of the verified scope. Phase 04 awaits explicit authorization.
+
+## Phase 04 status
+
+The split gate passed. Data limitations include conservative BBL grouping, incomplete lineage for renamed parcels, sparse Manhattan evaluation and nonuniform 2019 source coverage. Historical price references need verified publication timestamps before implementation. Phase 05 awaits explicit authorization.
